@@ -1,0 +1,30 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "network_connections",
+    "collected_at_utc": "2026-09-06T14:40:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WIN-ENG-042",
+    "incident_id": "INC-DEMO-PS-001",
+    "payload_sha256": "fadd491083b4ed98f6d7b920be81fbe87700feb793426c59abaae4b7df34ef6a",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "direction": "outbound",
+      "event_id": "ps-net-001",
+      "local_addr": "192.0.2.10",
+      "local_port": 50124,
+      "pid": 4384,
+      "protocol": "TCP",
+      "remote_addr": "203.0.113.24",
+      "remote_port": 443,
+      "state": "ESTABLISHED",
+      "timestamp_utc": "2026-09-06T14:32:07.400Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

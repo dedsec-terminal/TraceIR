@@ -1,0 +1,30 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "network_connections",
+    "collected_at_utc": "2026-09-06T16:10:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "SOC-LAB-009",
+    "incident_id": "INC-DEMO-PARTIAL-001",
+    "payload_sha256": "2633fc0ab88404ddb57bcf9479cc866e2e5672be4df92a1ad4b20f47fd3e0ecf",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "direction": "outbound",
+      "event_id": "partial-net-001",
+      "local_addr": "192.0.2.90",
+      "local_port": 50400,
+      "pid": 3012,
+      "protocol": "TCP",
+      "remote_addr": "203.0.113.90",
+      "remote_port": 443,
+      "state": "ESTABLISHED",
+      "timestamp_utc": "2026-09-06T16:00:01Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

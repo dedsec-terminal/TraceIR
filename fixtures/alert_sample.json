@@ -3,13 +3,13 @@
   "title": "Suspicious PowerShell Diagnostic Invocation",
   "severity": "high",
   "timestamp_utc": "2026-09-05T12:00:00Z",
-  "host_id": "WORKSTATION-SEC-09",
+  "host_id": "WIN-ENG-042",
   "summary": "Synthetic detection of anomalous PowerShell invocation executing encoded benign telemetry inspection command.",
   "details": {
     "user": "CORP_DOMAIN\\analyst_jdoe",
     "process_name": "powershell.exe",
     "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
-    "source_ip": "10.14.88.21"
+    "source_ip": "192.0.2.10"
   },
   "detection_metadata": {
     "rule_id": "sigma-proc-creation-ps-benign-diag-001",

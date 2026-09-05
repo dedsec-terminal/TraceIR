@@ -5,9 +5,9 @@
     "category": "network_connections",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
-    "payload_sha256": "2a3eb069ecb2590b14441e9294acc4f42eec65f00c4dbd604cf06531b86b8133",
+    "payload_sha256": "e51d2b68d3f910cd135d481a9bb94513d4701fe7e6ca1818262a66deb5d535c8",
     "record_count": 2,
     "schema_version": "traceir.evidence.v1"
   },
@@ -15,7 +15,7 @@
     {
       "direction": "outbound",
       "event_id": "net-001",
-      "local_addr": "198.51.100.1",
+      "local_addr": "192.0.2.10",
       "local_port": 50124,
       "pid": 4892,
       "protocol": "TCP",
@@ -27,11 +27,11 @@
     {
       "direction": "outbound",
       "event_id": "net-002",
-      "local_addr": "198.51.100.1",
+      "local_addr": "192.0.2.10",
       "local_port": 53535,
       "pid": 4892,
       "protocol": "UDP",
-      "remote_addr": "198.51.100.2",
+      "remote_addr": "192.0.2.53",
       "remote_port": 53,
       "state": "CLOSED",
       "timestamp_utc": "2026-09-05T12:00:15Z"

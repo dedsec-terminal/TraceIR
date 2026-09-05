@@ -1,0 +1,33 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "event_logs",
+    "collected_at_utc": "2026-09-06T14:40:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WIN-ENG-042",
+    "incident_id": "INC-DEMO-PS-001",
+    "payload_sha256": "7100de82eab5cef70fd8481b28e93aff29e0ee62cadae22080d2c034ec5af7e4",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "ps-log-001",
+      "message": "Synthetic process creation record: explorer.exe created the diagnostic child process.",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4688,
+      "severity": "low",
+      "timestamp_utc": "2026-09-06T14:31:58Z"
+    },
+    {
+      "event_id": "ps-log-002",
+      "message": "Synthetic process creation record: explorer.exe created powershell.exe for a benign diagnostic command.",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4688,
+      "severity": "high",
+      "timestamp_utc": "2026-09-06T14:32:04Z"
+    }
+  ],
+  "status": "success"
+}

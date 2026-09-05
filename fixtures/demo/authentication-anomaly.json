@@ -1,0 +1,33 @@
+{
+  "scenario_id": "authentication-anomaly",
+  "incident_id": "INC-DEMO-AUTH-001",
+  "collection_time_utc": "2026-09-06T09:30:00Z",
+  "generated_at_utc": "2026-09-06T09:30:00Z",
+  "alert": {
+    "alert_id": "ALR-DEMO-AUTH-001",
+    "title": "Authentication Anomaly Investigation",
+    "severity": "medium",
+    "timestamp_utc": "2026-09-06T09:15:00Z",
+    "host_id": "FIN-LT-018",
+    "summary": "Repeated synthetic authentication failures were followed by a successful session.",
+    "details": {
+      "username": "CONTOSO\\jdoe",
+      "source_ip": "198.51.100.18",
+      "scenario_note": "Authentication behavior warrants review; credential compromise is not established."
+    },
+    "detection_metadata": {"rule_id": "sigma-auth-anomaly-synthetic-001"}
+  },
+  "collectors": {
+    "process_tree": [
+      {"event_id": "auth-proc-001", "timestamp_utc": "2026-09-06T09:14:58Z", "pid": 920, "ppid": 4, "image": "C:\\Windows\\System32\\winlogon.exe", "user": "CONTOSO\\jdoe", "integrity_level": "System"}
+    ],
+    "event_logs": [
+      {"event_id": "auth-log-001", "timestamp_utc": "2026-09-06T09:10:01Z", "action": "authentication_failure", "result": "failure", "username": "CONTOSO\\jdoe", "source_ip": "198.51.100.18", "record_id": 4625, "provider": "Microsoft-Windows-Security-Auditing", "severity": "medium"},
+      {"event_id": "auth-log-002", "timestamp_utc": "2026-09-06T09:12:44Z", "action": "authentication_failure", "result": "failure", "username": "CONTOSO\\jdoe", "source_ip": "198.51.100.18", "record_id": 4625, "provider": "Microsoft-Windows-Security-Auditing", "severity": "medium"},
+      {"event_id": "auth-log-003", "timestamp_utc": "2026-09-06T09:14:59Z", "action": "authentication_success", "result": "success", "username": "CONTOSO\\jdoe", "source_ip": "198.51.100.18", "record_id": 4624, "provider": "Microsoft-Windows-Security-Auditing", "severity": "high"}
+    ],
+    "user_sessions": [
+      {"event_id": "auth-user-001", "timestamp_utc": "2026-09-06T09:14:59Z", "username": "CONTOSO\\jdoe", "session_id": 5, "logon_type": "RemoteInteractive", "client_name": "FIN-LT-018", "elevated": false}
+    ]
+  }
+}

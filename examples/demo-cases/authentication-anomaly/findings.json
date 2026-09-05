@@ -1,0 +1,32 @@
+[
+  {
+    "analyst_note": "Review account, source, and authentication policy context before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1078"
+      }
+    ],
+    "attack_context_source": "detection_context",
+    "attack_techniques": [],
+    "basis": [
+      "repeated authentication failures observed",
+      "a subsequent successful authentication was observed",
+      "related evidence: auth-log-002 → auth-log-003"
+    ],
+    "classification": "observed",
+    "evidence_refs": [
+      "auth-log-002",
+      "auth-log-003"
+    ],
+    "finding_id": "auth-sequence-auth-log-002-auth-log-003",
+    "limitations": [
+      "Authentication behavior warrants review; credential compromise is not established.",
+      "Source endpoint context and account policy were not independently verified.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+    ],
+    "severity": "medium",
+    "title": "Authentication sequence warrants analyst review"
+  }
+]

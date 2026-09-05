@@ -1,0 +1,208 @@
+{
+  "alert": {
+    "alert_id": "ALR-DEMO-PARTIAL-001",
+    "details": {
+      "process_name": "diagnostic-runner.exe",
+      "scenario_note": "Absence of evidence is not evidence of absence.",
+      "user": "[USER_1]"
+    },
+    "detection_metadata": {
+      "author": "Swaraj Singh",
+      "date": "2026-09-06",
+      "description": "Synthetic detection metadata for a process alert where optional endpoint evidence may be unavailable.",
+      "detection": {
+        "condition": "selection",
+        "selection": {
+          "EventType": "process_creation"
+        }
+      },
+      "falsepositives": [
+        "Administrative or software deployment activity"
+      ],
+      "investigation_profile": "partial-endpoint-investigation",
+      "level": "medium",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "references": [
+        "https://attack.mitre.org/techniques/T1059/"
+      ],
+      "rule_id": "sigma-partial-telemetry-synthetic-001",
+      "rule_title": "Suspicious Process Alert With Incomplete Endpoint Telemetry",
+      "status": "experimental",
+      "tags": [
+        "attack.execution",
+        "attack.t1059"
+      ]
+    },
+    "host_id": "SOC-LAB-009",
+    "severity": "medium",
+    "summary": "A suspicious process alert triggered a bounded investigation while optional endpoint evidence remained incomplete.",
+    "timestamp_utc": "2026-09-06T16:00:00Z",
+    "title": "Investigation With Incomplete Endpoint Telemetry"
+  },
+  "case_mode": "synthetic",
+  "collection_plan": {
+    "after_seconds": 300,
+    "attack_context": [],
+    "before_seconds": 600,
+    "detection_attack_context": [
+      "T1059"
+    ],
+    "detection_rule_id": "sigma-partial-telemetry-synthetic-001",
+    "expected_categories": [
+      "process_tree",
+      "event_logs",
+      "network_connections",
+      "file_hashes",
+      "persistence",
+      "user_sessions"
+    ],
+    "optional_collectors": [
+      "file_hashes",
+      "user_sessions"
+    ],
+    "requested_collectors": [
+      "process_tree",
+      "event_logs",
+      "network_connections",
+      "file_hashes",
+      "user_sessions"
+    ],
+    "required_collectors": [
+      "process_tree",
+      "event_logs",
+      "network_connections"
+    ]
+  },
+  "collector_health": [
+    {
+      "category": "process_tree",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "event_logs",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "network_connections",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "file_hashes",
+      "collector": "synthetic_local_collector",
+      "error_message": "Simulated telemetry unavailable for file_hashes",
+      "record_count": 0,
+      "requested": true,
+      "status": "unavailable"
+    },
+    {
+      "category": "user_sessions",
+      "collector": "synthetic_local_collector",
+      "error_message": "Partial synthetic telemetry for user_sessions",
+      "record_count": 1,
+      "requested": true,
+      "status": "partial"
+    }
+  ],
+  "completeness": {
+    "category_status": {
+      "event_logs": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "file_hashes": {
+        "reason": "Simulated telemetry unavailable for file_hashes",
+        "status": "UNAVAILABLE"
+      },
+      "network_connections": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "persistence": {
+        "reason": "not requested",
+        "status": "NOT_REQUESTED"
+      },
+      "process_tree": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "user_sessions": {
+        "reason": "Partial synthetic telemetry for user_sessions",
+        "status": "PARTIAL"
+      }
+    },
+    "coverage": "3/6",
+    "optional_gaps": [
+      "file_hashes",
+      "user_sessions"
+    ],
+    "profile_id": "partial-endpoint-investigation",
+    "required_failures": [],
+    "status": "PARTIAL"
+  },
+  "created_at_utc": "2026-09-06T16:10:00Z",
+  "evidence_files": [
+    "artifacts/event_logs.json",
+    "artifacts/file_hashes.json",
+    "artifacts/network_connections.json",
+    "artifacts/process_tree.json",
+    "artifacts/user_sessions.json"
+  ],
+  "findings": [
+    {
+      "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+      "attack_context": [
+        {
+          "source": "detection",
+          "support": "context_only",
+          "technique": "T1059"
+        }
+      ],
+      "attack_context_source": "detection_context",
+      "attack_techniques": [],
+      "basis": [
+        "same host",
+        "matching pid",
+        "identity matched or unavailable",
+        "timestamps within 300s",
+        "Process C:\\Tools\\diagnostic-runner.exe (PID 3012) has network evidence to 203.0.113.90."
+      ],
+      "classification": "derived",
+      "evidence_refs": [
+        "partial-proc-001",
+        "partial-net-001"
+      ],
+      "finding_id": "corr-partial-proc-001-partial-net-001",
+      "limitations": [
+        "This relationship does not establish maliciousness, execution success, or compromise.",
+        "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+      ],
+      "severity": "informational",
+      "title": "Process/network relationship requires analyst review"
+    }
+  ],
+  "host_id": "SOC-LAB-009",
+  "incident_id": "INC-DEMO-PARTIAL-001",
+  "profile_id": "partial-endpoint-investigation",
+  "schema_version": "traceir.incident.v1",
+  "status": "partial",
+  "timeline_summary": {
+    "end_time_utc": "2026-09-06T16:00:01Z",
+    "start_time_utc": "2026-09-06T15:59:58Z",
+    "total_events": 4
+  }
+}

@@ -50,6 +50,8 @@ class TraceIRPipeline:
         fixtures_data: dict[str, list[dict[str, Any]]] | None = None,
         redactor: PrivacyRedactor | None = None,
         failure_categories: set[str] | None = None,
+        unavailable_categories: set[str] | None = None,
+        partial_categories: set[str] | None = None,
     ) -> TraceIRPipeline:
         """
         Factory helper to initialize a pipeline wired with deterministic synthetic collectors
@@ -59,6 +61,8 @@ class TraceIRPipeline:
         red = redactor or PrivacyRedactor()
         fixtures = fixtures_data or {}
         fails = failure_categories or set()
+        unavailable = unavailable_categories or set()
+        partial = partial_categories or set()
 
         for cat in CollectorCategory:
             cat_name = cat.value
@@ -69,7 +73,14 @@ class TraceIRPipeline:
                 fixture_records=cat_records,
                 redactor=red,
                 force_fail=should_fail,
-                failure_reason=f"Simulated collector outage for {cat_name}" if should_fail else "",
+                failure_reason=(
+                    f"Simulated collector outage for {cat_name}" if should_fail
+                    else f"Simulated telemetry unavailable for {cat_name}" if cat_name in unavailable
+                    else f"Partial synthetic telemetry for {cat_name}" if cat_name in partial
+                    else ""
+                ),
+                unavailable=cat_name in unavailable,
+                partial=cat_name in partial,
             )
             reg.register(collector)
 

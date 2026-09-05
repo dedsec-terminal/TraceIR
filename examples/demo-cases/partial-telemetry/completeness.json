@@ -1,0 +1,36 @@
+{
+  "category_status": {
+    "event_logs": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "file_hashes": {
+      "reason": "Simulated telemetry unavailable for file_hashes",
+      "status": "UNAVAILABLE"
+    },
+    "network_connections": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "persistence": {
+      "reason": "not requested",
+      "status": "NOT_REQUESTED"
+    },
+    "process_tree": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "user_sessions": {
+      "reason": "Partial synthetic telemetry for user_sessions",
+      "status": "PARTIAL"
+    }
+  },
+  "coverage": "3/6",
+  "optional_gaps": [
+    "file_hashes",
+    "user_sessions"
+  ],
+  "profile_id": "partial-endpoint-investigation",
+  "required_failures": [],
+  "status": "PARTIAL"
+}

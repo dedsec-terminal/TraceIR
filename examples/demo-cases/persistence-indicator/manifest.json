@@ -1,0 +1,70 @@
+{
+  "bundle_digest": "937de047fc6af60f308b243ee1887ce15ece7c581a1746113edf1bf623b5291c",
+  "files": {
+    "artifacts/event_logs.json": {
+      "relative_path": "artifacts/event_logs.json",
+      "sha256": "354959245f51370bb522985e9d8c09a1eb0bfc977379a1ab3a2fac39a9ed6704",
+      "size_bytes": 877
+    },
+    "artifacts/persistence.json": {
+      "relative_path": "artifacts/persistence.json",
+      "sha256": "8c83caf411c8fa9270b6965b4d880d3e3afdf9150e127d83293580d4b26c0360",
+      "size_bytes": 915
+    },
+    "artifacts/process_tree.json": {
+      "relative_path": "artifacts/process_tree.json",
+      "sha256": "f9b195102a7352c651ef75db6cc135b1fa0dbe70c2d9aa263c447a88a930e742",
+      "size_bytes": 800
+    },
+    "completeness.json": {
+      "relative_path": "completeness.json",
+      "sha256": "65b51ced3274f06cd0e60b7f27256e04eb3c542063affbb983bddea4a5296cbc",
+      "size_bytes": 422
+    },
+    "custody.jsonl": {
+      "relative_path": "custody.jsonl",
+      "sha256": "928d99697b99c06eef1585e1a99e11009fceab604ad919182f116c5d1ca53435",
+      "size_bytes": 2547
+    },
+    "findings.json": {
+      "relative_path": "findings.json",
+      "sha256": "1cea97fabf82ff28b6ab1c91ad87608739099806c8e26a8fe38556a8f9e410d6",
+      "size_bytes": 1069
+    },
+    "incident.json": {
+      "relative_path": "incident.json",
+      "sha256": "c830fff770fd1696f6728762de81bb280ea57f3ff26f9533a8f020ae282236c1",
+      "size_bytes": 4830
+    },
+    "report.html": {
+      "relative_path": "report.html",
+      "sha256": "fedd505ce34b4b3721f32665e755b8031ce543ddc2749c4fc0239c8dbaadb6b1",
+      "size_bytes": 11501
+    },
+    "report.md": {
+      "relative_path": "report.md",
+      "sha256": "47633d0289078c29cda171176dd015dd0217cf7b6ab756ba6afe2f9421a1be48",
+      "size_bytes": 4119
+    },
+    "timeline.json": {
+      "relative_path": "timeline.json",
+      "sha256": "c3f3eb4c2b1daa9c9b70af46be7eb49b3de16cccf1c8311b14b73ec454260b33",
+      "size_bytes": 5406
+    }
+  },
+  "generated_at_utc": "2026-09-06T11:20:00Z",
+  "incident_id": "INC-DEMO-PERSIST-001",
+  "manifest_version": "traceir.manifest.v1",
+  "pipeline_version": "0.1.0",
+  "required_files": [
+    "completeness.json",
+    "custody.jsonl",
+    "findings.json",
+    "incident.json",
+    "manifest.json",
+    "report.html",
+    "report.md",
+    "timeline.json",
+    "verification.json"
+  ]
+}

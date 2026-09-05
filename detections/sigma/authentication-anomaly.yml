@@ -1,0 +1,22 @@
+id: sigma-auth-anomaly-synthetic-001
+title: Repeated Authentication Failures Followed by Success
+status: experimental
+level: medium
+description: Synthetic detection metadata for an authentication sequence that requires analyst review.
+author: Swaraj Singh
+date: 2026-09-06
+references:
+  - https://attack.mitre.org/techniques/T1078/
+tags:
+  - attack.credential_access
+  - attack.t1078
+logsource:
+  category: authentication
+  product: windows
+detection:
+  selection:
+    EventType: authentication
+  condition: selection
+falsepositives:
+  - Password typos, stale credentials, or expected account recovery activity
+investigation_profile: credential-investigation

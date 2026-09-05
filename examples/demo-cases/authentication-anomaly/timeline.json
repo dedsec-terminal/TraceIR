@@ -1,0 +1,193 @@
+{
+  "end_time_utc": "2026-09-06T09:15:00Z",
+  "events": [
+    {
+      "category": "event_logs",
+      "details": {
+        "action": "authentication_failure",
+        "collected_at_utc": "2026-09-06T09:30:00Z",
+        "event_id": "auth-log-001",
+        "host": "FIN-LT-018",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4625,
+        "result": "failure",
+        "severity": "medium",
+        "source_event_id": "auth-log-001",
+        "source_ip": "198.51.100.18",
+        "timestamp_utc": "2026-09-06T09:10:01Z",
+        "username": "[USER_1]"
+      },
+      "event_id": "auth-log-001",
+      "event_time_status": "observed",
+      "event_type": "authentication_failure",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/0",
+      "severity": "medium",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-Security-Auditing/4625",
+      "timestamp_utc": "2026-09-06T09:10:01Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "action": "authentication_failure",
+        "collected_at_utc": "2026-09-06T09:30:00Z",
+        "event_id": "auth-log-002",
+        "host": "FIN-LT-018",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4625,
+        "result": "failure",
+        "severity": "medium",
+        "source_event_id": "auth-log-002",
+        "source_ip": "198.51.100.18",
+        "timestamp_utc": "2026-09-06T09:12:44Z",
+        "username": "[USER_1]"
+      },
+      "event_id": "auth-log-002",
+      "event_time_status": "observed",
+      "event_type": "authentication_failure",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/1",
+      "severity": "medium",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-Security-Auditing/4625",
+      "timestamp_utc": "2026-09-06T09:12:44Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "collected_at_utc": "2026-09-06T09:30:00Z",
+        "event_id": "auth-proc-001",
+        "host": "FIN-LT-018",
+        "image": "C:\\Windows\\System32\\winlogon.exe",
+        "integrity_level": "System",
+        "pid": 920,
+        "ppid": 4,
+        "provenance": "synthetic_local_collector",
+        "source_event_id": "auth-proc-001",
+        "timestamp_utc": "2026-09-06T09:14:58Z",
+        "user": "[USER_1]"
+      },
+      "event_id": "auth-proc-001",
+      "event_time_status": "observed",
+      "event_type": "process_spawned",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/process_tree.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process observed: C:\\Windows\\System32\\winlogon.exe",
+      "timestamp_utc": "2026-09-06T09:14:58Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "action": "authentication_success",
+        "collected_at_utc": "2026-09-06T09:30:00Z",
+        "event_id": "auth-log-003",
+        "host": "FIN-LT-018",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4624,
+        "result": "success",
+        "severity": "high",
+        "source_event_id": "auth-log-003",
+        "source_ip": "198.51.100.18",
+        "timestamp_utc": "2026-09-06T09:14:59Z",
+        "username": "[USER_1]"
+      },
+      "event_id": "auth-log-003",
+      "event_time_status": "observed",
+      "event_type": "authentication_success",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/2",
+      "severity": "high",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-Security-Auditing/4624",
+      "timestamp_utc": "2026-09-06T09:14:59Z"
+    },
+    {
+      "category": "user_sessions",
+      "details": {
+        "client_name": "FIN-LT-018",
+        "collected_at_utc": "2026-09-06T09:30:00Z",
+        "elevated": false,
+        "event_id": "auth-user-001",
+        "host": "FIN-LT-018",
+        "logon_type": "RemoteInteractive",
+        "provenance": "synthetic_local_collector",
+        "session_id": 5,
+        "source_event_id": "auth-user-001",
+        "timestamp_utc": "2026-09-06T09:14:59Z",
+        "username": "[USER_1]"
+      },
+      "event_id": "auth-user-001",
+      "event_time_status": "observed",
+      "event_type": "user_session",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/user_sessions.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "User/session evidence observed: [USER_1]",
+      "timestamp_utc": "2026-09-06T09:14:59Z"
+    },
+    {
+      "category": "alert",
+      "details": {
+        "alert_id": "ALR-DEMO-AUTH-001",
+        "collected_at_utc": "2026-09-06T09:15:00Z",
+        "detection": {
+          "author": "Swaraj Singh",
+          "date": "2026-09-06",
+          "description": "Synthetic detection metadata for an authentication sequence that requires analyst review.",
+          "detection": {
+            "condition": "selection",
+            "selection": {
+              "EventType": "authentication"
+            }
+          },
+          "falsepositives": [
+            "Password typos, stale credentials, or expected account recovery activity"
+          ],
+          "investigation_profile": "credential-investigation",
+          "level": "medium",
+          "logsource": {
+            "category": "authentication",
+            "product": "windows"
+          },
+          "references": [
+            "https://attack.mitre.org/techniques/T1078/"
+          ],
+          "rule_id": "sigma-auth-anomaly-synthetic-001",
+          "rule_title": "Repeated Authentication Failures Followed by Success",
+          "status": "experimental",
+          "tags": [
+            "attack.credential_access",
+            "attack.t1078"
+          ]
+        },
+        "host": "FIN-LT-018",
+        "host_id": "FIN-LT-018",
+        "provenance": "alert_intake",
+        "severity": "medium",
+        "source_event_id": "ALR-DEMO-AUTH-001",
+        "summary": "Repeated synthetic authentication failures were followed by a successful session.",
+        "title": "Authentication Anomaly Investigation"
+      },
+      "event_id": "evt_alert_ALR-DEMO-AUTH-001",
+      "event_time_status": "observed",
+      "event_type": "alert_triggered",
+      "evidence_origin": "observed",
+      "raw_record_ref": null,
+      "severity": "medium",
+      "source_collector": "alert_intake",
+      "summary": "Alert triggered: Authentication Anomaly Investigation",
+      "timestamp_utc": "2026-09-06T09:15:00Z"
+    }
+  ],
+  "generated_at_utc": "2026-09-06T09:30:00Z",
+  "incident_id": "INC-DEMO-AUTH-001",
+  "start_time_utc": "2026-09-06T09:10:01Z",
+  "total_events": 6
+}

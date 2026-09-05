@@ -1,0 +1,27 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "process_tree",
+    "collected_at_utc": "2026-09-06T11:20:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "CORP-WS-117",
+    "incident_id": "INC-DEMO-PERSIST-001",
+    "payload_sha256": "f3c5d13b04c777beb3efd7e8f916ae0295e34d701dd249ab9d67e7014fbba66f",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "command_line": "schtasks.exe /query /tn TraceIR-SyntheticHealthAudit",
+      "event_id": "persist-proc-001",
+      "image": "C:\\Windows\\System32\\schtasks.exe",
+      "integrity_level": "Medium",
+      "pid": 1740,
+      "ppid": 680,
+      "timestamp_utc": "2026-09-06T11:04:52Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

@@ -1,0 +1,31 @@
+{
+  "scenario_id": "persistence-indicator",
+  "incident_id": "INC-DEMO-PERSIST-001",
+  "collection_time_utc": "2026-09-06T11:20:00Z",
+  "generated_at_utc": "2026-09-06T11:20:00Z",
+  "alert": {
+    "alert_id": "ALR-DEMO-PERSIST-001",
+    "title": "Persistence Indicator Investigation",
+    "severity": "medium",
+    "timestamp_utc": "2026-09-06T11:05:00Z",
+    "host_id": "CORP-WS-117",
+    "summary": "Synthetic scheduled-task telemetry was observed and routed to a data-only persistence investigation.",
+    "details": {
+      "user": "SOC-LAB\\analyst02",
+      "scenario_label": "SYNTHETIC PERSISTENCE TELEMETRY",
+      "safety_note": "No persistence action was performed on the actual machine."
+    },
+    "detection_metadata": {"rule_id": "sigma-persistence-indicator-synthetic-001"}
+  },
+  "collectors": {
+    "persistence": [
+      {"event_id": "persist-001", "timestamp_utc": "2026-09-06T11:04:52Z", "action": "scheduled_task_observed", "mechanism": "ScheduledTask", "name": "SyntheticHealthAudit", "task_path": "\\TraceIR\\SyntheticHealthAudit", "trigger": "Daily at 12:00", "enabled": true, "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY", "performed_on_host": false, "severity": "medium"}
+    ],
+    "process_tree": [
+      {"event_id": "persist-proc-001", "timestamp_utc": "2026-09-06T11:04:52Z", "pid": 1740, "ppid": 680, "image": "C:\\Windows\\System32\\schtasks.exe", "command_line": "schtasks.exe /query /tn TraceIR-SyntheticHealthAudit", "user": "SOC-LAB\\analyst02", "integrity_level": "Medium"}
+    ],
+    "event_logs": [
+      {"event_id": "persist-log-001", "timestamp_utc": "2026-09-06T11:04:52Z", "action": "scheduled_task_observed", "provider": "Microsoft-Windows-TaskScheduler", "record_id": 106, "message": "Synthetic task metadata was observed in an exported fixture; no task was created.", "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY", "severity": "medium"}
+    ]
+  }
+}

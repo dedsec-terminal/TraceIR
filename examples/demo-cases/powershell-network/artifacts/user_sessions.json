@@ -1,0 +1,26 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "user_sessions",
+    "collected_at_utc": "2026-09-06T14:40:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WIN-ENG-042",
+    "incident_id": "INC-DEMO-PS-001",
+    "payload_sha256": "ba6a50131e556b351310934f841cf385b34824fd0a493e7a66de45dcf9aada1a",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "client_name": "WIN-ENG-042",
+      "elevated": false,
+      "event_id": "ps-user-001",
+      "logon_type": "Interactive",
+      "session_id": 2,
+      "timestamp_utc": "2026-09-06T13:55:00Z",
+      "username": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

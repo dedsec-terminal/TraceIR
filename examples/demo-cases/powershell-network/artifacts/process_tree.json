@@ -1,0 +1,37 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "process_tree",
+    "collected_at_utc": "2026-09-06T14:40:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WIN-ENG-042",
+    "incident_id": "INC-DEMO-PS-001",
+    "payload_sha256": "aeda4c9e4eb075eececf5101864729b8bcc388e069e14f2ecc1906d20e4bdb50",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "command_line": "explorer.exe",
+      "event_id": "ps-proc-001",
+      "image": "C:\\Windows\\explorer.exe",
+      "integrity_level": "Medium",
+      "pid": 680,
+      "ppid": 420,
+      "timestamp_utc": "2026-09-06T14:31:58Z",
+      "user": "[USER_1]"
+    },
+    {
+      "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Process | Select-Object -First 5\"",
+      "event_id": "ps-proc-002",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "integrity_level": "Medium",
+      "pid": 4384,
+      "ppid": 680,
+      "timestamp_utc": "2026-09-06T14:32:04Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

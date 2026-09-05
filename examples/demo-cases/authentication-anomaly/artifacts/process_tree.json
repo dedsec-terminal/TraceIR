@@ -1,0 +1,26 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "process_tree",
+    "collected_at_utc": "2026-09-06T09:30:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "FIN-LT-018",
+    "incident_id": "INC-DEMO-AUTH-001",
+    "payload_sha256": "48f4ec547e6bee95aca8b374c029623645797e68d0f9c4f3581497b396c34dba",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "auth-proc-001",
+      "image": "C:\\Windows\\System32\\winlogon.exe",
+      "integrity_level": "System",
+      "pid": 920,
+      "ppid": 4,
+      "timestamp_utc": "2026-09-06T09:14:58Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

@@ -1,0 +1,21 @@
+{
+  "category_status": {
+    "event_logs": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "process_tree": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "user_sessions": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    }
+  },
+  "coverage": "3/3",
+  "optional_gaps": [],
+  "profile_id": "credential-investigation",
+  "required_failures": [],
+  "status": "COMPLETE"
+}

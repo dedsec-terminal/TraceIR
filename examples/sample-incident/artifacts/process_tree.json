@@ -5,7 +5,7 @@
     "category": "process_tree",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
     "payload_sha256": "2d4101dd2e8d3ba25a565e01219a4ab98bec9dde905a783ecc1ffd186a5521e8",
     "record_count": 2,

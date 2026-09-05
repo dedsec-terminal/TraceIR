@@ -23,7 +23,7 @@ class InvestigationProfile:
             mapped = {"success": "COMPLETE", "partial": "PARTIAL", "error": "ERROR",
                       "unavailable": "UNAVAILABLE", "not_requested": "NOT_REQUESTED"}.get(raw_status, str(raw_status).upper())
             category_status[category] = {"status": mapped,
-                                         "reason": (item.get("error_message") or ("collected" if item else "not requested"))}
+                                         "reason": ((item.get("error_message") if item else None) or ("collected" if item else "not requested"))}
         required_failed = [c for c in self.required_collectors if by_cat.get(c, {}).get("status") != "success"]
         optional_failed = [c for c in self.optional_collectors if by_cat.get(c, {}).get("status") != "success"]
         return {"profile_id": self.id,
@@ -38,4 +38,5 @@ PROFILES = {
     "credential-investigation": InvestigationProfile("credential-investigation", ("event_logs", "user_sessions", "process_tree"), ("event_logs", "user_sessions"), ("process_tree",), 900, 300, ("event_logs", "user_sessions", "process_tree"), ("T1078",)),
     "network-investigation": InvestigationProfile("network-investigation", ("network_connections", "process_tree", "event_logs"), ("network_connections",), ("process_tree", "event_logs"), 600, 600, ("network_connections", "process_tree", "event_logs"), ("T1041",)),
     "generic-endpoint-investigation": InvestigationProfile("generic-endpoint-investigation", ("process_tree", "network_connections", "event_logs", "file_hashes", "persistence", "user_sessions"), ("process_tree",), ("network_connections", "event_logs", "file_hashes", "persistence", "user_sessions"), 600, 300, ("process_tree", "network_connections", "event_logs", "file_hashes", "persistence", "user_sessions")),
+    "partial-endpoint-investigation": InvestigationProfile("partial-endpoint-investigation", ("process_tree", "event_logs", "network_connections", "file_hashes", "user_sessions"), ("process_tree", "event_logs", "network_connections"), ("file_hashes", "user_sessions"), 600, 300, ("process_tree", "event_logs", "network_connections", "file_hashes", "persistence", "user_sessions")),
 }

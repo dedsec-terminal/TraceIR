@@ -5,15 +5,15 @@
     "category": "user_sessions",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
-    "payload_sha256": "d0da2b9d432472ec65c43364f5587f3a41ac91b04896dea8999c5f4bbae17a85",
+    "payload_sha256": "3a690b598ac57a42e0cff71cb3691856ab7ad5774146ee36bf1734236390090a",
     "record_count": 1,
     "schema_version": "traceir.evidence.v1"
   },
   "records": [
     {
-      "client_name": "[HOST_1]",
+      "client_name": "WIN-ENG-042",
       "elevated": false,
       "event_id": "usr-001",
       "logon_type": "Interactive (Type 2)",

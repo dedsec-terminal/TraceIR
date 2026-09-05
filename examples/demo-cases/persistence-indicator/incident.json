@@ -1,0 +1,167 @@
+{
+  "alert": {
+    "alert_id": "ALR-DEMO-PERSIST-001",
+    "details": {
+      "safety_note": "No persistence action was performed on the actual machine.",
+      "scenario_label": "SYNTHETIC PERSISTENCE TELEMETRY",
+      "user": "[USER_1]"
+    },
+    "detection_metadata": {
+      "author": "Swaraj Singh",
+      "date": "2026-09-06",
+      "description": "Synthetic data-only detection metadata for a scheduled-task persistence indicator.",
+      "detection": {
+        "condition": "selection",
+        "selection": {
+          "EventType": "scheduled_task"
+        }
+      },
+      "falsepositives": [
+        "Approved endpoint management and maintenance tasks"
+      ],
+      "investigation_profile": "persistence-investigation",
+      "level": "medium",
+      "logsource": {
+        "category": "persistence",
+        "product": "windows"
+      },
+      "references": [
+        "https://attack.mitre.org/techniques/T1053/005/"
+      ],
+      "rule_id": "sigma-persistence-indicator-synthetic-001",
+      "rule_title": "Synthetic Scheduled Task Persistence Indicator",
+      "status": "experimental",
+      "tags": [
+        "attack.persistence",
+        "attack.t1053.005"
+      ]
+    },
+    "host_id": "CORP-WS-117",
+    "severity": "medium",
+    "summary": "Synthetic scheduled-task telemetry was observed and routed to a data-only persistence investigation.",
+    "timestamp_utc": "2026-09-06T11:05:00Z",
+    "title": "Persistence Indicator Investigation"
+  },
+  "case_mode": "synthetic",
+  "collection_plan": {
+    "after_seconds": 300,
+    "attack_context": [
+      "T1547"
+    ],
+    "before_seconds": 3600,
+    "detection_attack_context": [
+      "T1053.005"
+    ],
+    "detection_rule_id": "sigma-persistence-indicator-synthetic-001",
+    "expected_categories": [
+      "persistence",
+      "process_tree",
+      "event_logs"
+    ],
+    "optional_collectors": [
+      "process_tree",
+      "event_logs"
+    ],
+    "requested_collectors": [
+      "persistence",
+      "process_tree",
+      "event_logs"
+    ],
+    "required_collectors": [
+      "persistence"
+    ]
+  },
+  "collector_health": [
+    {
+      "category": "persistence",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "process_tree",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "event_logs",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    }
+  ],
+  "completeness": {
+    "category_status": {
+      "event_logs": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "persistence": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "process_tree": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      }
+    },
+    "coverage": "3/3",
+    "optional_gaps": [],
+    "profile_id": "persistence-investigation",
+    "required_failures": [],
+    "status": "COMPLETE"
+  },
+  "created_at_utc": "2026-09-06T11:20:00Z",
+  "evidence_files": [
+    "artifacts/event_logs.json",
+    "artifacts/persistence.json",
+    "artifacts/process_tree.json"
+  ],
+  "findings": [
+    {
+      "analyst_note": "Validate the source endpoint and task, registry, or service context before taking action.",
+      "attack_context": [
+        {
+          "source": "detection",
+          "support": "context_only",
+          "technique": "T1053.005"
+        }
+      ],
+      "attack_context_source": "detection_context",
+      "attack_techniques": [],
+      "basis": [
+        "persistence-category evidence was observed",
+        "the fixture is explicitly data-only synthetic telemetry"
+      ],
+      "classification": "observed",
+      "evidence_refs": [
+        "persist-001"
+      ],
+      "finding_id": "persistence-telemetry-persist-001",
+      "limitations": [
+        "No persistence action was performed on the actual machine.",
+        "An observed persistence indicator does not establish execution, maliciousness, or compromise.",
+        "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+      ],
+      "severity": "medium",
+      "title": "Synthetic persistence telemetry requires analyst review"
+    }
+  ],
+  "host_id": "CORP-WS-117",
+  "incident_id": "INC-DEMO-PERSIST-001",
+  "profile_id": "persistence-investigation",
+  "schema_version": "traceir.incident.v1",
+  "status": "investigating",
+  "timeline_summary": {
+    "end_time_utc": "2026-09-06T11:05:00Z",
+    "start_time_utc": "2026-09-06T11:04:52Z",
+    "total_events": 4
+  }
+}

@@ -26,6 +26,8 @@ class DeterministicSyntheticCollector(BaseCollector):
         collector_name: str = "synthetic_local_collector",
         force_fail: bool = False,
         failure_reason: str = "Synthetic collector injected fault",
+        unavailable: bool = False,
+        partial: bool = False,
     ) -> None:
         self._category = category
         self._fixture_records = fixture_records or []
@@ -33,6 +35,8 @@ class DeterministicSyntheticCollector(BaseCollector):
         self._collector_name = collector_name
         self._force_fail = force_fail
         self._failure_reason = failure_reason
+        self._unavailable = unavailable
+        self._partial = partial
 
     @property
     def category(self) -> CollectorCategory:
@@ -61,6 +65,22 @@ class DeterministicSyntheticCollector(BaseCollector):
                 status=CollectorStatus.ERROR,
                 records=[],
                 error_message=self._failure_reason,
+            )
+
+        if self._unavailable:
+            provenance = ArtifactProvenance.create(
+                incident_id=context.incident_id,
+                host_id=context.host_id,
+                collector_name=self.name,
+                category=self.category.value,
+                records=[],
+                collected_at_utc=context.options.get("collection_time_utc"),
+            )
+            return Artifact(
+                provenance=provenance,
+                status=CollectorStatus.UNAVAILABLE,
+                records=[],
+                error_message=self._failure_reason or "Synthetic telemetry source unavailable",
             )
 
         try:
@@ -102,8 +122,9 @@ class DeterministicSyntheticCollector(BaseCollector):
 
             return Artifact(
                 provenance=provenance,
-                status=CollectorStatus.SUCCESS,
+                status=CollectorStatus.PARTIAL if self._partial else CollectorStatus.SUCCESS,
                 records=sanitized_records,
+                error_message=(self._failure_reason if self._partial else None),
             )
         except Exception as exc:
             # Safe failure fallback

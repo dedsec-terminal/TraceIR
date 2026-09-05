@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceIR Report - INC-DEMO-PS-001</title>
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-card: #151d30;
+            --bg-table-alt: #1c2640;
+            --border-color: #2b395b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-orange: #f97316;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #111827 0%, #1e293b 100%);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-cyan);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        h1, h2, h3, h4 {
+            margin-top: 0;
+            color: #f8fafc;
+        }
+        .header h1 {
+            margin-bottom: 8px;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 14px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .meta-strip strong {
+            color: var(--text-main);
+        }
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        code {
+            background: #090d16;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 13px;
+            color: #7dd3fc;
+        }
+        .status-pill {
+            padding: 3px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .status-success {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid #059669;
+        }
+        .status-error {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #dc2626;
+        }
+        .badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .badge-critical { background: #dc2626; color: #fff; }
+        .badge-high { background: #ea580c; color: #fff; }
+        .badge-medium { background: #d97706; color: #fff; }
+        .badge-low { background: #2563eb; color: #fff; }
+        .badge-info { background: #475569; color: #fff; }
+        .badge-tag { background: #1e293b; color: #94a3b8; border: 1px solid #334155; margin-right: 4px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: #0f172a;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+        }
+        tr:hover {
+            background-color: rgba(56, 189, 248, 0.04);
+        }
+        .ts-cell {
+            white-space: nowrap;
+        }
+        .err-cell {
+            color: #fca5a5;
+            font-size: 12px;
+        }
+        .case-banner {
+            background: rgba(249, 115, 22, 0.16);
+            border: 1px solid #f97316;
+            color: #fed7aa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="case-banner"><strong>SYNTHETIC DEMONSTRATION CASE</strong><br>Malicious intent is not established. ATT&amp;CK context describes detection/behavior context, not attribution.</div>
+        <div class="header">
+            <h1>
+                <span>TraceIR Defensive Forensics Report</span>
+                <span class="badge badge-high">HIGH</span>
+            </h1>
+            <div>Suspicious PowerShell Execution With Outbound Activity</div>
+            <div class="meta-strip">
+                <div>Incident ID: <strong><code>INC-DEMO-PS-001</code></strong></div>
+                <div>Host: <strong><code>WIN-ENG-042</code></strong></div>
+                <div>Generated: <strong><code>2026-09-06T14:40:00Z</code></strong></div>
+                <div>Status: <strong>INVESTIGATING</strong></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Executive Summary</h3>
+            <p>A synthetic user-session alert identifies an unusual PowerShell child process and nearby outbound activity.</p>
+            <div class="meta-strip">
+                <div>Total Timeline Events: <strong>8</strong></div>
+                <div>Timeline Span: <strong><code>2026-09-06T13:55:00Z</code></strong> &rarr; <strong><code>2026-09-06T14:32:07.400000Z</code></strong></div>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <h3>Detection Rule Metadata (Sigma-Style)</h3>
+            <div class="grid-2">
+                <div><strong>Rule ID:</strong> <code>sigma-proc-creation-ps-benign-diag-001</code></div>
+                <div><strong>Rule Title:</strong> PowerShell Diagnostic Process Execution with NonInteractive Flag</div>
+                <div><strong>Level:</strong> <span class="badge badge-high">HIGH</span></div>
+                <div><strong>Status:</strong> experimental</div>
+                <div><strong>Author:</strong> Swaraj Singh</div>
+                <div><strong>Rule Date:</strong> 2026-09-01</div>
+            </div>
+            <p style="margin-top: 10px;"><strong>Description:</strong> Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.</p>
+            <div style="margin-top: 10px;"><strong>ATT&CK Tags:</strong> <span class="badge badge-tag">attack.execution</span><span class="badge badge-tag">attack.t1059.001</span><span class="badge badge-tag">attack.defense_evasion</span><span class="badge badge-tag">attack.t1027</span></div>
+            <p><strong>Detection ATT&amp;CK context:</strong> T1059.001, T1027 (context only)</p>
+        </div>
+
+
+        <div class="card">
+            <h3>Forensic Collection Integrity & Health</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Collector Source</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Records</th>
+                        <th>Error Diagnostic</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+        <tr>
+            <td><code>process_tree</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">2</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+
+        <tr>
+            <td><code>event_logs</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">2</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+
+        <tr>
+            <td><code>network_connections</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">1</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+
+        <tr>
+            <td><code>file_hashes</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">1</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+
+        <tr>
+            <td><code>user_sessions</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">1</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+
+        <tr>
+            <td><code>persistence</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">0</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Reconstructed Incident Timeline (UTC)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp (UTC)</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Severity</th>
+                        <th>Event Summary</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T13:55:00Z</code><small>observed</small></td>
+            <td><code>user_sessions</code></td>
+            <td><span class="badge badge-tag">user_session</span></td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>User/session evidence observed: [USER_1]</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:31:50Z</code><small>observed</small></td>
+            <td><code>file_hashes</code></td>
+            <td><span class="badge badge-tag">file_evaluated</span></td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>File hash evidence observed: C:\Tools\diagnostic-helper.ps1</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:31:58Z</code><small>observed</small></td>
+            <td><code>event_logs</code></td>
+            <td><span class="badge badge-tag">security_event</span></td>
+            <td><span class="badge badge-low">LOW</span></td>
+            <td>Event log record observed: Microsoft-Windows-Security-Auditing/4688</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:31:58Z</code><small>observed</small></td>
+            <td><code>process_tree</code></td>
+            <td><span class="badge badge-tag">process_spawned</span></td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>Process observed: C:\Windows\explorer.exe</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:32:04Z</code><small>observed</small></td>
+            <td><code>alert</code></td>
+            <td><span class="badge badge-tag">alert_triggered</span></td>
+            <td><span class="badge badge-high">HIGH</span></td>
+            <td>Alert triggered: Suspicious PowerShell Execution With Outbound Activity</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:32:04Z</code><small>observed</small></td>
+            <td><code>event_logs</code></td>
+            <td><span class="badge badge-tag">security_event</span></td>
+            <td><span class="badge badge-high">HIGH</span></td>
+            <td>Event log record observed: Microsoft-Windows-Security-Auditing/4688</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:32:04Z</code><small>observed</small></td>
+            <td><code>process_tree</code></td>
+            <td><span class="badge badge-tag">process_spawned</span></td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>Process observed: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</td>
+        </tr>
+
+
+        <tr>
+            <td class="ts-cell"><code>2026-09-06T14:32:07.400000Z</code><small>observed</small></td>
+            <td><code>network_connections</code></td>
+            <td><span class="badge badge-tag">network_connection</span></td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>Network connection observed to 203.0.113.24:443</td>
+        </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Findings Requiring Analyst Review</h3>
+            <ul><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: ps-proc-002, ps-net-001 <br>ATT&amp;CK context: T1059.001 (context_only), T1027 (context_only) <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&amp;CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.</small></li></ul>
+            <p>Detection ATT&amp;CK context is not presented as independently supported by a derived relationship.</p>
+        </div>
+    </div>
+</body>
+</html>

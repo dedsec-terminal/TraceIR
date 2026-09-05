@@ -1,0 +1,30 @@
+[
+  {
+    "analyst_note": "Validate the source endpoint and task, registry, or service context before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1053.005"
+      }
+    ],
+    "attack_context_source": "detection_context",
+    "attack_techniques": [],
+    "basis": [
+      "persistence-category evidence was observed",
+      "the fixture is explicitly data-only synthetic telemetry"
+    ],
+    "classification": "observed",
+    "evidence_refs": [
+      "persist-001"
+    ],
+    "finding_id": "persistence-telemetry-persist-001",
+    "limitations": [
+      "No persistence action was performed on the actual machine.",
+      "An observed persistence indicator does not establish execution, maliciousness, or compromise.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+    ],
+    "severity": "medium",
+    "title": "Synthetic persistence telemetry requires analyst review"
+  }
+]

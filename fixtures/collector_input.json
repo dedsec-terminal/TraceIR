@@ -27,7 +27,7 @@
       "timestamp_utc": "2026-09-05T12:00:05Z",
       "pid": 4892,
       "protocol": "TCP",
-      "local_addr": "10.14.88.21",
+      "local_addr": "192.0.2.10",
       "local_port": 50124,
       "remote_addr": "198.51.100.42",
       "remote_port": 443,
@@ -39,9 +39,9 @@
       "timestamp_utc": "2026-09-05T12:00:15Z",
       "pid": 4892,
       "protocol": "UDP",
-      "local_addr": "10.14.88.21",
+      "local_addr": "192.0.2.10",
       "local_port": 53535,
-      "remote_addr": "10.14.0.2",
+      "remote_addr": "192.0.2.53",
       "remote_port": 53,
       "state": "CLOSED",
       "direction": "outbound"
@@ -104,7 +104,7 @@
       "username": "CORP_DOMAIN\\analyst_jdoe",
       "session_id": 2,
       "logon_type": "Interactive (Type 2)",
-      "client_name": "WORKSTATION-SEC-09",
+      "client_name": "WIN-ENG-042",
       "elevated": false
     }
   ]

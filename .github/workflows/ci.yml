@@ -42,7 +42,18 @@ jobs:
       run: |
         python -m traceir verify examples/sample-incident
         python -m traceir validate-case examples/sample-incident
+        python scripts/generate_demo_cases.py --check
+        for case in examples/demo-cases/*; do
+          if [ -d "$case" ]; then
+            python -m traceir verify "$case"
+            python -m traceir validate-case "$case"
+          fi
+        done
+        python scripts/check_public_privacy.py
         python scripts/regenerate_sample.py --check
+
+    - name: Build static Pages site
+      run: python scripts/build_pages.py --output /tmp/traceir-pages
 
     - name: Verify HMAC and tamper rejection
       run: |
@@ -97,6 +108,19 @@ jobs:
         python scripts/regenerate_sample.py --check
         python -m traceir verify examples/sample-incident
         python -m traceir validate-case examples/sample-incident
+        python scripts/generate_demo_cases.py --check
+        Get-ChildItem -LiteralPath examples\demo-cases -Directory | ForEach-Object {
+          python -m traceir verify $_.FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m traceir validate-case $_.FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        }
+        python scripts/check_public_privacy.py
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    - name: Build static Pages site
+      shell: pwsh
+      run: python scripts/build_pages.py --output pages-site-ci
 
     - name: Reject tampered evidence
       shell: pwsh

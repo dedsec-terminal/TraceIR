@@ -18,7 +18,7 @@
         "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
-    "status": {"enum": ["success", "partial", "error"]},
+    "status": {"enum": ["success", "partial", "error", "unavailable"]},
     "records": {"type": "array", "items": {"type": "object"}},
     "error_message": {"type": ["string", "null"]},
     "metadata": {"type": "object"}

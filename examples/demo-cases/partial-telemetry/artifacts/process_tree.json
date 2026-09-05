@@ -1,0 +1,27 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "process_tree",
+    "collected_at_utc": "2026-09-06T16:10:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "SOC-LAB-009",
+    "incident_id": "INC-DEMO-PARTIAL-001",
+    "payload_sha256": "ef59d9ab5b5cba602de243b4fb9ca239afc067ea39993193442f83f57211dfa1",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "command_line": "diagnostic-runner.exe --inventory",
+      "event_id": "partial-proc-001",
+      "image": "C:\\Tools\\diagnostic-runner.exe",
+      "integrity_level": "Medium",
+      "pid": 3012,
+      "ppid": 680,
+      "timestamp_utc": "2026-09-06T15:59:58Z",
+      "user": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

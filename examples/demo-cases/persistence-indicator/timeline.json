@@ -1,0 +1,143 @@
+{
+  "end_time_utc": "2026-09-06T11:05:00Z",
+  "events": [
+    {
+      "category": "event_logs",
+      "details": {
+        "action": "scheduled_task_observed",
+        "collected_at_utc": "2026-09-06T11:20:00Z",
+        "event_id": "persist-log-001",
+        "host": "CORP-WS-117",
+        "message": "Synthetic task metadata was observed in an exported fixture; no task was created.",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-TaskScheduler",
+        "record_id": 106,
+        "severity": "medium",
+        "source_event_id": "persist-log-001",
+        "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY",
+        "timestamp_utc": "2026-09-06T11:04:52Z"
+      },
+      "event_id": "persist-log-001",
+      "event_time_status": "observed",
+      "event_type": "scheduled_task_observed",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/0",
+      "severity": "medium",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-TaskScheduler/106",
+      "timestamp_utc": "2026-09-06T11:04:52Z"
+    },
+    {
+      "category": "persistence",
+      "details": {
+        "action": "scheduled_task_observed",
+        "collected_at_utc": "2026-09-06T11:20:00Z",
+        "enabled": true,
+        "event_id": "persist-001",
+        "host": "CORP-WS-117",
+        "mechanism": "ScheduledTask",
+        "name": "SyntheticHealthAudit",
+        "performed_on_host": false,
+        "provenance": "synthetic_local_collector",
+        "severity": "medium",
+        "source_event_id": "persist-001",
+        "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY",
+        "task_path": "\\TraceIR\\SyntheticHealthAudit",
+        "timestamp_utc": "2026-09-06T11:04:52Z",
+        "trigger": "Daily at 12:00"
+      },
+      "event_id": "persist-001",
+      "event_time_status": "observed",
+      "event_type": "scheduled_task_observed",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/persistence.json#records/0",
+      "severity": "medium",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Persistence evidence observed: ScheduledTask",
+      "timestamp_utc": "2026-09-06T11:04:52Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "collected_at_utc": "2026-09-06T11:20:00Z",
+        "command_line": "schtasks.exe /query /tn TraceIR-SyntheticHealthAudit",
+        "event_id": "persist-proc-001",
+        "host": "CORP-WS-117",
+        "image": "C:\\Windows\\System32\\schtasks.exe",
+        "integrity_level": "Medium",
+        "pid": 1740,
+        "ppid": 680,
+        "provenance": "synthetic_local_collector",
+        "source_event_id": "persist-proc-001",
+        "timestamp_utc": "2026-09-06T11:04:52Z",
+        "user": "[USER_1]"
+      },
+      "event_id": "persist-proc-001",
+      "event_time_status": "observed",
+      "event_type": "process_spawned",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/process_tree.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process observed: C:\\Windows\\System32\\schtasks.exe",
+      "timestamp_utc": "2026-09-06T11:04:52Z"
+    },
+    {
+      "category": "alert",
+      "details": {
+        "alert_id": "ALR-DEMO-PERSIST-001",
+        "collected_at_utc": "2026-09-06T11:05:00Z",
+        "detection": {
+          "author": "Swaraj Singh",
+          "date": "2026-09-06",
+          "description": "Synthetic data-only detection metadata for a scheduled-task persistence indicator.",
+          "detection": {
+            "condition": "selection",
+            "selection": {
+              "EventType": "scheduled_task"
+            }
+          },
+          "falsepositives": [
+            "Approved endpoint management and maintenance tasks"
+          ],
+          "investigation_profile": "persistence-investigation",
+          "level": "medium",
+          "logsource": {
+            "category": "persistence",
+            "product": "windows"
+          },
+          "references": [
+            "https://attack.mitre.org/techniques/T1053/005/"
+          ],
+          "rule_id": "sigma-persistence-indicator-synthetic-001",
+          "rule_title": "Synthetic Scheduled Task Persistence Indicator",
+          "status": "experimental",
+          "tags": [
+            "attack.persistence",
+            "attack.t1053.005"
+          ]
+        },
+        "host": "CORP-WS-117",
+        "host_id": "CORP-WS-117",
+        "provenance": "alert_intake",
+        "severity": "medium",
+        "source_event_id": "ALR-DEMO-PERSIST-001",
+        "summary": "Synthetic scheduled-task telemetry was observed and routed to a data-only persistence investigation.",
+        "title": "Persistence Indicator Investigation"
+      },
+      "event_id": "evt_alert_ALR-DEMO-PERSIST-001",
+      "event_time_status": "observed",
+      "event_type": "alert_triggered",
+      "evidence_origin": "observed",
+      "raw_record_ref": null,
+      "severity": "medium",
+      "source_collector": "alert_intake",
+      "summary": "Alert triggered: Persistence Indicator Investigation",
+      "timestamp_utc": "2026-09-06T11:05:00Z"
+    }
+  ],
+  "generated_at_utc": "2026-09-06T11:20:00Z",
+  "incident_id": "INC-DEMO-PERSIST-001",
+  "start_time_utc": "2026-09-06T11:04:52Z",
+  "total_events": 4
+}

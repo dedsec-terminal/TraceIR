@@ -3,7 +3,7 @@
 > Malicious intent is not established. ATT&CK context describes detection/behavior context, not attribution.
 
 **Incident ID**: `INC-SAMPLE-TRACEIR`<br>
-**Host Target**: `[HOST_1]`<br>
+**Host Target**: `WIN-ENG-042`<br>
 **Investigation Timestamp (UTC)**: `2026-09-05T12:05:00Z`<br>
 **Triage Status**: `INVESTIGATING`<br>
 **Severity**: `HIGH`
@@ -11,7 +11,7 @@
 ---
 
 ## 1. Executive Summary
-An automated forensic evidence collection cycle was executed for host `[HOST_1]` triggered by alert **"Suspicious PowerShell Diagnostic Invocation"**.
+An automated forensic evidence collection cycle was executed for host `WIN-ENG-042` triggered by alert **"Suspicious PowerShell Diagnostic Invocation"**.
 TraceIR safely collected forensic artifacts across **6 discrete telemetry categories**, reconstructed an evidence timeline containing **11 events**, and generated an integrity-verified incident bundle.
 
 - **Primary Alert**: Suspicious PowerShell Diagnostic Invocation
@@ -23,7 +23,7 @@ TraceIR safely collected forensic artifacts across **6 discrete telemetry catego
 ## 2. Alert & Detection Context
 - **Alert ID**: `ALR-20260905-001`
 - **Trigger Timestamp**: `2026-09-05T12:00:00Z`
-- **Host ID**: `[HOST_1]`
+- **Host ID**: `WIN-ENG-042`
 
 ### Detection Rule Metadata (Sigma-Style)
 - **Rule ID**: `sigma-proc-creation-ps-benign-diag-001`
@@ -73,13 +73,14 @@ Events are strictly ordered in UTC and normalized across all available telemetry
 | `2026-09-05T12:00:00Z` | `event_logs` | `security_event` | `HIGH` | Event log record observed: Microsoft-Windows-Security-Auditing/4688 |
 | `2026-09-05T12:00:00Z` | `process_tree` | `process_spawned` | `INFO` | Process observed: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe |
 | `2026-09-05T12:00:05Z` | `network_connections` | `network_connection` | `INFO` | Network connection observed to 198.51.100.42:443 |
-| `2026-09-05T12:00:15Z` | `network_connections` | `network_connection` | `INFO` | Network connection observed to 198.51.100.2:53 |
+| `2026-09-05T12:00:15Z` | `network_connections` | `network_connection` | `INFO` | Network connection observed to 192.0.2.53:53 |
 
 ---
 
 ## 5. Findings Requiring Analyst Review
 - **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-001; limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.; ATT&CK context: T1059.001 (context_only), T1027 (context_only)
 - **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-002; limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.; ATT&CK context: T1059.001 (context_only), T1027 (context_only)
+- **Synthetic persistence telemetry requires analyst review** (`medium`) — classification: `observed`; evidence: persist-001; limitations: No persistence action was performed on the actual machine.; An observed persistence indicator does not establish execution, maliciousness, or compromise.; Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.; ATT&CK context: T1059.001 (context_only), T1027 (context_only)
 
 Finding ATT&CK mappings are evidence-aware. Detection context is not presented as independently supported by a derived relationship.
 

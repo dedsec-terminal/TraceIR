@@ -3,25 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Local static viewer for a TraceIR defensive DFIR case bundle">
-  <title>TraceIR Case Explorer</title>
+  <meta name="description" content="Interactive synthetic TraceIR DFIR investigation case.">
+  <title>TraceIR / Investigation</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="hero">
-      <p class="eyebrow">TRACEIR / DEFENSIVE FORENSICS</p>
-      <h1>Case Explorer</h1>
-      <p id="case-subtitle">Loading the bundled synthetic case…</p>
-      <div class="actions"><button id="reload" type="button">Reload case</button><a href="https://github.com/dedsec-terminal/TraceIR#readme">Repository documentation</a></div>
-    </header>
-    <p id="case-banner" class="case-banner" role="note" hidden></p>
-    <section id="summary" class="cards" aria-label="Case summary"></section>
-    <section class="panel"><h2>Collection completeness</h2><div id="completeness" class="status-grid"></div></section>
-    <section class="panel"><h2>Findings</h2><div id="findings" class="finding-list"></div></section>
-    <section class="panel"><h2>Timeline</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Category</th><th>Action</th><th>Severity</th><th>Summary</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
-    <p id="error" class="error" role="alert" hidden></p>
+  <a class="skip-link" href="#case-main">Skip to investigation</a>
+  <header class="case-header">
+    <div class="case-header-inner">
+      <a class="case-brand" href="../" aria-label="TraceIR home"><span class="mark">/</span><span>TRACE<span>IR</span></span></a>
+      <div class="case-breadcrumb"><a href="../">Product overview</a><span>/</span><strong>Investigation workspace</strong></div>
+      <a class="case-github" href="https://github.com/dedsec-terminal/TraceIR">Source ↗</a>
+    </div>
+  </header>
+  <main id="case-main" class="case-shell">
+    <div class="case-toolbar"><a class="back-link" href="../">← Back to TraceIR</a><label for="case-picker">CASE LIBRARY <select id="case-picker" aria-label="Select synthetic investigation"><option>Loading cases…</option></select></label></div>
+    <section id="case-view" hidden>
+      <div id="case-flag" class="case-flag" role="note"></div>
+      <header class="case-hero">
+        <div class="case-title-block"><div class="eyebrow">TRACEIR / CASE RECORD <span id="case-number"></span></div><h1 id="case-title">—</h1><p id="case-summary">—</p></div>
+        <div class="case-identity"><div><span>CASE ID</span><strong id="incident-id">—</strong></div><div><span>HOST</span><strong id="host-id">—</strong></div><div><span>PROFILE</span><strong id="profile-id">—</strong></div><div><span>CREATED</span><strong id="created-at">—</strong></div></div>
+      </header>
+      <div id="case-statuses" class="status-row"></div>
+
+      <section class="evidence-path section-block" aria-labelledby="path-title"><div class="block-heading"><div><span class="block-index">01</span><h2 id="path-title">Investigation path</h2></div><p>How this alert moved through TraceIR.</p></div><div id="path-steps" class="path-steps"></div></section>
+
+      <div class="case-grid">
+        <section class="section-block" aria-labelledby="detection-title"><div class="block-heading"><div><span class="block-index">02</span><h2 id="detection-title">Detection context</h2></div><span class="micro-label">METADATA / CONTEXT ONLY</span></div><div id="detection-context" class="detection-box"></div></section>
+        <section class="section-block" aria-labelledby="plan-title"><div class="block-heading"><div><span class="block-index">03</span><h2 id="plan-title">Collection plan</h2></div><span class="micro-label">BOUNDED SCOPE</span></div><div id="collection-plan" class="plan-box"></div></section>
+      </div>
+
+      <section class="section-block" aria-labelledby="completeness-title"><div class="block-heading"><div><span class="block-index">04</span><h2 id="completeness-title">Evidence completeness</h2></div><p>Unavailable is not the same as negative.</p></div><div id="completeness" class="completeness-grid"></div><div id="health" class="health-table"></div></section>
+
+      <div class="case-grid evidence-grid">
+        <section class="section-block" aria-labelledby="process-title"><div class="block-heading"><div><span class="block-index">05</span><h2 id="process-title">Process context</h2></div><span class="micro-label">OBSERVED</span></div><div id="process-tree" class="process-tree" role="tree" aria-label="Observed process tree"></div></section>
+        <section class="section-block" aria-labelledby="correlation-title"><div class="block-heading"><div><span class="block-index">06</span><h2 id="correlation-title">Explainable relationship</h2></div><span class="micro-label">DERIVED</span></div><div id="correlation" class="correlation-view"></div></section>
+      </div>
+
+      <section class="section-block" aria-labelledby="timeline-title"><div class="block-heading"><div><span class="block-index">07</span><h2 id="timeline-title">Normalized timeline</h2></div><p id="timeline-note">Event time remains distinct from collection time.</p></div><ol id="timeline" class="timeline-list"></ol></section>
+
+      <div class="case-grid">
+        <section class="section-block" aria-labelledby="findings-title"><div class="block-heading"><div><span class="block-index">08</span><h2 id="findings-title">Analyst findings</h2></div><span class="micro-label">EVIDENCE-BACKED</span></div><div id="findings" class="findings-list"></div></section>
+        <section class="section-block" aria-labelledby="attack-title"><div class="block-heading"><div><span class="block-index">09</span><h2 id="attack-title">ATT&amp;CK context</h2></div><span class="micro-label">NOT ATTRIBUTION</span></div><div id="attack-context" class="attack-list"></div></section>
+      </div>
+
+      <section class="integrity-panel section-block" aria-labelledby="integrity-title"><div class="block-heading"><div><span class="block-index">10</span><h2 id="integrity-title">Case integrity</h2></div><span id="integrity-badge" class="integrity-badge">—</span></div><div id="integrity-grid" class="integrity-grid"></div><p class="integrity-explainer">TraceIR checks document structure, cross-document references, file digests, bundle digest, and custody records. Verification detects inconsistency; it does not certify legal chain of custody.</p></section>
+
+      <div class="case-grid">
+        <section class="section-block" aria-labelledby="custody-title"><div class="block-heading"><div><span class="block-index">11</span><h2 id="custody-title">Custody trail</h2></div><span class="micro-label">APPEND-ONLY LOG</span></div><ol id="custody" class="custody-list"></ol></section>
+        <section class="section-block" aria-labelledby="limits-title"><div class="block-heading"><div><span class="block-index">12</span><h2 id="limits-title">Limitations &amp; next steps</h2></div><span class="micro-label">ANALYST JUDGMENT</span></div><div id="limitations" class="limitations-list"></div></section>
+      </div>
+    </section>
+    <section id="loading" class="loading-state"><span class="loading-mark">/</span><h1>Loading evidence record</h1><p>Reading the generated synthetic case bundle…</p></section>
+    <p id="error" class="error-state" role="alert" hidden></p>
   </main>
+  <footer class="case-footer"><span>TRACEIR / SYNTHETIC INVESTIGATION WORKSPACE</span><a href="https://github.com/dedsec-terminal/TraceIR">View source ↗</a></footer>
   <script src="app.js" defer></script>
 </body>
 </html>

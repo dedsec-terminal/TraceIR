@@ -1,0 +1,14 @@
+{"case_id": "INC-DEMO-AUTH-001", "component": "alert_intake", "evidence_id": "alert:ALR-DEMO-AUTH-001", "operation": "INGESTED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "synthetic_local_collector", "evidence_id": "event_logs", "operation": "COLLECTED", "sha256": "bbaa4d39a0125c9f101d48b8c0cc0589a69e198e791338808a4bd9b29d9c8527", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "synthetic_local_collector", "evidence_id": "user_sessions", "operation": "COLLECTED", "sha256": "572278a639a38bcfa27fc00b0e9b7b940ff58389942cc5d0caa4d79f809d6489", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "synthetic_local_collector", "evidence_id": "process_tree", "operation": "COLLECTED", "sha256": "48f4ec547e6bee95aca8b374c029623645797e68d0f9c4f3581497b396c34dba", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "timeline", "evidence_id": "auth-log-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "timeline", "evidence_id": "auth-log-002", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "timeline", "evidence_id": "auth-proc-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "timeline", "evidence_id": "auth-log-003", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "timeline", "evidence_id": "auth-user-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "findings", "evidence_id": "auth-sequence-auth-log-002-auth-log-003", "operation": "FINDING_CREATED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "correlation", "evidence_id": "INC-DEMO-AUTH-001", "operation": "CORRELATED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "bundle", "evidence_id": "INC-DEMO-AUTH-001", "operation": "PACKAGED", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "manifest", "evidence_id": "0d78850bf408af8b2f748b90cd561d5c7938a6fb27b73bb18725b6f8a7214b65", "operation": "HASHED", "sha256": "0d78850bf408af8b2f748b90cd561d5c7938a6fb27b73bb18725b6f8a7214b65", "timestamp_utc": "2026-09-06T09:30:00Z"}
+{"case_id": "INC-DEMO-AUTH-001", "component": "manifest", "details": {"verified": true}, "evidence_id": "6d5ec75ce71b138c98bd02e8342a5f0d012855b650ae1b077a992223cf3e730a", "operation": "VERIFIED", "sha256": "6d5ec75ce71b138c98bd02e8342a5f0d012855b650ae1b077a992223cf3e730a", "timestamp_utc": "2026-09-06T09:30:00Z"}

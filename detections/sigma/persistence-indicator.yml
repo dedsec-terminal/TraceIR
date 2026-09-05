@@ -1,0 +1,22 @@
+id: sigma-persistence-indicator-synthetic-001
+title: Synthetic Scheduled Task Persistence Indicator
+status: experimental
+level: medium
+description: Synthetic data-only detection metadata for a scheduled-task persistence indicator.
+author: Swaraj Singh
+date: 2026-09-06
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: persistence
+  product: windows
+detection:
+  selection:
+    EventType: scheduled_task
+  condition: selection
+falsepositives:
+  - Approved endpoint management and maintenance tasks
+investigation_profile: persistence-investigation

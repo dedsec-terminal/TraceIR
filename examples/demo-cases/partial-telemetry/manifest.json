@@ -1,0 +1,80 @@
+{
+  "bundle_digest": "56a3aa5c935aec4ac5d70c0c6e8a60c3ca67674b3840146fe3339a1ea7e25c35",
+  "files": {
+    "artifacts/event_logs.json": {
+      "relative_path": "artifacts/event_logs.json",
+      "sha256": "024519005db484afd2a727bec9044ce217027083d3d18b20e10e653d030bd5da",
+      "size_bytes": 733
+    },
+    "artifacts/file_hashes.json": {
+      "relative_path": "artifacts/file_hashes.json",
+      "sha256": "386910f4eead3690570823edfa4eb69e14a42852ca1dfa61eae6b96dee4f844f",
+      "size_bytes": 518
+    },
+    "artifacts/network_connections.json": {
+      "relative_path": "artifacts/network_connections.json",
+      "sha256": "b7f02bfc63d3e9c3bc2ff824917f2e888bbbc4eb1e87a5985627e14617854a77",
+      "size_bytes": 830
+    },
+    "artifacts/process_tree.json": {
+      "relative_path": "artifacts/process_tree.json",
+      "sha256": "907b57a8c4f0f19b2e9651c1c817bbc6cd72ef7e3a427e58d7673be83c83d307",
+      "size_bytes": 778
+    },
+    "artifacts/user_sessions.json": {
+      "relative_path": "artifacts/user_sessions.json",
+      "sha256": "099a4079bef5f310bb2ab8a3f5c11edb8e78115a3e98426ba2fb2919bab5f99d",
+      "size_bytes": 762
+    },
+    "completeness.json": {
+      "relative_path": "completeness.json",
+      "sha256": "2aab9a14d64b977a601ede9085997ee6af39c2e16198e57904dd0b914d68d227",
+      "size_bytes": 815
+    },
+    "custody.jsonl": {
+      "relative_path": "custody.jsonl",
+      "sha256": "860950d8a3118c2f1d4001123c9a693d5b115c25106f2f0a37cae4e939303804",
+      "size_bytes": 3071
+    },
+    "findings.json": {
+      "relative_path": "findings.json",
+      "sha256": "18dd11b76c6a636efd174d69bfc8d0754c32dd75cf87bb76c55d3f6f197cbfcf",
+      "size_bytes": 1131
+    },
+    "incident.json": {
+      "relative_path": "incident.json",
+      "sha256": "4412952eb8a3c6f05dfa0098c20346d71817ffda7ebd38aafc495eee851f5ad2",
+      "size_bytes": 6079
+    },
+    "report.html": {
+      "relative_path": "report.html",
+      "sha256": "0de4be263d85a6cdee02c6affd73ad46aff61396122b68502744b376b268b6fa",
+      "size_bytes": 12205
+    },
+    "report.md": {
+      "relative_path": "report.md",
+      "sha256": "4da3e180bac628a0f5cc259caee1c6bba61745592bbe820ff8cd02eabfe6c054",
+      "size_bytes": 4370
+    },
+    "timeline.json": {
+      "relative_path": "timeline.json",
+      "sha256": "4866b3e9c65387a8f8bbb3e5cf2f1755d9bbfb7661eb258adc245f29bd7606b7",
+      "size_bytes": 5213
+    }
+  },
+  "generated_at_utc": "2026-09-06T16:10:00Z",
+  "incident_id": "INC-DEMO-PARTIAL-001",
+  "manifest_version": "traceir.manifest.v1",
+  "pipeline_version": "0.1.0",
+  "required_files": [
+    "completeness.json",
+    "custody.jsonl",
+    "findings.json",
+    "incident.json",
+    "manifest.json",
+    "report.html",
+    "report.md",
+    "timeline.json",
+    "verification.json"
+  ]
+}

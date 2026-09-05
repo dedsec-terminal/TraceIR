@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "case_mode": "synthetic",
+      "completeness": "COMPLETE",
+      "host_id": "WIN-ENG-042",
+      "incident_id": "INC-DEMO-PS-001",
+      "integrity": "VERIFIED",
+      "profile_id": "powershell-investigation",
+      "severity": "high",
+      "slug": "powershell-network",
+      "status": "investigating",
+      "summary": "A synthetic user-session alert identifies an unusual PowerShell child process and nearby outbound activity.",
+      "timeline_events": 8,
+      "title": "Suspicious PowerShell Execution With Outbound Activity"
+    },
+    {
+      "case_mode": "synthetic",
+      "completeness": "COMPLETE",
+      "host_id": "FIN-LT-018",
+      "incident_id": "INC-DEMO-AUTH-001",
+      "integrity": "VERIFIED",
+      "profile_id": "credential-investigation",
+      "severity": "medium",
+      "slug": "authentication-anomaly",
+      "status": "investigating",
+      "summary": "Repeated synthetic authentication failures were followed by a successful session.",
+      "timeline_events": 6,
+      "title": "Authentication Anomaly Investigation"
+    },
+    {
+      "case_mode": "synthetic",
+      "completeness": "COMPLETE",
+      "host_id": "CORP-WS-117",
+      "incident_id": "INC-DEMO-PERSIST-001",
+      "integrity": "VERIFIED",
+      "profile_id": "persistence-investigation",
+      "severity": "medium",
+      "slug": "persistence-indicator",
+      "status": "investigating",
+      "summary": "Synthetic scheduled-task telemetry was observed and routed to a data-only persistence investigation.",
+      "timeline_events": 4,
+      "title": "Persistence Indicator Investigation"
+    },
+    {
+      "case_mode": "synthetic",
+      "completeness": "PARTIAL",
+      "host_id": "SOC-LAB-009",
+      "incident_id": "INC-DEMO-PARTIAL-001",
+      "integrity": "VERIFIED",
+      "profile_id": "partial-endpoint-investigation",
+      "severity": "medium",
+      "slug": "partial-telemetry",
+      "status": "partial",
+      "summary": "A suspicious process alert triggered a bounded investigation while optional endpoint evidence remained incomplete.",
+      "timeline_events": 4,
+      "title": "Investigation With Incomplete Endpoint Telemetry"
+    }
+  ],
+  "schema_version": "traceir.demo-catalog.v1"
+}

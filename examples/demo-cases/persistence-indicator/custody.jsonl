@@ -1,0 +1,12 @@
+{"case_id": "INC-DEMO-PERSIST-001", "component": "alert_intake", "evidence_id": "alert:ALR-DEMO-PERSIST-001", "operation": "INGESTED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "synthetic_local_collector", "evidence_id": "persistence", "operation": "COLLECTED", "sha256": "30aac9f1279d2bc92db66508b55f17325e6ce45604148f2ffdb949927108d7f7", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "synthetic_local_collector", "evidence_id": "process_tree", "operation": "COLLECTED", "sha256": "f3c5d13b04c777beb3efd7e8f916ae0295e34d701dd249ab9d67e7014fbba66f", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "synthetic_local_collector", "evidence_id": "event_logs", "operation": "COLLECTED", "sha256": "59f80d04459bde46bfd98c6780509afec5d8f48e50d0ccca1cbe1b2a190a0ea5", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "timeline", "evidence_id": "persist-log-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "timeline", "evidence_id": "persist-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "timeline", "evidence_id": "persist-proc-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "findings", "evidence_id": "persistence-telemetry-persist-001", "operation": "FINDING_CREATED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "correlation", "evidence_id": "INC-DEMO-PERSIST-001", "operation": "CORRELATED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "bundle", "evidence_id": "INC-DEMO-PERSIST-001", "operation": "PACKAGED", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "manifest", "evidence_id": "7527d97827d754d49818cc088691bbc13191b5219637712544132a96755bc325", "operation": "HASHED", "sha256": "7527d97827d754d49818cc088691bbc13191b5219637712544132a96755bc325", "timestamp_utc": "2026-09-06T11:20:00Z"}
+{"case_id": "INC-DEMO-PERSIST-001", "component": "manifest", "details": {"verified": true}, "evidence_id": "ba7bf5c7ec7f11013ce979c1ca41668ccea249b898ad3bc7c4b98cc225d0222b", "operation": "VERIFIED", "sha256": "ba7bf5c7ec7f11013ce979c1ca41668ccea249b898ad3bc7c4b98cc225d0222b", "timestamp_utc": "2026-09-06T11:20:00Z"}

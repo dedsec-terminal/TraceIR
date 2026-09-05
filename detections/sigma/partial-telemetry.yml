@@ -1,0 +1,22 @@
+id: sigma-partial-telemetry-synthetic-001
+title: Suspicious Process Alert With Incomplete Endpoint Telemetry
+status: experimental
+level: medium
+description: Synthetic detection metadata for a process alert where optional endpoint evidence may be unavailable.
+author: Swaraj Singh
+date: 2026-09-06
+references:
+  - https://attack.mitre.org/techniques/T1059/
+tags:
+  - attack.execution
+  - attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    EventType: process_creation
+  condition: selection
+falsepositives:
+  - Administrative or software deployment activity
+investigation_profile: partial-endpoint-investigation

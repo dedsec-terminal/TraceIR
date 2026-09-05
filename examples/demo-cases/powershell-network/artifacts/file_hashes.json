@@ -1,0 +1,25 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "file_hashes",
+    "collected_at_utc": "2026-09-06T14:40:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WIN-ENG-042",
+    "incident_id": "INC-DEMO-PS-001",
+    "payload_sha256": "2e1a28c0a8dce54b93d7585f1e5c604c671481f6986d182c17b2dbfdb1f01b9d",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "ps-file-001",
+      "path": "C:\\Tools\\diagnostic-helper.ps1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 512,
+      "status": "synthetic_fixture",
+      "timestamp_utc": "2026-09-06T14:31:50Z"
+    }
+  ],
+  "status": "success"
+}

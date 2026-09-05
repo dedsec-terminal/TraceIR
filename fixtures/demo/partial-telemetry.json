@@ -1,0 +1,37 @@
+{
+  "scenario_id": "partial-telemetry",
+  "incident_id": "INC-DEMO-PARTIAL-001",
+  "collection_time_utc": "2026-09-06T16:10:00Z",
+  "generated_at_utc": "2026-09-06T16:10:00Z",
+  "unavailable_categories": ["file_hashes"],
+  "partial_categories": ["user_sessions"],
+  "alert": {
+    "alert_id": "ALR-DEMO-PARTIAL-001",
+    "title": "Investigation With Incomplete Endpoint Telemetry",
+    "severity": "medium",
+    "timestamp_utc": "2026-09-06T16:00:00Z",
+    "host_id": "SOC-LAB-009",
+    "summary": "A suspicious process alert triggered a bounded investigation while optional endpoint evidence remained incomplete.",
+    "details": {
+      "user": "SOC-LAB\\analyst03",
+      "process_name": "diagnostic-runner.exe",
+      "scenario_note": "Absence of evidence is not evidence of absence."
+    },
+    "detection_metadata": {"rule_id": "sigma-partial-telemetry-synthetic-001"}
+  },
+  "collectors": {
+    "process_tree": [
+      {"event_id": "partial-proc-001", "timestamp_utc": "2026-09-06T15:59:58Z", "pid": 3012, "ppid": 680, "image": "C:\\Tools\\diagnostic-runner.exe", "command_line": "diagnostic-runner.exe --inventory", "user": "SOC-LAB\\analyst03", "integrity_level": "Medium"}
+    ],
+    "event_logs": [
+      {"event_id": "partial-log-001", "timestamp_utc": "2026-09-06T15:59:58Z", "provider": "TraceIR-Synthetic-Provider", "record_id": 1001, "message": "Synthetic process alert context is available.", "severity": "medium"}
+    ],
+    "network_connections": [
+      {"event_id": "partial-net-001", "timestamp_utc": "2026-09-06T16:00:01Z", "pid": 3012, "protocol": "TCP", "local_addr": "192.0.2.90", "local_port": 50400, "remote_addr": "203.0.113.90", "remote_port": 443, "state": "ESTABLISHED", "direction": "outbound", "user": "SOC-LAB\\analyst03"}
+    ],
+    "file_hashes": [],
+    "user_sessions": [
+      {"event_id": "partial-user-001", "timestamp_utc": "2026-09-06T15:55:00Z", "username": "SOC-LAB\\analyst03", "session_id": 7, "logon_type": "Interactive", "client_name": "SOC-LAB-009", "elevated": false}
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "alert": {
+    "alert_id": "ALR-DEMO-AUTH-001",
+    "details": {
+      "scenario_note": "Authentication behavior warrants review; credential compromise is not established.",
+      "source_ip": "198.51.100.18",
+      "username": "[USER_1]"
+    },
+    "detection_metadata": {
+      "author": "Swaraj Singh",
+      "date": "2026-09-06",
+      "description": "Synthetic detection metadata for an authentication sequence that requires analyst review.",
+      "detection": {
+        "condition": "selection",
+        "selection": {
+          "EventType": "authentication"
+        }
+      },
+      "falsepositives": [
+        "Password typos, stale credentials, or expected account recovery activity"
+      ],
+      "investigation_profile": "credential-investigation",
+      "level": "medium",
+      "logsource": {
+        "category": "authentication",
+        "product": "windows"
+      },
+      "references": [
+        "https://attack.mitre.org/techniques/T1078/"
+      ],
+      "rule_id": "sigma-auth-anomaly-synthetic-001",
+      "rule_title": "Repeated Authentication Failures Followed by Success",
+      "status": "experimental",
+      "tags": [
+        "attack.credential_access",
+        "attack.t1078"
+      ]
+    },
+    "host_id": "FIN-LT-018",
+    "severity": "medium",
+    "summary": "Repeated synthetic authentication failures were followed by a successful session.",
+    "timestamp_utc": "2026-09-06T09:15:00Z",
+    "title": "Authentication Anomaly Investigation"
+  },
+  "case_mode": "synthetic",
+  "collection_plan": {
+    "after_seconds": 300,
+    "attack_context": [
+      "T1078"
+    ],
+    "before_seconds": 900,
+    "detection_attack_context": [
+      "T1078"
+    ],
+    "detection_rule_id": "sigma-auth-anomaly-synthetic-001",
+    "expected_categories": [
+      "event_logs",
+      "user_sessions",
+      "process_tree"
+    ],
+    "optional_collectors": [
+      "process_tree"
+    ],
+    "requested_collectors": [
+      "event_logs",
+      "user_sessions",
+      "process_tree"
+    ],
+    "required_collectors": [
+      "event_logs",
+      "user_sessions"
+    ]
+  },
+  "collector_health": [
+    {
+      "category": "event_logs",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 3,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "user_sessions",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "process_tree",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    }
+  ],
+  "completeness": {
+    "category_status": {
+      "event_logs": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "process_tree": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "user_sessions": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      }
+    },
+    "coverage": "3/3",
+    "optional_gaps": [],
+    "profile_id": "credential-investigation",
+    "required_failures": [],
+    "status": "COMPLETE"
+  },
+  "created_at_utc": "2026-09-06T09:30:00Z",
+  "evidence_files": [
+    "artifacts/event_logs.json",
+    "artifacts/process_tree.json",
+    "artifacts/user_sessions.json"
+  ],
+  "findings": [
+    {
+      "analyst_note": "Review account, source, and authentication policy context before taking action.",
+      "attack_context": [
+        {
+          "source": "detection",
+          "support": "context_only",
+          "technique": "T1078"
+        }
+      ],
+      "attack_context_source": "detection_context",
+      "attack_techniques": [],
+      "basis": [
+        "repeated authentication failures observed",
+        "a subsequent successful authentication was observed",
+        "related evidence: auth-log-002 → auth-log-003"
+      ],
+      "classification": "observed",
+      "evidence_refs": [
+        "auth-log-002",
+        "auth-log-003"
+      ],
+      "finding_id": "auth-sequence-auth-log-002-auth-log-003",
+      "limitations": [
+        "Authentication behavior warrants review; credential compromise is not established.",
+        "Source endpoint context and account policy were not independently verified.",
+        "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+      ],
+      "severity": "medium",
+      "title": "Authentication sequence warrants analyst review"
+    }
+  ],
+  "host_id": "FIN-LT-018",
+  "incident_id": "INC-DEMO-AUTH-001",
+  "profile_id": "credential-investigation",
+  "schema_version": "traceir.incident.v1",
+  "status": "investigating",
+  "timeline_summary": {
+    "end_time_utc": "2026-09-06T09:15:00Z",
+    "start_time_utc": "2026-09-06T09:10:01Z",
+    "total_events": 6
+  }
+}

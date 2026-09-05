@@ -1,0 +1,33 @@
+[
+  {
+    "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1059"
+      }
+    ],
+    "attack_context_source": "detection_context",
+    "attack_techniques": [],
+    "basis": [
+      "same host",
+      "matching pid",
+      "identity matched or unavailable",
+      "timestamps within 300s",
+      "Process C:\\Tools\\diagnostic-runner.exe (PID 3012) has network evidence to 203.0.113.90."
+    ],
+    "classification": "derived",
+    "evidence_refs": [
+      "partial-proc-001",
+      "partial-net-001"
+    ],
+    "finding_id": "corr-partial-proc-001-partial-net-001",
+    "limitations": [
+      "This relationship does not establish maliciousness, execution success, or compromise.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+    ],
+    "severity": "informational",
+    "title": "Process/network relationship requires analyst review"
+  }
+]

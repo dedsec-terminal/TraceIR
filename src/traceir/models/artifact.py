@@ -14,6 +14,7 @@ class CollectorStatus(str, enum.Enum):
     SUCCESS = "success"
     PARTIAL = "partial"
     ERROR = "error"
+    UNAVAILABLE = "unavailable"
 
 
 @dataclasses.dataclass(frozen=True)

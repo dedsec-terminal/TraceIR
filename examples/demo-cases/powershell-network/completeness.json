@@ -1,0 +1,33 @@
+{
+  "category_status": {
+    "event_logs": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "file_hashes": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "network_connections": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "persistence": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "process_tree": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    },
+    "user_sessions": {
+      "reason": "collected",
+      "status": "COMPLETE"
+    }
+  },
+  "coverage": "6/6",
+  "optional_gaps": [],
+  "profile_id": "powershell-investigation",
+  "required_failures": [],
+  "status": "COMPLETE"
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "powershell-network",
+  "incident_id": "INC-DEMO-PS-001",
+  "collection_time_utc": "2026-09-06T14:40:00Z",
+  "generated_at_utc": "2026-09-06T14:40:00Z",
+  "alert": {
+    "alert_id": "ALR-DEMO-PS-001",
+    "title": "Suspicious PowerShell Execution With Outbound Activity",
+    "severity": "high",
+    "timestamp_utc": "2026-09-06T14:32:04Z",
+    "host_id": "WIN-ENG-042",
+    "summary": "A synthetic user-session alert identifies an unusual PowerShell child process and nearby outbound activity.",
+    "details": {
+      "user": "SOC-LAB\\analyst01",
+      "process_name": "powershell.exe",
+      "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Process | Select-Object -First 5\"",
+      "source_ip": "192.0.2.10",
+      "scenario_note": "Benign diagnostic inspection command; suspicious execution pattern requires analyst review."
+    },
+    "detection_metadata": {
+      "rule_id": "sigma-proc-creation-ps-benign-diag-001"
+    }
+  },
+  "collectors": {
+    "process_tree": [
+      {"event_id": "ps-proc-001", "timestamp_utc": "2026-09-06T14:31:58Z", "pid": 680, "ppid": 420, "image": "C:\\Windows\\explorer.exe", "command_line": "explorer.exe", "user": "SOC-LAB\\analyst01", "integrity_level": "Medium"},
+      {"event_id": "ps-proc-002", "timestamp_utc": "2026-09-06T14:32:04Z", "pid": 4384, "ppid": 680, "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Process | Select-Object -First 5\"", "user": "SOC-LAB\\analyst01", "integrity_level": "Medium"}
+    ],
+    "network_connections": [
+      {"event_id": "ps-net-001", "timestamp_utc": "2026-09-06T14:32:07.400Z", "pid": 4384, "protocol": "TCP", "local_addr": "192.0.2.10", "local_port": 50124, "remote_addr": "203.0.113.24", "remote_port": 443, "state": "ESTABLISHED", "direction": "outbound", "user": "SOC-LAB\\analyst01"}
+    ],
+    "event_logs": [
+      {"event_id": "ps-log-001", "timestamp_utc": "2026-09-06T14:31:58Z", "provider": "Microsoft-Windows-Security-Auditing", "record_id": 4688, "message": "Synthetic process creation record: explorer.exe created the diagnostic child process.", "severity": "low"},
+      {"event_id": "ps-log-002", "timestamp_utc": "2026-09-06T14:32:04Z", "provider": "Microsoft-Windows-Security-Auditing", "record_id": 4688, "message": "Synthetic process creation record: explorer.exe created powershell.exe for a benign diagnostic command.", "severity": "high"}
+    ],
+    "file_hashes": [
+      {"event_id": "ps-file-001", "timestamp_utc": "2026-09-06T14:31:50Z", "path": "C:\\Tools\\diagnostic-helper.ps1", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "size_bytes": 512, "status": "synthetic_fixture"}
+    ],
+    "persistence": [],
+    "user_sessions": [
+      {"event_id": "ps-user-001", "timestamp_utc": "2026-09-06T13:55:00Z", "username": "SOC-LAB\\analyst01", "session_id": 2, "logon_type": "Interactive", "client_name": "WIN-ENG-042", "elevated": false}
+    ]
+  }
+}

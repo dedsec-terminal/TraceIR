@@ -1,0 +1,19 @@
+{"case_id": "INC-DEMO-PS-001", "component": "alert_intake", "evidence_id": "alert:ALR-DEMO-PS-001", "operation": "INGESTED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "process_tree", "operation": "COLLECTED", "sha256": "aeda4c9e4eb075eececf5101864729b8bcc388e069e14f2ecc1906d20e4bdb50", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "event_logs", "operation": "COLLECTED", "sha256": "7100de82eab5cef70fd8481b28e93aff29e0ee62cadae22080d2c034ec5af7e4", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "network_connections", "operation": "COLLECTED", "sha256": "fadd491083b4ed98f6d7b920be81fbe87700feb793426c59abaae4b7df34ef6a", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "file_hashes", "operation": "COLLECTED", "sha256": "2e1a28c0a8dce54b93d7585f1e5c604c671481f6986d182c17b2dbfdb1f01b9d", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "user_sessions", "operation": "COLLECTED", "sha256": "ba6a50131e556b351310934f841cf385b34824fd0a493e7a66de45dcf9aada1a", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "synthetic_local_collector", "evidence_id": "persistence", "operation": "COLLECTED", "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-user-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-file-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-log-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-proc-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-log-002", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-proc-002", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "timeline", "evidence_id": "ps-net-001", "operation": "NORMALIZED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "findings", "evidence_id": "corr-ps-proc-002-ps-net-001", "operation": "FINDING_CREATED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "correlation", "evidence_id": "INC-DEMO-PS-001", "operation": "CORRELATED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "bundle", "evidence_id": "INC-DEMO-PS-001", "operation": "PACKAGED", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "manifest", "evidence_id": "7cd7b795be0ce89ae1cefd28f7dcce20bdab768774eb5c1d42ef7f6d18cc13b8", "operation": "HASHED", "sha256": "7cd7b795be0ce89ae1cefd28f7dcce20bdab768774eb5c1d42ef7f6d18cc13b8", "timestamp_utc": "2026-09-06T14:40:00Z"}
+{"case_id": "INC-DEMO-PS-001", "component": "manifest", "details": {"verified": true}, "evidence_id": "c39c40693d9ec41ecd41517102867ca973050ba4227dd466e2c848937d77c43b", "operation": "VERIFIED", "sha256": "c39c40693d9ec41ecd41517102867ca973050ba4227dd466e2c848937d77c43b", "timestamp_utc": "2026-09-06T14:40:00Z"}

@@ -1,0 +1,27 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "event_logs",
+    "collected_at_utc": "2026-09-06T11:20:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "CORP-WS-117",
+    "incident_id": "INC-DEMO-PERSIST-001",
+    "payload_sha256": "59f80d04459bde46bfd98c6780509afec5d8f48e50d0ccca1cbe1b2a190a0ea5",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "action": "scheduled_task_observed",
+      "event_id": "persist-log-001",
+      "message": "Synthetic task metadata was observed in an exported fixture; no task was created.",
+      "provider": "Microsoft-Windows-TaskScheduler",
+      "record_id": 106,
+      "severity": "medium",
+      "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY",
+      "timestamp_utc": "2026-09-06T11:04:52Z"
+    }
+  ],
+  "status": "success"
+}

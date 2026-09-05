@@ -56,7 +56,7 @@
       "matching pid",
       "identity matched or unavailable",
       "timestamps within 300s",
-      "Process C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID 4892) has network evidence to 198.51.100.2."
+      "Process C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID 4892) has network evidence to 192.0.2.53."
     ],
     "classification": "derived",
     "evidence_refs": [
@@ -70,5 +70,38 @@
     ],
     "severity": "informational",
     "title": "Process/network relationship requires analyst review"
+  },
+  {
+    "analyst_note": "Validate the source endpoint and task, registry, or service context before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1059.001"
+      },
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1027"
+      }
+    ],
+    "attack_context_source": "detection_context",
+    "attack_techniques": [],
+    "basis": [
+      "persistence-category evidence was observed",
+      "the fixture is explicitly data-only synthetic telemetry"
+    ],
+    "classification": "observed",
+    "evidence_refs": [
+      "persist-001"
+    ],
+    "finding_id": "persistence-telemetry-persist-001",
+    "limitations": [
+      "No persistence action was performed on the actual machine.",
+      "An observed persistence indicator does not establish execution, maliciousness, or compromise.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+    ],
+    "severity": "medium",
+    "title": "Synthetic persistence telemetry requires analyst review"
   }
 ]

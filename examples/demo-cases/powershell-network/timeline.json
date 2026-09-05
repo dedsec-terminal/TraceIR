@@ -1,0 +1,244 @@
+{
+  "end_time_utc": "2026-09-06T14:32:07.400000Z",
+  "events": [
+    {
+      "category": "user_sessions",
+      "details": {
+        "client_name": "WIN-ENG-042",
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "elevated": false,
+        "event_id": "ps-user-001",
+        "host": "WIN-ENG-042",
+        "logon_type": "Interactive",
+        "provenance": "synthetic_local_collector",
+        "session_id": 2,
+        "source_event_id": "ps-user-001",
+        "timestamp_utc": "2026-09-06T13:55:00Z",
+        "username": "[USER_1]"
+      },
+      "event_id": "ps-user-001",
+      "event_time_status": "observed",
+      "event_type": "user_session",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/user_sessions.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "User/session evidence observed: [USER_1]",
+      "timestamp_utc": "2026-09-06T13:55:00Z"
+    },
+    {
+      "category": "file_hashes",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "event_id": "ps-file-001",
+        "host": "WIN-ENG-042",
+        "path": "C:\\Tools\\diagnostic-helper.ps1",
+        "provenance": "synthetic_local_collector",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 512,
+        "source_event_id": "ps-file-001",
+        "status": "synthetic_fixture",
+        "timestamp_utc": "2026-09-06T14:31:50Z"
+      },
+      "event_id": "ps-file-001",
+      "event_time_status": "observed",
+      "event_type": "file_evaluated",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/file_hashes.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "File hash evidence observed: C:\\Tools\\diagnostic-helper.ps1",
+      "timestamp_utc": "2026-09-06T14:31:50Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "event_id": "ps-log-001",
+        "host": "WIN-ENG-042",
+        "message": "Synthetic process creation record: explorer.exe created the diagnostic child process.",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4688,
+        "severity": "low",
+        "source_event_id": "ps-log-001",
+        "timestamp_utc": "2026-09-06T14:31:58Z"
+      },
+      "event_id": "ps-log-001",
+      "event_time_status": "observed",
+      "event_type": "security_event",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/0",
+      "severity": "low",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-Security-Auditing/4688",
+      "timestamp_utc": "2026-09-06T14:31:58Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "command_line": "explorer.exe",
+        "event_id": "ps-proc-001",
+        "host": "WIN-ENG-042",
+        "image": "C:\\Windows\\explorer.exe",
+        "integrity_level": "Medium",
+        "pid": 680,
+        "ppid": 420,
+        "provenance": "synthetic_local_collector",
+        "source_event_id": "ps-proc-001",
+        "timestamp_utc": "2026-09-06T14:31:58Z",
+        "user": "[USER_1]"
+      },
+      "event_id": "ps-proc-001",
+      "event_time_status": "observed",
+      "event_type": "process_spawned",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/process_tree.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process observed: C:\\Windows\\explorer.exe",
+      "timestamp_utc": "2026-09-06T14:31:58Z"
+    },
+    {
+      "category": "alert",
+      "details": {
+        "alert_id": "ALR-DEMO-PS-001",
+        "collected_at_utc": "2026-09-06T14:32:04Z",
+        "detection": {
+          "author": "Swaraj Singh",
+          "date": "2026-09-01",
+          "description": "Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.",
+          "detection": {
+            "condition": "selection",
+            "selection": {
+              "CommandLine|contains": "-NonInteractive",
+              "Image|endswith": "\\powershell.exe"
+            }
+          },
+          "falsepositives": [
+            "Automated administrative maintenance scripts and deployment automation in benign lab environment"
+          ],
+          "investigation_profile": "powershell-investigation",
+          "level": "high",
+          "logsource": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "references": [
+            "https://attack.mitre.org/techniques/T1059/001/",
+            "https://github.com/SigmaHQ/sigma"
+          ],
+          "rule_id": "sigma-proc-creation-ps-benign-diag-001",
+          "rule_title": "PowerShell Diagnostic Process Execution with NonInteractive Flag",
+          "status": "experimental",
+          "tags": [
+            "attack.execution",
+            "attack.t1059.001",
+            "attack.defense_evasion",
+            "attack.t1027"
+          ]
+        },
+        "host": "WIN-ENG-042",
+        "host_id": "WIN-ENG-042",
+        "provenance": "alert_intake",
+        "severity": "high",
+        "source_event_id": "ALR-DEMO-PS-001",
+        "summary": "A synthetic user-session alert identifies an unusual PowerShell child process and nearby outbound activity.",
+        "title": "Suspicious PowerShell Execution With Outbound Activity"
+      },
+      "event_id": "evt_alert_ALR-DEMO-PS-001",
+      "event_time_status": "observed",
+      "event_type": "alert_triggered",
+      "evidence_origin": "observed",
+      "raw_record_ref": null,
+      "severity": "high",
+      "source_collector": "alert_intake",
+      "summary": "Alert triggered: Suspicious PowerShell Execution With Outbound Activity",
+      "timestamp_utc": "2026-09-06T14:32:04Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "event_id": "ps-log-002",
+        "host": "WIN-ENG-042",
+        "message": "Synthetic process creation record: explorer.exe created powershell.exe for a benign diagnostic command.",
+        "provenance": "synthetic_local_collector",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4688,
+        "severity": "high",
+        "source_event_id": "ps-log-002",
+        "timestamp_utc": "2026-09-06T14:32:04Z"
+      },
+      "event_id": "ps-log-002",
+      "event_time_status": "observed",
+      "event_type": "security_event",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/event_logs.json#records/1",
+      "severity": "high",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Event log record observed: Microsoft-Windows-Security-Auditing/4688",
+      "timestamp_utc": "2026-09-06T14:32:04Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Process | Select-Object -First 5\"",
+        "event_id": "ps-proc-002",
+        "host": "WIN-ENG-042",
+        "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "integrity_level": "Medium",
+        "pid": 4384,
+        "ppid": 680,
+        "provenance": "synthetic_local_collector",
+        "source_event_id": "ps-proc-002",
+        "timestamp_utc": "2026-09-06T14:32:04Z",
+        "user": "[USER_1]"
+      },
+      "event_id": "ps-proc-002",
+      "event_time_status": "observed",
+      "event_type": "process_spawned",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/process_tree.json#records/1",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process observed: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "timestamp_utc": "2026-09-06T14:32:04Z"
+    },
+    {
+      "category": "network_connections",
+      "details": {
+        "collected_at_utc": "2026-09-06T14:40:00Z",
+        "direction": "outbound",
+        "event_id": "ps-net-001",
+        "host": "WIN-ENG-042",
+        "local_addr": "192.0.2.10",
+        "local_port": 50124,
+        "pid": 4384,
+        "protocol": "TCP",
+        "provenance": "synthetic_local_collector",
+        "remote_addr": "203.0.113.24",
+        "remote_port": 443,
+        "source_event_id": "ps-net-001",
+        "state": "ESTABLISHED",
+        "timestamp_utc": "2026-09-06T14:32:07.400Z",
+        "user": "[USER_1]"
+      },
+      "event_id": "ps-net-001",
+      "event_time_status": "observed",
+      "event_type": "network_connection",
+      "evidence_origin": "observed",
+      "raw_record_ref": "artifacts/network_connections.json#records/0",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Network connection observed to 203.0.113.24:443",
+      "timestamp_utc": "2026-09-06T14:32:07.400000Z"
+    }
+  ],
+  "generated_at_utc": "2026-09-06T14:40:00Z",
+  "incident_id": "INC-DEMO-PS-001",
+  "start_time_utc": "2026-09-06T13:55:00Z",
+  "total_events": 8
+}

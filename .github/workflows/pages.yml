@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["docs/**", "examples/sample-incident/**"]
+    paths: ["docs/**", "examples/sample-incident/**", "examples/demo-cases/**"]
 
 permissions:
   contents: read
@@ -25,11 +25,9 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Stage explorer with intentional sample case
+      - name: Build static site with generated cases
         run: |
-          mkdir -p _site/examples
-          cp -R docs/. _site/
-          cp -R examples/sample-incident _site/examples/
+          python scripts/build_pages.py --output _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

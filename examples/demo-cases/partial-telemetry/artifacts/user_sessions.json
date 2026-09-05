@@ -1,0 +1,26 @@
+{
+  "error_message": "Partial synthetic telemetry for user_sessions",
+  "metadata": {},
+  "provenance": {
+    "category": "user_sessions",
+    "collected_at_utc": "2026-09-06T16:10:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "SOC-LAB-009",
+    "incident_id": "INC-DEMO-PARTIAL-001",
+    "payload_sha256": "acc33a0a4c9941a27474a802f70b5a6213641fdb2378521ee65d64157e9af47f",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "client_name": "SOC-LAB-009",
+      "elevated": false,
+      "event_id": "partial-user-001",
+      "logon_type": "Interactive",
+      "session_id": 7,
+      "timestamp_utc": "2026-09-06T15:55:00Z",
+      "username": "[USER_1]"
+    }
+  ],
+  "status": "partial"
+}

@@ -5,7 +5,7 @@
     "category": "file_hashes",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
     "payload_sha256": "8ea0b241f8dc6a63f7d7379f6f99343be1a90695d0a1c2b41a1c1ac0f8483826",
     "record_count": 2,

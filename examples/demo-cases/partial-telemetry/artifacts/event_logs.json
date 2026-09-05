@@ -1,0 +1,25 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "event_logs",
+    "collected_at_utc": "2026-09-06T16:10:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "SOC-LAB-009",
+    "incident_id": "INC-DEMO-PARTIAL-001",
+    "payload_sha256": "fe2e2080d283c3d7afec1799bc5de0191aae38ffc628588bef0366ae8786eaef",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "partial-log-001",
+      "message": "Synthetic process alert context is available.",
+      "provider": "TraceIR-Synthetic-Provider",
+      "record_id": 1001,
+      "severity": "medium",
+      "timestamp_utc": "2026-09-06T15:59:58Z"
+    }
+  ],
+  "status": "success"
+}

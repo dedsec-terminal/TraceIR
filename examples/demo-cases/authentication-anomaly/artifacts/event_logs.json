@@ -1,0 +1,50 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "event_logs",
+    "collected_at_utc": "2026-09-06T09:30:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "FIN-LT-018",
+    "incident_id": "INC-DEMO-AUTH-001",
+    "payload_sha256": "bbaa4d39a0125c9f101d48b8c0cc0589a69e198e791338808a4bd9b29d9c8527",
+    "record_count": 3,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "action": "authentication_failure",
+      "event_id": "auth-log-001",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4625,
+      "result": "failure",
+      "severity": "medium",
+      "source_ip": "198.51.100.18",
+      "timestamp_utc": "2026-09-06T09:10:01Z",
+      "username": "[USER_1]"
+    },
+    {
+      "action": "authentication_failure",
+      "event_id": "auth-log-002",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4625,
+      "result": "failure",
+      "severity": "medium",
+      "source_ip": "198.51.100.18",
+      "timestamp_utc": "2026-09-06T09:12:44Z",
+      "username": "[USER_1]"
+    },
+    {
+      "action": "authentication_success",
+      "event_id": "auth-log-003",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4624,
+      "result": "success",
+      "severity": "high",
+      "source_ip": "198.51.100.18",
+      "timestamp_utc": "2026-09-06T09:14:59Z",
+      "username": "[USER_1]"
+    }
+  ],
+  "status": "success"
+}

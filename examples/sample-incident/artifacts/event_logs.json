@@ -5,7 +5,7 @@
     "category": "event_logs",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
     "payload_sha256": "a8da84eb25fef2fe0f0e2a3ef7d8a22a0bf42a071fbfef738b4ecc95c1f4d7bd",
     "record_count": 2,

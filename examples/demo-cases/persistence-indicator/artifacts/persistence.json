@@ -1,0 +1,30 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "persistence",
+    "collected_at_utc": "2026-09-06T11:20:00Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "CORP-WS-117",
+    "incident_id": "INC-DEMO-PERSIST-001",
+    "payload_sha256": "30aac9f1279d2bc92db66508b55f17325e6ce45604148f2ffdb949927108d7f7",
+    "record_count": 1,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "action": "scheduled_task_observed",
+      "enabled": true,
+      "event_id": "persist-001",
+      "mechanism": "ScheduledTask",
+      "name": "SyntheticHealthAudit",
+      "performed_on_host": false,
+      "severity": "medium",
+      "synthetic_marker": "SYNTHETIC PERSISTENCE TELEMETRY",
+      "task_path": "\\TraceIR\\SyntheticHealthAudit",
+      "timestamp_utc": "2026-09-06T11:04:52Z",
+      "trigger": "Daily at 12:00"
+    }
+  ],
+  "status": "success"
+}

@@ -1,0 +1,230 @@
+{
+  "alert": {
+    "alert_id": "ALR-DEMO-PS-001",
+    "details": {
+      "command_line": "powershell.exe -NoProfile -NonInteractive -Command \"Get-Process | Select-Object -First 5\"",
+      "process_name": "powershell.exe",
+      "scenario_note": "Benign diagnostic inspection command; suspicious execution pattern requires analyst review.",
+      "source_ip": "192.0.2.10",
+      "user": "[USER_1]"
+    },
+    "detection_metadata": {
+      "author": "Swaraj Singh",
+      "date": "2026-09-01",
+      "description": "Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.",
+      "detection": {
+        "condition": "selection",
+        "selection": {
+          "CommandLine|contains": "-NonInteractive",
+          "Image|endswith": "\\powershell.exe"
+        }
+      },
+      "falsepositives": [
+        "Automated administrative maintenance scripts and deployment automation in benign lab environment"
+      ],
+      "investigation_profile": "powershell-investigation",
+      "level": "high",
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows"
+      },
+      "references": [
+        "https://attack.mitre.org/techniques/T1059/001/",
+        "https://github.com/SigmaHQ/sigma"
+      ],
+      "rule_id": "sigma-proc-creation-ps-benign-diag-001",
+      "rule_title": "PowerShell Diagnostic Process Execution with NonInteractive Flag",
+      "status": "experimental",
+      "tags": [
+        "attack.execution",
+        "attack.t1059.001",
+        "attack.defense_evasion",
+        "attack.t1027"
+      ]
+    },
+    "host_id": "WIN-ENG-042",
+    "severity": "high",
+    "summary": "A synthetic user-session alert identifies an unusual PowerShell child process and nearby outbound activity.",
+    "timestamp_utc": "2026-09-06T14:32:04Z",
+    "title": "Suspicious PowerShell Execution With Outbound Activity"
+  },
+  "case_mode": "synthetic",
+  "collection_plan": {
+    "after_seconds": 300,
+    "attack_context": [
+      "T1059.001"
+    ],
+    "before_seconds": 600,
+    "detection_attack_context": [
+      "T1059.001",
+      "T1027"
+    ],
+    "detection_rule_id": "sigma-proc-creation-ps-benign-diag-001",
+    "expected_categories": [
+      "process_tree",
+      "event_logs",
+      "network_connections",
+      "file_hashes",
+      "user_sessions",
+      "persistence"
+    ],
+    "optional_collectors": [
+      "network_connections",
+      "file_hashes",
+      "user_sessions",
+      "persistence"
+    ],
+    "requested_collectors": [
+      "process_tree",
+      "event_logs",
+      "network_connections",
+      "file_hashes",
+      "user_sessions",
+      "persistence"
+    ],
+    "required_collectors": [
+      "process_tree",
+      "event_logs"
+    ]
+  },
+  "collector_health": [
+    {
+      "category": "process_tree",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 2,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "event_logs",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 2,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "network_connections",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "file_hashes",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "user_sessions",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 1,
+      "requested": true,
+      "status": "success"
+    },
+    {
+      "category": "persistence",
+      "collector": "synthetic_local_collector",
+      "error_message": null,
+      "record_count": 0,
+      "requested": true,
+      "status": "success"
+    }
+  ],
+  "completeness": {
+    "category_status": {
+      "event_logs": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "file_hashes": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "network_connections": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "persistence": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "process_tree": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      },
+      "user_sessions": {
+        "reason": "collected",
+        "status": "COMPLETE"
+      }
+    },
+    "coverage": "6/6",
+    "optional_gaps": [],
+    "profile_id": "powershell-investigation",
+    "required_failures": [],
+    "status": "COMPLETE"
+  },
+  "created_at_utc": "2026-09-06T14:40:00Z",
+  "evidence_files": [
+    "artifacts/event_logs.json",
+    "artifacts/file_hashes.json",
+    "artifacts/network_connections.json",
+    "artifacts/persistence.json",
+    "artifacts/process_tree.json",
+    "artifacts/user_sessions.json"
+  ],
+  "findings": [
+    {
+      "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+      "attack_context": [
+        {
+          "source": "detection",
+          "support": "context_only",
+          "technique": "T1059.001"
+        },
+        {
+          "source": "detection",
+          "support": "context_only",
+          "technique": "T1027"
+        }
+      ],
+      "attack_context_source": "detection_context",
+      "attack_techniques": [],
+      "basis": [
+        "same host",
+        "matching pid",
+        "identity matched or unavailable",
+        "timestamps within 300s",
+        "Process C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID 4384) has network evidence to 203.0.113.24."
+      ],
+      "classification": "derived",
+      "evidence_refs": [
+        "ps-proc-002",
+        "ps-net-001"
+      ],
+      "finding_id": "corr-ps-proc-002-ps-net-001",
+      "limitations": [
+        "This relationship does not establish maliciousness, execution success, or compromise.",
+        "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
+      ],
+      "severity": "informational",
+      "title": "Process/network relationship requires analyst review"
+    }
+  ],
+  "host_id": "WIN-ENG-042",
+  "incident_id": "INC-DEMO-PS-001",
+  "profile_id": "powershell-investigation",
+  "schema_version": "traceir.incident.v1",
+  "status": "investigating",
+  "timeline_summary": {
+    "end_time_utc": "2026-09-06T14:32:07.400000Z",
+    "start_time_utc": "2026-09-06T13:55:00Z",
+    "total_events": 8
+  }
+}

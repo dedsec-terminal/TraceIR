@@ -1,5 +1,138 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TraceIR Case Explorer</title><meta http-equiv="refresh" content="0; url=case-explorer/"></head>
-<body><p>Open the <a href="case-explorer/">TraceIR Case Explorer</a>.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TraceIR turns security alerts into deterministic, integrity-verified DFIR investigation cases.">
+  <meta name="theme-color" content="#0b0d0f">
+  <title>TraceIR — From alert to verified investigation case</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="TraceIR home"><span class="brand-mark" aria-hidden="true">/</span><span>TRACE<span class="brand-accent">IR</span></span></a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#workflow">Workflow</a>
+      <a href="#cases">Investigations</a>
+      <a href="#principles">Principles</a>
+      <a href="./case-explorer/?case=powershell-network">Explore case</a>
+      <a class="nav-github" href="https://github.com/dedsec-terminal/TraceIR">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#workflow">Workflow</a>
+      <a href="#cases">Investigations</a>
+      <a href="#principles">Principles</a>
+      <a href="./case-explorer/?case=powershell-network">Explore case</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <p class="kicker"><span class="status-dot"></span> Evidence-first defensive orchestration</p>
+        <h1 id="hero-title">From security alert<br><em>to verified case.</em></h1>
+        <p class="hero-lede">TraceIR routes endpoint alerts into bounded investigations, normalizes telemetry, reconstructs what happened, and packages the evidence for analyst review.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="./case-explorer/?case=powershell-network">Explore investigation <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="https://github.com/dedsec-terminal/TraceIR/blob/main/ARCHITECTURE.md">View architecture <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note">A deterministic portfolio engineering project by <strong>Swaraj Singh</strong>. All public cases are sanitized synthetic demonstrations.</p>
+      </div>
+      <div class="hero-visual" data-reveal data-delay="1" aria-label="TraceIR evidence workflow visualization">
+        <div class="visual-topline"><span>TRACEIR / ORCHESTRATION GRAPH</span><span class="visual-live"><i></i> STATIC DEMO</span></div>
+        <div class="evidence-graph" aria-hidden="true">
+          <div class="graph-column graph-inputs">
+            <span class="graph-node node-alert"><b>01</b>ALERT</span>
+            <span class="graph-node"><b>02</b>DETECTION</span>
+            <span class="graph-node"><b>03</b>PROFILE</span>
+          </div>
+          <div class="graph-spine"><span></span><span></span><span></span><span></span></div>
+          <div class="graph-column graph-evidence">
+            <span class="graph-node"><b>04</b>COLLECTORS</span>
+            <span class="graph-node"><b>05</b>NORMALIZED EVENTS</span>
+            <span class="graph-node node-verified"><b>06</b>VERIFIED CASE</span>
+          </div>
+        </div>
+        <div class="visual-foot"><span>PROCESS · NETWORK · AUTH · FILE · PERSISTENCE</span><span>SHA-256 / SCHEMA / CUSTODY</span></div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Project boundaries">
+      <div><span class="strip-label">MODE</span><strong>SYNTHETIC / DEFENSIVE</strong></div>
+      <div><span class="strip-label">COLLECTION</span><strong>READ-ONLY BOUNDARY</strong></div>
+      <div><span class="strip-label">OUTPUT</span><strong>DETERMINISTIC CASE</strong></div>
+      <div><span class="strip-label">LICENSE</span><strong>APACHE-2.0</strong></div>
+    </section>
+
+    <section id="why" class="editorial section-wrap section-space" aria-labelledby="why-title">
+      <div class="section-intro" data-reveal>
+        <p class="section-number">01 / WHY TRACEIR</p>
+        <h2 id="why-title">An alert is a starting point,<br><em>not a conclusion.</em></h2>
+      </div>
+      <div class="why-grid" data-reveal data-delay="1">
+        <div class="why-copy"><p>Security alerts rarely contain enough context to make a defensible disposition. An analyst still has to pivot across process ancestry, authentication, network activity, file evidence, persistence indicators, and user sessions.</p><p>TraceIR structures those questions into a bounded, inspectable investigation. It preserves what was observed, explains what was derived, and makes missing evidence visible.</p></div>
+        <div class="before-after" aria-label="Before and after investigation workflow">
+          <div class="path path-before"><span class="path-label">WITHOUT STRUCTURE</span><strong>Alert</strong><i>→</i><strong>Manual pivots</strong><i>→</i><strong>Scattered context</strong></div>
+          <div class="path path-after"><span class="path-label">WITH TRACEIR</span><strong>Alert</strong><i>→</i><strong>Bounded plan</strong><i>→</i><strong>Verified case</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow-section section-space" aria-labelledby="workflow-title">
+      <div class="section-wrap">
+        <div class="section-heading" data-reveal><p class="section-number">02 / CORE WORKFLOW</p><h2 id="workflow-title">Every pivot leaves<br><em>a visible trace.</em></h2><p>One alert moves through explicit stages. Select a stage to see the engineering decision it represents.</p></div>
+        <div class="workflow-layout" data-reveal data-delay="1">
+          <div class="workflow-rail" role="tablist" aria-label="TraceIR workflow stages">
+            <button class="workflow-stage is-active" type="button" role="tab" aria-selected="true" data-stage="alert"><span>01</span><b>Alert intake</b><small>normalize the trigger</small></button>
+            <button class="workflow-stage" type="button" role="tab" aria-selected="false" data-stage="route"><span>02</span><b>Detection registry</b><small>select bounded profile</small></button>
+            <button class="workflow-stage" type="button" role="tab" aria-selected="false" data-stage="collect"><span>03</span><b>Read-only collectors</b><small>gather scoped evidence</small></button>
+            <button class="workflow-stage" type="button" role="tab" aria-selected="false" data-stage="normalize"><span>04</span><b>NormalizedEvent[]</b><small>one canonical envelope</small></button>
+            <button class="workflow-stage" type="button" role="tab" aria-selected="false" data-stage="case"><span>05</span><b>Verified case</b><small>report, custody, integrity</small></button>
+          </div>
+          <div class="workflow-detail" role="tabpanel" aria-live="polite"><div class="detail-index">STAGE / <span id="stage-index">01</span></div><h3 id="stage-title">Alert intake</h3><p id="stage-copy">The alert becomes a typed, privacy-reviewed trigger with an explicit event timestamp. It is never allowed to silently become a broader collection request.</p><div class="detail-rule"><span>DESIGN RULE</span><strong id="stage-rule">A trigger is evidence, not a verdict.</strong></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="cases-section section-space" aria-labelledby="cases-title">
+      <div class="section-wrap">
+        <div class="section-heading cases-heading" data-reveal><div><p class="section-number">03 / INVESTIGATION LIBRARY</p><h2 id="cases-title">Four ways an investigation<br><em>can be incomplete.</em></h2></div><p>Generated from the same TraceIR pipeline. Each case is synthetic, sanitized, deterministic, and independently verifiable.</p></div>
+        <div id="featured-case" class="featured-case" data-reveal data-delay="1">
+          <div class="featured-copy"><div class="case-meta"><span class="status-pill status-pill-orange">FEATURED CASE</span><span id="featured-severity">HIGH</span></div><h3 id="featured-title">Loading investigation…</h3><p id="featured-summary">Loading generated case data.</p><a id="featured-link" class="text-link" href="./case-explorer/?case=powershell-network">Open investigation <span aria-hidden="true">→</span></a></div>
+          <div class="featured-facts"><div><span>PROFILE</span><strong id="featured-profile">—</strong></div><div><span>CASE STATUS</span><strong id="featured-status">—</strong></div><div><span>EVENTS</span><strong id="featured-events">—</strong></div><div><span>INTEGRITY</span><strong class="text-green">VERIFIED</strong></div></div>
+          <div class="featured-route" aria-label="Featured investigation route"><span>ALERT</span><i>→</i><span>PROCESS</span><i>→</i><span>NETWORK</span><i>→</i><span class="route-emphasis">DERIVED RELATIONSHIP</span><i>→</i><span>CASE</span></div>
+        </div>
+        <div id="case-library" class="case-library" aria-live="polite"><p class="loading-line">Loading generated investigations…</p></div>
+      </div>
+    </section>
+
+    <section id="integrity" class="integrity-section section-space" aria-labelledby="integrity-title">
+      <div class="section-wrap integrity-layout">
+        <div class="section-heading" data-reveal><p class="section-number">04 / CASE EVIDENCE CONTRACT</p><h2 id="integrity-title">Trust is a<br><em>checkable property.</em></h2><p>TraceIR separates structural validity from integrity and semantic consistency. A polished report is not enough.</p></div>
+        <div class="contract-list" data-reveal data-delay="1">
+          <div class="contract-item"><span>01</span><strong>JSON Schema</strong><b>ENFORCED</b><small>Documents conform before semantic checks.</small></div>
+          <div class="contract-item"><span>02</span><strong>Evidence refs</strong><b>RESOLVED</b><small>Findings point back to timeline evidence.</small></div>
+          <div class="contract-item"><span>03</span><strong>SHA-256 manifest</strong><b>VERIFIED</b><small>Files, sizes, and bundle digest agree.</small></div>
+          <div class="contract-item"><span>04</span><strong>Custody trail</strong><b>APPEND-ONLY</b><small>Intake through packaging remains visible.</small></div>
+          <div class="contract-item"><span>05</span><strong>HMAC export</strong><b>OPTIONAL</b><small>Shared-secret archive authenticity is explicit.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="principles-section section-space" aria-labelledby="principles-title">
+      <div class="section-wrap"><div class="section-heading" data-reveal><p class="section-number">05 / ENGINEERING PRINCIPLES</p><h2 id="principles-title">Automation with<br><em>epistemic discipline.</em></h2></div><div class="principle-grid" data-reveal data-delay="1"><article><span>01</span><h3>Deterministic by design</h3><p>No AI score, no opaque confidence number. The same fixture produces the same case.</p></article><article><span>02</span><h3>Observed ≠ derived</h3><p>A process/network relationship is explainable correlation, not proof of maliciousness.</p></article><article><span>03</span><h3>Failure-aware</h3><p>Partial, unavailable, and not-requested evidence remain distinct states.</p></article><article><span>04</span><h3>Untimed stays untimed</h3><p>Missing event time is preserved as unavailable; collection time is never substituted.</p></article><article><span>05</span><h3>Privacy-aware export</h3><p>Structured identities are pseudonymized and public fixtures use documentation ranges.</p></article><article><span>06</span><h3>Fail-closed verification</h3><p>Tampered or structurally inconsistent cases are rejected before review.</p></article></div></div>
+    </section>
+
+    <section class="boundary-section section-space" aria-labelledby="boundary-title">
+      <div class="section-wrap boundary-layout"><div class="section-heading" data-reveal><p class="section-number">06 / INTENDED INTEGRATION MODEL</p><h2 id="boundary-title">Designed to sit between<br><em>telemetry and judgment.</em></h2></div><div class="boundary-visual" data-reveal data-delay="1"><div class="provider-row"><span>MICROSOFT SENTINEL</span><span>WAZUH</span><span>ELASTIC</span><span>VELOCIRAPTOR</span></div><div class="boundary-arrow">↓ <small>INJECTED READ-ONLY TRANSPORT CONTRACT</small></div><div class="traceir-core"><span class="brand-mark">/</span><strong>TRACEIR</strong><small>normalization · correlation · verification</small></div><div class="boundary-arrow">↓ <small>ANALYST-READY EVIDENCE PACKAGE</small></div><div class="analyst-node">SOC / DFIR ANALYST</div></div><p class="boundary-note">Provider credentials and remote execution remain outside TraceIR’s core trust boundary. These are integration targets and transport contracts, not claimed live deployments.</p></div>
+    </section>
+
+    <section class="context-section section-space" aria-labelledby="context-title"><div class="section-wrap context-layout"><div class="context-stamp" aria-hidden="true">TR<br><span>IR</span></div><div data-reveal><p class="section-number">07 / PROJECT CONTEXT</p><h2 id="context-title">Built to make the<br><em>investigation legible.</em></h2><p class="context-copy">TraceIR was built as a final-year cybersecurity engineering portfolio project exploring how deterministic automation can improve the structure, integrity, and reproducibility of endpoint investigations.</p><p class="context-tags">DFIR · SOC ENGINEERING · DETECTION ENGINEERING · PYTHON · EVIDENCE INTEGRITY · THREAT MODELING</p></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-top"><a class="brand" href="./"><span class="brand-mark">/</span><span>TRACE<span class="brand-accent">IR</span></span></a><p>From security alert to verified investigation case.</p><div class="footer-links"><a href="https://github.com/dedsec-terminal/TraceIR">GitHub ↗</a><a href="https://github.com/dedsec-terminal/TraceIR/blob/main/ARCHITECTURE.md">Architecture</a><a href="https://github.com/dedsec-terminal/TraceIR/blob/main/THREAT_MODEL.md">Threat model</a><a href="https://github.com/dedsec-terminal/TraceIR/blob/main/SECURITY.md">Security</a></div></div><div class="section-wrap footer-bottom"><span>© 2026 Swaraj Singh · Apache-2.0</span><span>All public cases are synthetic and sanitized.</span></div></footer>
+  <script src="site.js" defer></script>
+</body>
 </html>

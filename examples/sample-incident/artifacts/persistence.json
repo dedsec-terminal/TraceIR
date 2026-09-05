@@ -5,7 +5,7 @@
     "category": "persistence",
     "collected_at_utc": "2026-09-05T12:05:00Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "[HOST_1]",
+    "host_id": "WIN-ENG-042",
     "incident_id": "INC-SAMPLE-TRACEIR",
     "payload_sha256": "d89502bf9b6a0bbd263fe843070c6edf1f780e53bf3f663fa5fef9fe77db950b",
     "record_count": 1,
