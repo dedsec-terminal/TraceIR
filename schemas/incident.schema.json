@@ -1,1 +1,36 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.incident.v1","type":"object","required":["schema_version","incident_id","host_id","created_at_utc","alert","status","collector_health","collection_plan","completeness"],"properties":{"incident_id":{"type":"string"},"collector_health":{"type":"array"},"collection_plan":{"type":"object"},"completeness":{"type":"object"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.incident.v1",
+  "type": "object",
+  "required": ["schema_version", "incident_id", "host_id", "created_at_utc", "alert", "status", "collector_health", "collection_plan", "completeness"],
+  "properties": {
+    "schema_version": {"type": "string", "minLength": 1},
+    "incident_id": {"type": "string", "minLength": 1},
+    "host_id": {"type": "string", "minLength": 1},
+    "created_at_utc": {"type": "string", "minLength": 1},
+    "alert": {"type": "object"},
+    "status": {"type": "string", "enum": ["triaged", "investigating", "partial"]},
+    "collector_health": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "collector", "status", "record_count"],
+        "properties": {
+          "category": {"type": "string", "minLength": 1},
+          "collector": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["success", "partial", "error", "unavailable"]},
+          "record_count": {"type": "integer", "minimum": 0},
+          "error_message": {"type": ["string", "null"]},
+          "requested": {"type": "boolean"}
+        }
+      }
+    },
+    "timeline_summary": {"type": "object"},
+    "evidence_files": {"type": "array", "items": {"type": "string"}},
+    "profile_id": {"type": ["string", "null"]},
+    "collection_plan": {"type": "object"},
+    "completeness": {"type": "object"},
+    "findings": {"type": "array"},
+    "case_mode": {"type": "string", "enum": ["operational", "synthetic"]}
+  }
+}

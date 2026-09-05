@@ -39,10 +39,17 @@ class BundleGenerator:
             for rel, path in sorted(files.items())
         }
 
-    def _write_manifest(self, incident_id: str, generated_files: dict[str, Path]) -> IncidentManifest:
+    def _write_manifest(
+        self,
+        incident_id: str,
+        generated_files: dict[str, Path],
+        *,
+        generated_at_utc: str | None = None,
+    ) -> IncidentManifest:
         manifest = IncidentManifest.create(
             incident_id=incident_id,
             files=self._file_entries(generated_files),
+            generated_at_utc=generated_at_utc,
             required_files=self.REQUIRED_CASE_FILES,
         )
         self._write_text(self.output_dir / "manifest.json", to_canonical_json(manifest))
@@ -103,20 +110,30 @@ class BundleGenerator:
                        timestamp_utc=timestamp)
         generated_files["custody.jsonl"] = custody_path
 
-        manifest = self._write_manifest(incident.incident_id, generated_files)
+        manifest = self._write_manifest(
+            incident.incident_id, generated_files, generated_at_utc=incident.created_at_utc,
+        )
         # The manifest excludes itself and verification.json to avoid circular hashing.
         verification_path = self.output_dir / "verification.json"
         self._write_text(verification_path, to_canonical_json({"verified": False, "errors": ["verification pending"]}))
         append_custody(custody_path, incident.incident_id, manifest.bundle_digest, "HASHED", "manifest",
                        sha256=manifest.bundle_digest, timestamp_utc=timestamp)
-        manifest = self._write_manifest(incident.incident_id, generated_files)
+        manifest = self._write_manifest(
+            incident.incident_id, generated_files, generated_at_utc=incident.created_at_utc,
+        )
         valid, errors = self.verify_bundle_manifest(self.output_dir)
         append_custody(custody_path, incident.incident_id, manifest.bundle_digest, "VERIFIED", "manifest",
                        sha256=manifest.bundle_digest, timestamp_utc=timestamp,
                        details={"verified": valid})
-        manifest = self._write_manifest(incident.incident_id, generated_files)
+        manifest = self._write_manifest(
+            incident.incident_id, generated_files, generated_at_utc=incident.created_at_utc,
+        )
         valid, errors = self.verify_bundle_manifest(self.output_dir)
-        self._write_text(verification_path, to_canonical_json({"verified": valid, "errors": errors}))
+        self._write_text(verification_path, to_canonical_json({
+            "verified": valid,
+            "errors": errors,
+            "manifest_bundle_digest": manifest.bundle_digest,
+        }))
         return manifest
 
     @classmethod
@@ -217,10 +234,20 @@ class BundleGenerator:
                         errors.append(f"{rel_path} payload_sha256 does not match records")
                 except Exception as exc:
                     errors.append(f"Failed to validate {rel_path}: {exc}")
-            if documents.get("incident.json", {}).get("incident_id") != incident_id:
+            incident_document = documents.get("incident.json")
+            timeline_document = documents.get("timeline.json")
+            if not isinstance(incident_document, dict) or incident_document.get("incident_id") != incident_id:
                 errors.append("incident.json incident_id does not match manifest")
-            if documents.get("timeline.json", {}).get("incident_id") != incident_id:
+            if not isinstance(timeline_document, dict) or timeline_document.get("incident_id") != incident_id:
                 errors.append("timeline.json incident_id does not match manifest")
+            verification = base / "verification.json"
+            if verification.is_file():
+                try:
+                    verification_data = json.loads(verification.read_text(encoding="utf-8"))
+                    if verification_data.get("manifest_bundle_digest") not in (None, data.get("bundle_digest")):
+                        errors.append("verification.json manifest_bundle_digest does not match manifest")
+                except Exception as exc:
+                    errors.append(f"Failed to parse verification.json: {exc}")
             custody = base / "custody.jsonl"
             if custody.is_file():
                 for line_number, line in enumerate(custody.read_text(encoding="utf-8").splitlines(), 1):

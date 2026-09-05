@@ -5,7 +5,7 @@
       "category": "user_sessions",
       "details": {
         "client_name": "[HOST_1]",
-        "collected_at_utc": "2026-09-05T18:35:46.211723Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "elevated": false,
         "event_id": "usr-001",
         "host": "[HOST_1]",
@@ -30,7 +30,7 @@
       "category": "persistence",
       "details": {
         "action": "C:\\Tools\\run_diagnostics.bat",
-        "collected_at_utc": "2026-09-05T18:35:46.211872Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "enabled": true,
         "event_id": "persist-001",
         "host": "[HOST_1]",
@@ -55,7 +55,7 @@
     {
       "category": "file_hashes",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.211596Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "event_id": "hash-001",
         "host": "[HOST_1]",
         "md5": "d41d8cd98f00b204e9800998ecf8427e",
@@ -80,7 +80,7 @@
     {
       "category": "event_logs",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.210975Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "event_id": "log-001",
         "host": "[HOST_1]",
         "message": "A new process has been created. Creator Process: explorer.exe (PID 680), New Process: cmd.exe (PID 1140).",
@@ -104,7 +104,7 @@
     {
       "category": "process_tree",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.210554Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "command_line": "cmd.exe /c C:\\Tools\\run_diagnostics.bat",
         "event_id": "proc-001",
         "host": "[HOST_1]",
@@ -130,7 +130,7 @@
     {
       "category": "file_hashes",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.211596Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "event_id": "hash-002",
         "host": "[HOST_1]",
         "md5": "2c5108b3e8e2d45b746816a1fcb174d8",
@@ -164,10 +164,7 @@
           "detection": {
             "condition": "selection",
             "selection": {
-              "CommandLine|contains": [
-                "-NonInteractive",
-                "-ExecutionPolicy Bypass"
-              ],
+              "CommandLine|contains": "-NonInteractive",
               "Image|endswith": "\\powershell.exe"
             }
           },
@@ -215,7 +212,7 @@
     {
       "category": "event_logs",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.210975Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "event_id": "log-002",
         "host": "[HOST_1]",
         "message": "A new process has been created. Creator Process: cmd.exe (PID 1140), New Process: powershell.exe (PID 4892).",
@@ -239,7 +236,7 @@
     {
       "category": "process_tree",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.210554Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
         "event_id": "proc-002",
         "host": "[HOST_1]",
@@ -265,7 +262,7 @@
     {
       "category": "network_connections",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.211296Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "direction": "outbound",
         "event_id": "net-001",
         "host": "[HOST_1]",
@@ -293,7 +290,7 @@
     {
       "category": "network_connections",
       "details": {
-        "collected_at_utc": "2026-09-05T18:35:46.211296Z",
+        "collected_at_utc": "2026-09-05T12:05:00Z",
         "direction": "outbound",
         "event_id": "net-002",
         "host": "[HOST_1]",
@@ -319,7 +316,7 @@
       "timestamp_utc": "2026-09-05T12:00:15Z"
     }
   ],
-  "generated_at_utc": "2026-09-05T18:35:46.212515Z",
+  "generated_at_utc": "2026-09-05T12:05:00Z",
   "incident_id": "INC-SAMPLE-TRACEIR",
   "start_time_utc": "2026-09-05T08:15:00Z",
   "total_events": 11

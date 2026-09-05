@@ -1,6 +1,19 @@
 [
   {
     "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1059.001"
+      },
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1027"
+      }
+    ],
+    "attack_context_source": "detection_context",
     "attack_techniques": [],
     "basis": [
       "same host",
@@ -16,13 +29,27 @@
     ],
     "finding_id": "corr-proc-002-net-001",
     "limitations": [
-      "This relationship does not establish maliciousness, execution success, or compromise."
+      "This relationship does not establish maliciousness, execution success, or compromise.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
     ],
     "severity": "informational",
     "title": "Process/network relationship requires analyst review"
   },
   {
     "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+    "attack_context": [
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1059.001"
+      },
+      {
+        "source": "detection",
+        "support": "context_only",
+        "technique": "T1027"
+      }
+    ],
+    "attack_context_source": "detection_context",
     "attack_techniques": [],
     "basis": [
       "same host",
@@ -38,7 +65,8 @@
     ],
     "finding_id": "corr-proc-002-net-002",
     "limitations": [
-      "This relationship does not establish maliciousness, execution success, or compromise."
+      "This relationship does not establish maliciousness, execution success, or compromise.",
+      "Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique."
     ],
     "severity": "informational",
     "title": "Process/network relationship requires analyst review"

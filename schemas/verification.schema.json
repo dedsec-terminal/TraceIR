@@ -1,1 +1,11 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.verification.v1","type":"object","required":["verified","errors"],"properties":{"verified":{"type":"boolean"},"errors":{"type":"array","items":{"type":"string"}}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.verification.v1",
+  "type": "object",
+  "required": ["verified", "errors"],
+  "properties": {
+    "verified": {"type": "boolean"},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "manifest_bundle_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

@@ -10,6 +10,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
 
@@ -26,8 +27,9 @@ jobs:
         python -m pip install --upgrade pip
         pip install -e ".[dev]"
 
-    - name: Run pytest
+    - name: Compile and test
       run: |
+        python -m compileall -q src
         pytest -v
 
     - name: Run E2E CLI Sample Generation
@@ -36,12 +38,35 @@ jobs:
         python -m traceir verify /tmp/test-bundle
         python -m traceir validate-case /tmp/test-bundle
 
+    - name: Verify committed sample and regeneration
+      run: |
+        python -m traceir verify examples/sample-incident
+        python -m traceir validate-case examples/sample-incident
+        python scripts/regenerate_sample.py --check
+
+    - name: Verify HMAC and tamper rejection
+      run: |
+        printf 'traceir-ci-key' > ci-hmac-key
+        python -m traceir export /tmp/test-bundle --output /tmp/test-bundle.zip --hmac-key-file ci-hmac-key
+        test -f /tmp/test-bundle.zip.hmac-sha256
+        test ! -e /tmp/test-bundle.zip.sig
+        python -m traceir verify-export /tmp/test-bundle.zip --hmac-key-file ci-hmac-key
+        cp /tmp/test-bundle.zip /tmp/tampered-bundle.zip
+        cp /tmp/test-bundle.zip.hmac-sha256 /tmp/tampered-bundle.zip.hmac-sha256
+        python -c "from pathlib import Path; p=Path('/tmp/tampered-bundle.zip'); b=p.read_bytes(); p.write_bytes(b[:-1] + bytes([b[-1] ^ 1]))"
+        if python -m traceir verify-export /tmp/tampered-bundle.zip --hmac-key-file ci-hmac-key; then exit 1; fi
+        cp -R /tmp/test-bundle /tmp/tampered-case
+        printf '\ntamper marker\n' >> /tmp/tampered-case/report.md
+        if python -m traceir verify /tmp/tampered-case; then exit 1; fi
+        if python -m traceir validate-case /tmp/tampered-case; then exit 1; fi
+
     - name: Compile package
       run: python -m compileall -q src
 
   test-windows:
     runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
 
@@ -69,6 +94,9 @@ jobs:
         python -m traceir lab synthetic --output validation-ci
         python -m traceir verify validation-ci
         python -m traceir validate-case validation-ci
+        python scripts/regenerate_sample.py --check
+        python -m traceir verify examples/sample-incident
+        python -m traceir validate-case examples/sample-incident
 
     - name: Reject tampered evidence
       shell: pwsh
@@ -76,3 +104,21 @@ jobs:
         Add-Content -LiteralPath validation-ci\report.md -Value "tamper marker"
         python -m traceir verify validation-ci
         if ($LASTEXITCODE -ne 1) { throw "Tamper verification did not fail with exit code 1" }
+        Copy-Item -LiteralPath validation-ci -Destination tampered-case -Recurse -Force
+        python -m traceir validate-case tampered-case
+        if ($LASTEXITCODE -ne 1) { throw "Tamper case validation did not fail with exit code 1" }
+
+    - name: Reject tampered archive on Windows
+      shell: pwsh
+      run: |
+        Set-Content -LiteralPath ci-hmac-key -Value "traceir-ci-key" -NoNewline
+        python -m traceir lab synthetic --output validation-archive
+        python -m traceir export validation-archive --output validation-ci.zip --hmac-key-file ci-hmac-key
+        if (-not (Test-Path validation-ci.zip.hmac-sha256)) { throw "HMAC sidecar missing" }
+        if (Test-Path validation-ci.zip.sig) { throw "Legacy .sig sidecar must not be emitted" }
+        python -m traceir verify-export validation-ci.zip --hmac-key-file ci-hmac-key
+        Copy-Item -LiteralPath validation-ci.zip -Destination tampered-validation-ci.zip -Force
+        Copy-Item -LiteralPath validation-ci.zip.hmac-sha256 -Destination tampered-validation-ci.zip.hmac-sha256 -Force
+        Add-Content -LiteralPath tampered-validation-ci.zip -Value "tamper"
+        python -m traceir verify-export tampered-validation-ci.zip --hmac-key-file ci-hmac-key
+        if ($LASTEXITCODE -ne 1) { throw "Tampered archive verification did not fail with exit code 1" }

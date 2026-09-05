@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Iterable
 
 from traceir.models.alert import Alert
 from traceir.models.artifact import Artifact
 from traceir.models.normalized import NormalizedEvent
+from traceir.normalization import EventNormalizer
 from traceir.models.timeline import Timeline, TimelineEvent
 from traceir.serialization import current_utc_timestamp
 
@@ -19,50 +20,17 @@ class TimelineBuilder:
         self._events: list[NormalizedEvent] = []
 
     def add_alert(self, alert: Alert) -> "TimelineBuilder":
-        self._events.append(
-            NormalizedEvent(
-                event_time_utc=alert.timestamp_utc,
-                event_time_status="observed",
-                collected_at_utc=alert.timestamp_utc,
-                host=alert.host_id,
-                source="alert_intake",
-                source_event_id=alert.alert_id,
-                category="alert",
-                action="alert_triggered",
-                actor=None,
-                evidence_id=f"evt_alert_{alert.alert_id}",
-                evidence_origin="observed",
-                provenance="alert_intake",
-                raw_reference=None,
-                details={
-                    "alert_id": alert.alert_id,
-                    "host_id": alert.host_id,
-                    "title": alert.title,
-                    "summary": alert.summary,
-                    "severity": alert.severity,
-                    "detection": alert.detection_metadata,
-                },
-            )
-        )
+        self._events.append(EventNormalizer(self.incident_id).normalize_alert(alert))
+        return self
+
+    def add_normalized_events(self, events: Iterable[NormalizedEvent]) -> "TimelineBuilder":
+        """Consume events produced by the pipeline's canonical normalizer."""
+        self._events.extend(events)
         return self
 
     def add_artifacts(self, artifacts: list[Artifact]) -> "TimelineBuilder":
-        for artifact in artifacts:
-            if artifact.status.value != "success":
-                continue
-            provenance = artifact.provenance
-            for index, record in enumerate(artifact.records):
-                self._events.append(
-                    NormalizedEvent.from_record(
-                        record,
-                        category=provenance.category,
-                        source=provenance.collector_name,
-                        host=provenance.host_id,
-                        collected_at_utc=provenance.collected_at_utc,
-                        raw_reference=f"artifacts/{provenance.category}.json#records/{index}",
-                    )
-                )
-        return self
+        """Compatibility helper; new runtime code should pass normalized events."""
+        return self.add_normalized_events(EventNormalizer(self.incident_id).normalize_artifacts(artifacts))
 
     @staticmethod
     def _summary(event: NormalizedEvent) -> str:

@@ -1,7 +1,10 @@
 # TraceIR Incident Investigation Report
+> **SYNTHETIC DEMONSTRATION CASE**
+> Malicious intent is not established. ATT&CK context describes detection/behavior context, not attribution.
+
 **Incident ID**: `INC-SAMPLE-TRACEIR`<br>
 **Host Target**: `[HOST_1]`<br>
-**Investigation Timestamp (UTC)**: `2026-09-05T18:35:46.213021Z`<br>
+**Investigation Timestamp (UTC)**: `2026-09-05T12:05:00Z`<br>
 **Triage Status**: `INVESTIGATING`<br>
 **Severity**: `HIGH`
 
@@ -9,7 +12,7 @@
 
 ## 1. Executive Summary
 An automated forensic evidence collection cycle was executed for host `[HOST_1]` triggered by alert **"Suspicious PowerShell Diagnostic Invocation"**.
-TraceIR safely collected forensic artifacts across 6 discrete telemetry categories, reconstructed an evidence timeline containing **11 events**, and generated a cryptographically validated incident bundle.
+TraceIR safely collected forensic artifacts across **6 discrete telemetry categories**, reconstructed an evidence timeline containing **11 events**, and generated an integrity-verified incident bundle.
 
 - **Primary Alert**: Suspicious PowerShell Diagnostic Invocation
 - **Summary**: Synthetic detection of anomalous PowerShell invocation executing encoded benign telemetry inspection command.
@@ -34,6 +37,9 @@ TraceIR safely collected forensic artifacts across 6 discrete telemetry categori
 #### References
 - https://attack.mitre.org/techniques/T1059/001/
 - https://github.com/SigmaHQ/sigma
+
+#### ATT&CK Context
+Detection context only: `T1059.001`, `T1027`
 
 
 ---
@@ -72,8 +78,10 @@ Events are strictly ordered in UTC and normalized across all available telemetry
 ---
 
 ## 5. Findings Requiring Analyst Review
-- **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-001; limitations: This relationship does not establish maliciousness, execution success, or compromise.
-- **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-002; limitations: This relationship does not establish maliciousness, execution success, or compromise.
+- **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-001; limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.; ATT&CK context: T1059.001 (context_only), T1027 (context_only)
+- **Process/network relationship requires analyst review** (`informational`) — classification: `derived`; evidence: proc-002, net-002; limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.; ATT&CK context: T1059.001 (context_only), T1027 (context_only)
+
+Finding ATT&CK mappings are evidence-aware. Detection context is not presented as independently supported by a derived relationship.
 
 ## 6. Analyst Review Notes
 1. Validate each relationship against the source endpoint and detection-provider context before making a disposition.

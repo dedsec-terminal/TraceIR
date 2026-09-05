@@ -1,1 +1,26 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.artifact.v1","type":"object","required":["provenance","status","records"],"properties":{"provenance":{"type":"object","required":["incident_id","host_id","collector_name","category","collected_at_utc","payload_sha256"]},"status":{"enum":["success","partial","error"]},"records":{"type":"array"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.artifact.v1",
+  "type": "object",
+  "required": ["provenance", "status", "records"],
+  "properties": {
+    "provenance": {
+      "type": "object",
+      "required": ["schema_version", "incident_id", "host_id", "collector_name", "category", "collected_at_utc", "record_count", "payload_sha256"],
+      "properties": {
+        "schema_version": {"type": "string"},
+        "incident_id": {"type": "string", "minLength": 1},
+        "host_id": {"type": "string", "minLength": 1},
+        "collector_name": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "minLength": 1},
+        "collected_at_utc": {"type": "string", "minLength": 1},
+        "record_count": {"type": "integer", "minimum": 0},
+        "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "status": {"enum": ["success", "partial", "error"]},
+    "records": {"type": "array", "items": {"type": "object"}},
+    "error_message": {"type": ["string", "null"]},
+    "metadata": {"type": "object"}
+  }
+}

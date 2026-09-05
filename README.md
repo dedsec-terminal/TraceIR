@@ -2,13 +2,13 @@
 
 Built a defensive DFIR orchestration platform that normalizes endpoint evidence, performs explainable process/network correlation, reconstructs timelines, tracks evidence provenance and completeness, and generates integrity-verified analyst case bundles.
 
-> Implemented pluggable read-only SIEM/EDR adapters, SHA-256 manifest verification, append-only custody tracking, tamper rejection, SQLite evidence indexing, and failure-aware partial investigations; validated with **35 automated tests** plus synthetic and read-only Windows lab workflows.
+> Implemented metadata-only detection routing, SHA-256 manifest verification, append-only custody tracking, tamper rejection, SQLite evidence indexing, and failure-aware partial investigations; covered by automated unit and integration tests across the supported CI matrix plus synthetic and read-only Windows lab workflows.
 
 TraceIR converts an endpoint alert into an analyst-ready case package:
 
-`alert intake → detection metadata → investigation profile → requested collectors → NormalizedEvent → timeline → explainable correlation → findings → completeness → verified bundle`
+`alert intake → detection registry → investigation profile → requested collectors → artifacts → NormalizedEvent[] → timeline/correlation → findings → completeness → verified bundle`
 
-The repository is currently safe to run with deterministic synthetic fixtures. Windows Sysmon and Linux osquery/auditd inputs are represented through read-only adapter interfaces and exported-file parsers; no collector executes payloads or arbitrary commands.
+The repository is safe to run with deterministic synthetic fixtures. Windows Sysmon and Linux osquery/auditd inputs are represented by read-only exported-file parsers. Wazuh, Elastic, Microsoft Sentinel, and Velociraptor are injected read-only transport contracts; provider credentials and network execution remain outside TraceIR's core. No collector executes payloads or arbitrary commands.
 
 ## Quick start
 
@@ -50,15 +50,16 @@ traceir export CASE_DIR --output CASE.zip [--hmac-key-file KEY_FILE]
 traceir verify-export CASE.zip --hmac-key-file KEY_FILE
 traceir lab synthetic --output CASE_DIR
 traceir lab safe-host --output OUTPUT_DIR
+python scripts/regenerate_sample.py --check
 ```
 
-HMAC export keys are supplied explicitly by the operator and are never stored in a case package, read from environment variables, or logged by TraceIR. SHA-256 manifests provide integrity detection; HMAC is an optional separate authenticity check for exported archives.
+HMAC export keys are supplied explicitly by the operator and are never stored in a case package, read from environment variables, or logged by TraceIR. SHA-256 manifests provide integrity detection; HMAC-SHA256 is an optional shared-secret authenticity and integrity check for exported archives, written only as a `.hmac-sha256` sidecar.
 
 ## Extensibility
 
-Collectors implement `BaseCollector` and return a typed `Artifact`. The registry is selected by an alert’s approved `investigation_profile`; the core does not loop through unrelated collectors. Future read-only adapters can target Sysmon, Velociraptor, Wazuh, Elastic, and Microsoft Sentinel without changing the case contract.
+Collectors implement `BaseCollector` and return a typed `Artifact`. Repository detection definitions are loaded by `DetectionRegistry`; an approved rule ID maps to an existing investigation profile and bounded `CollectionPlan`. This is detection metadata routing, not a Sigma execution engine. Injected read-only transport contracts for Wazuh, Elastic, Microsoft Sentinel, and Velociraptor can feed reviewed adapters without changing the case contract.
 
-Machine-readable contract documents live in [`schemas/`](schemas/). The static, local-only case explorer is in [`docs/case-explorer/`](docs/case-explorer/) and loads only case JSON files from the same site; it has no backend, remote JavaScript, or analytics.
+Machine-readable contract documents live in [`schemas/`](schemas/), and `traceir validate-case` applies them before semantic checks. The static case explorer source is in [`docs/case-explorer/`](docs/case-explorer/); it loads only case JSON files from the same site and has no backend, remote JavaScript, or analytics. GitHub Pages publication requires repository Pages enablement.
 
 ## Safe lab design
 

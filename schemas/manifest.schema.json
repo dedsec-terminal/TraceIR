@@ -1,1 +1,26 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.manifest.v1","type":"object","required":["manifest_version","incident_id","generated_at_utc","files","bundle_digest"],"properties":{"files":{"type":"object"},"bundle_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"required_files":{"type":"array","items":{"type":"string"}}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.manifest.v1",
+  "type": "object",
+  "required": ["manifest_version", "incident_id", "generated_at_utc", "pipeline_version", "files", "bundle_digest", "required_files"],
+  "properties": {
+    "manifest_version": {"type": "string", "minLength": 1},
+    "incident_id": {"type": "string", "minLength": 1},
+    "generated_at_utc": {"type": "string", "minLength": 1},
+    "pipeline_version": {"type": "string", "minLength": 1},
+    "files": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/file"}},
+    "bundle_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "required_files": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["relative_path", "sha256", "size_bytes"],
+      "properties": {
+        "relative_path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

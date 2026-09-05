@@ -97,6 +97,7 @@ class DeterministicSyntheticCollector(BaseCollector):
                 collector_name=self.name,
                 category=self.category.value,
                 records=sanitized_records,
+                collected_at_utc=context.options.get("collection_time_utc"),
             )
 
             return Artifact(

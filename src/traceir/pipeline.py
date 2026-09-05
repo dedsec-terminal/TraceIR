@@ -20,6 +20,7 @@ from traceir.models.timeline import Timeline
 from traceir.timeline.builder import TimelineBuilder
 from traceir.routing import CollectionPlan, DetectionRouter
 from traceir.findings import build_findings
+from traceir.normalization import EventNormalizer
 
 
 class TraceIRPipeline:
@@ -35,11 +36,13 @@ class TraceIRPipeline:
         redactor: PrivacyRedactor | None = None,
         router: DetectionRouter | None = None,
         allow_generic_fallback: bool = False,
+        case_mode: str = "operational",
     ) -> None:
         self.registry = registry or CollectorRegistry()
         self.redactor = redactor or PrivacyRedactor()
         self.router = router or DetectionRouter()
         self.allow_generic_fallback = allow_generic_fallback
+        self.case_mode = case_mode
 
     @classmethod
     def create_synthetic_pipeline(
@@ -70,7 +73,7 @@ class TraceIRPipeline:
             )
             reg.register(collector)
 
-        return cls(registry=reg, redactor=red, allow_generic_fallback=True)
+        return cls(registry=reg, redactor=red, allow_generic_fallback=True, case_mode="synthetic")
 
     def run(
         self,
@@ -108,6 +111,10 @@ class TraceIRPipeline:
             profile_id=profile_id,
             allow_generic_fallback=self.allow_generic_fallback if allow_generic_fallback is None else allow_generic_fallback,
         )
+        if plan.detection_rule_id:
+            # Replace caller-supplied rule details with the repository-approved
+            # metadata used for routing, preventing report/context drift.
+            parsed_alert.detection_metadata = self.router.registry.require(plan.detection_rule_id).to_metadata()
 
         context = CollectionContext(
             incident_id=inc_id,
@@ -168,11 +175,12 @@ class TraceIRPipeline:
                 )
             )
 
-        # 3. Timeline Reconstruction
-        tb = TimelineBuilder(incident_id=inc_id)
-        tb.add_alert(parsed_alert)
-        tb.add_artifacts(collected_artifacts)
-        timeline = tb.build()
+        # 3. Canonical normalization, then shared timeline/correlation inputs.
+        normalized_events = EventNormalizer(inc_id).normalize(parsed_alert, collected_artifacts)
+        generated_at_utc = (collection_options or {}).get("generated_at_utc") or (collection_options or {}).get("collection_time_utc")
+        timeline = TimelineBuilder(incident_id=inc_id).add_normalized_events(normalized_events.events).build(
+            generated_at_utc=generated_at_utc,
+        )
 
         # 4. Incident Contract Formulation
         artifact_files = [
@@ -183,7 +191,10 @@ class TraceIRPipeline:
             {"category": h.category, "status": h.status, "error_message": h.error_message}
             for h in health_statuses
         ])
-        findings = build_findings(collected_artifacts)
+        findings = build_findings(
+            normalized_events.events,
+            detection_attack_context=plan.detection_attack_context,
+        )
         case_status = "partial" if completeness_data["status"] != "COMPLETE" else "investigating"
         incident_record = IncidentRecord.create(
             incident_id=inc_id,
@@ -206,9 +217,13 @@ class TraceIRPipeline:
                 "after_seconds": plan.after_seconds,
                 "expected_categories": list(plan.expected_categories),
                 "attack_context": list(plan.attack_context),
+                "detection_rule_id": plan.detection_rule_id,
+                "detection_attack_context": list(plan.detection_attack_context),
             },
             completeness=completeness_data,
             findings=findings,
+            created_at_utc=generated_at_utc,
+            case_mode=self.case_mode,
         )
 
         # 5. Bundle Generation

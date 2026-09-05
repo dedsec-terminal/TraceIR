@@ -4,22 +4,24 @@
 
 TraceIR follows one explicit path:
 
-`alert → detection metadata → profile router → CollectionPlan → requested collectors → NormalizedEvent → deterministic timeline → explainable correlation → evidence-backed findings → completeness → case validation → integrity-verified bundle`
+`alert → DetectionRegistry / DetectionMetadata → DetectionRouter → InvestigationProfile → CollectionPlan → selected collectors → artifacts → one EventNormalizer → NormalizedEvent[] → timeline / correlation → findings → completeness → case contract → JSON Schema validation → semantic validation → manifest verification → report / explorer`
 
-The router is an enforcement point. A profile names requested, required, optional, and expected categories plus its time window and ATT&CK context. The pipeline executes only requested categories and records missing registered collectors as explicit errors.
+The router is an enforcement point. Repository-owned detection metadata maps known rule IDs to approved profiles. A profile names requested, required, optional, and expected categories plus its time window and profile ATT&CK context. The pipeline executes only requested categories and records missing registered collectors as explicit errors. This is metadata routing, not Sigma condition evaluation.
 
 ## Components
 
 - `models/` contains versioned alert, artifact, incident, normalized event, timeline, and manifest models.
-- `routing.py` resolves an approved investigation profile and produces a validated `CollectionPlan`.
+- `detections.py` safely loads repository-owned YAML metadata and maps approved rule IDs to profiles without executing detection content.
+- `routing.py` resolves an approved investigation profile and produces a validated `CollectionPlan` with detection context.
 - `collectors/base.py` defines the read-only collector interface, immutable context, category enum, and registry.
 - `collectors/synthetic.py` is the deterministic local collector used by tests and the safe lab.
 - `collectors/adapters.py` parses exported Sysmon XML, osquery JSONL, and auditd key/value text without invoking endpoint tooling.
 - `integrations.py` defines injected-transport contracts for future read-only Wazuh, Elastic, Sentinel, and Velociraptor adapters.
 - `models/normalized.py` is the canonical internal event envelope. It keeps event time separate from collection time and preserves untimed evidence.
-- `timeline/builder.py` is the production path that converts alert and successful artifact records to `NormalizedEvent` before timeline serialization.
+- `normalization.py` is the single production normalization stage. Its immutable `NormalizedEvidenceSet` is consumed by timeline, correlation, and findings; downstream stages do not reinterpret raw records.
+- `timeline/builder.py` serializes the shared normalized event collection while retaining untimed evidence.
 - `correlation.py` creates derived relationships only when host, PID, identity compatibility, and a bounded time window support the join.
-- `case_contract.py` and `generator/bundle.py` validate required documents, safe paths, sizes, hashes, bundle digest, IDs, completeness, and custody records.
+- `case_contract.py` applies the checked-in JSON Schemas before semantic checks. `generator/bundle.py` validates required documents, safe paths, sizes, hashes, bundle digest, IDs, completeness, and custody records.
 - `storage.py` provides a derived SQLite search index. It is never the source of truth.
 - `generator/reporter.py` emits escaped Markdown and self-contained HTML with evidence limitations.
 
@@ -43,8 +45,9 @@ Every event has `event_time_utc` plus `event_time_status`; every artifact/event 
 4. The timeline retains timed and untimed evidence and sorts deterministically.
 5. Correlation and findings are classified as derived and carry evidence references, basis, and limitations.
 6. Completeness records every expected category, including unavailable and not-requested states.
-7. The generator writes the case contract, append-only custody log, reports, and SHA-256 manifest.
-8. Verification recomputes exact file sizes, hashes, bundle digest, and cross-document IDs.
+7. Findings retain detection ATT&CK context as `context_only` unless evidence explicitly supports a mapping; derived relationships are not silently promoted.
+8. The generator writes the case contract, append-only custody log, reports, and SHA-256 manifest.
+9. Validation applies all bundled schemas, then recomputes exact file sizes, hashes, bundle digest, and cross-document IDs.
 
 ## Extension points
 

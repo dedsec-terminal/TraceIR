@@ -5,12 +5,18 @@ import pytest
 from traceir.operations import export_case, retention_cutoff, verify_export
 
 
-def test_export_case_verifies_and_signs(tmp_path: Path) -> None:
+def test_export_case_verifies_and_emits_hmac(tmp_path: Path) -> None:
     source = Path(__file__).parents[1] / "examples" / "sample-incident"
     archive = export_case(source, tmp_path / "case.zip", signing_key=b"fixture-key")
-    assert archive.exists() and archive.with_suffix(".zip.sig").read_text().strip()
+    assert archive.exists() and not archive.with_suffix(".zip.sig").exists()
     assert archive.with_suffix(".zip.hmac-sha256").exists()
     assert verify_export(archive, archive.with_suffix(".zip.hmac-sha256"), b"fixture-key") == (True, [])
+    assert verify_export(archive, archive.with_suffix(".zip.hmac-sha256"), b"wrong-key")[0] is False
+    tampered = tmp_path / "tampered.zip"
+    tampered.write_bytes(archive.read_bytes() + b"tamper")
+    tampered_sidecar = tampered.with_suffix(".zip.hmac-sha256")
+    tampered_sidecar.write_text(archive.with_suffix(".zip.hmac-sha256").read_text(), encoding="ascii")
+    assert verify_export(tampered, tampered_sidecar, b"fixture-key")[0] is False
 
 
 def test_export_case_refuses_tampering(tmp_path: Path) -> None:

@@ -200,9 +200,19 @@ def _subcommand_main(args: list[str]) -> int:
         parsed = parser.parse_args(args[1:])
         ok, errors = validate_case(parsed.case) if command == "validate-case" else BundleGenerator.verify_bundle_manifest(parsed.case)
         if ok:
-            print(f"[TraceIR] {command} PASSED")
+            if command == "validate-case":
+                print("TraceIR Case Validation")
+                print("STRUCTURE  [PASS] bundled JSON Schemas")
+                print("INTEGRITY  [PASS] manifest, file digests, and bundle digest")
+                print("SEMANTICS  [PASS] cross-document references and custody")
+            else:
+                print(f"[TraceIR] {command} PASSED")
             return 0
-        print(f"[TraceIR] {command} FAILED")
+        if command == "validate-case":
+            print("TraceIR Case Validation")
+            print("CASE INVALID")
+        else:
+            print(f"[TraceIR] {command} FAILED")
         for error in errors:
             print(f"  - {error}")
         return 1
@@ -224,9 +234,9 @@ def _subcommand_main(args: list[str]) -> int:
         parser.add_argument("--hmac-file", type=Path)
         parser.add_argument("--hmac-key-file", type=Path, required=True)
         parsed = parser.parse_args(args[1:])
-        signature = parsed.hmac_file or parsed.archive.with_suffix(parsed.archive.suffix + ".hmac-sha256")
+        hmac_sidecar = parsed.hmac_file or parsed.archive.with_suffix(parsed.archive.suffix + ".hmac-sha256")
         try:
-            ok, errors = verify_export(parsed.archive, signature, _read_key(parsed.hmac_key_file))
+            ok, errors = verify_export(parsed.archive, hmac_sidecar, _read_key(parsed.hmac_key_file))
         except (OSError, ValueError) as exc:
             print(f"[TraceIR] verify-export failed: {exc}", file=sys.stderr)
             return 1

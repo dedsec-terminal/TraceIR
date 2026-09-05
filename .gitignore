@@ -13,5 +13,4 @@ final-case/
 work/
 *.db
 *.zip
-*.sig
 *.hmac-sha256

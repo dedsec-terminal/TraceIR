@@ -1,1 +1,26 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.completeness.v1","type":"object","required":["categories","coverage","status"],"properties":{"status":{"enum":["COMPLETE","PARTIAL","FAILED","ERROR"]},"categories":{"type":"object"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.completeness.v1",
+  "type": "object",
+  "required": ["coverage", "status"],
+  "anyOf": [{"required": ["category_status"]}, {"required": ["categories"]}],
+  "properties": {
+    "category_status": {"type": "object", "additionalProperties": {"$ref": "#/$defs/category"}},
+    "categories": {"type": "object", "additionalProperties": {"$ref": "#/$defs/category"}},
+    "coverage": {"type": "string", "pattern": "^[0-9]+/[0-9]+$"},
+    "status": {"enum": ["COMPLETE", "PARTIAL", "FAILED", "ERROR", "INCOMPLETE"]},
+    "profile_id": {"type": "string"},
+    "required_failures": {"type": "array", "items": {"type": "string"}},
+    "optional_gaps": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {"enum": ["COMPLETE", "PARTIAL", "FAILED", "ERROR", "UNAVAILABLE", "NOT_REQUESTED"]},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

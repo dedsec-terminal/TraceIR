@@ -8,6 +8,7 @@ from __future__ import annotations
 import dataclasses
 from typing import Any
 from traceir.serialization import normalize_utc_timestamp
+from traceir.schema_validation import validate_alert_payload
 
 
 @dataclasses.dataclass(frozen=True)
@@ -64,6 +65,20 @@ class Alert:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> Alert:
+        validation_data = dict(data)
+        validation_data.setdefault("title", "Untitled Alert")
+        validation_data.setdefault("severity", "medium")
+        validation_data.setdefault("summary", "")
+        validation_data.setdefault("host_id", "UNKNOWN_HOST")
+        if "timestamp_utc" not in validation_data and "timestamp" in validation_data:
+            validation_data["timestamp_utc"] = validation_data["timestamp"]
+        if "severity" in validation_data:
+            validation_data["severity"] = str(validation_data["severity"]).lower()
+        if "detection_metadata" not in validation_data and isinstance(validation_data.get("detection"), dict):
+            validation_data["detection_metadata"] = validation_data["detection"]
+        schema_errors = validate_alert_payload(validation_data)
+        if schema_errors:
+            raise ValueError("invalid alert input: " + "; ".join(schema_errors))
         det_data = data.get("detection_metadata") or data.get("detection")
         det_meta = DetectionMetadata.from_dict(det_data) if isinstance(det_data, dict) else None
 

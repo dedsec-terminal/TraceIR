@@ -37,6 +37,7 @@ class IncidentRecord:
     collection_plan: dict[str, Any] = dataclasses.field(default_factory=dict)
     completeness: dict[str, Any] = dataclasses.field(default_factory=dict)
     findings: list[Any] = dataclasses.field(default_factory=list)
+    case_mode: str = "operational"
 
     @classmethod
     def create(
@@ -54,6 +55,7 @@ class IncidentRecord:
         collection_plan: dict[str, Any] | None = None,
         completeness: dict[str, Any] | None = None,
         findings: list[Any] | None = None,
+        case_mode: str = "operational",
     ) -> IncidentRecord:
         utc_ts = normalize_utc_timestamp(created_at_utc) if created_at_utc is not None else current_utc_timestamp()
         return cls(
@@ -70,4 +72,5 @@ class IncidentRecord:
             collection_plan=collection_plan or {},
             completeness=completeness or {},
             findings=findings or [],
+            case_mode=case_mode,
         )

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from traceir.generator.bundle import BundleGenerator
+from traceir.schema_validation import validate_case_documents
 
 ALLOWED_COMPLETENESS = {"COMPLETE", "PARTIAL", "FAILED", "ERROR", "UNAVAILABLE", "NOT_REQUESTED"}
 ALLOWED_CUSTODY_OPERATIONS = {"INGESTED", "COLLECTED", "NORMALIZED", "HASHED", "CORRELATED", "FINDING_CREATED", "PACKAGED", "VERIFIED", "EXPORTED"}
@@ -20,15 +21,25 @@ def _load(path: Path, errors: list[str]) -> Any:
 
 
 def validate_case(case_dir: Path | str) -> tuple[bool, list[str]]:
-    """Validate a generated case, including semantic contract checks."""
+    """Validate structure, integrity, and cross-document case semantics."""
     root = Path(case_dir)
     if not root.is_dir():
         return False, ["case directory not found"]
-    valid_manifest, errors = BundleGenerator.verify_bundle_manifest(root)
     required = ("incident.json", "timeline.json", "findings.json", "completeness.json", "manifest.json", "verification.json", "custody.jsonl")
+    errors: list[str] = []
+    for name in required:
+        if not (root / name).is_file():
+            errors.append(f"required case file missing: {name}")
     docs = {name: _load(root / name, errors) for name in required if name != "custody.jsonl" and (root / name).is_file()}
     if not (root / "custody.jsonl").is_file():
         errors.append("custody.jsonl is required")
+
+    # Structural validation is deliberately separate from integrity and
+    # semantic validation so callers can distinguish malformed documents from
+    # a validly-shaped but tampered or cross-inconsistent case.
+    errors.extend(validate_case_documents(root))
+    valid_manifest, manifest_errors = BundleGenerator.verify_bundle_manifest(root)
+    errors.extend(f"INTEGRITY {error}" for error in manifest_errors)
     incident = docs.get("incident.json")
     timeline = docs.get("timeline.json")
     manifest = docs.get("manifest.json")
@@ -61,10 +72,16 @@ def validate_case(case_dir: Path | str) -> tuple[bool, list[str]]:
             for reference in finding.get("evidence_refs", []):
                 if reference not in event_ids:
                     errors.append(f"finding {finding.get('finding_id')} references unknown evidence {reference}")
+            context = finding.get("attack_context", [])
+            promoted = set(finding.get("attack_techniques", []))
+            for item in context:
+                if isinstance(item, dict) and item.get("support") == "context_only" and item.get("technique") in promoted:
+                    errors.append(f"finding {finding.get('finding_id')} promotes detection-only ATT&CK context")
     completeness_doc = docs.get("completeness.json")
     if isinstance(completeness_doc, dict):
-        for category, item in completeness_doc.get("categories", {}).items():
-            if item.get("status") not in ALLOWED_COMPLETENESS:
+        categories = completeness_doc.get("category_status") or completeness_doc.get("categories", {})
+        for category, item in categories.items():
+            if not isinstance(item, dict) or item.get("status") not in ALLOWED_COMPLETENESS:
                 errors.append(f"unsupported completeness status for {category}")
     if isinstance(manifest, dict) and manifest.get("incident_id") != case_id:
         errors.append("manifest incident_id does not match incident.json")

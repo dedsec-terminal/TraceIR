@@ -94,6 +94,33 @@ class NormalizedEvent:
             details=dict(record),
         )
 
+    @classmethod
+    def from_alert(cls, alert: Any) -> "NormalizedEvent":
+        """Normalize an alert into the same event envelope as telemetry."""
+        return cls(
+            event_time_utc=alert.timestamp_utc,
+            event_time_status="observed",
+            collected_at_utc=alert.timestamp_utc,
+            host=alert.host_id,
+            source="alert_intake",
+            source_event_id=alert.alert_id,
+            category="alert",
+            action="alert_triggered",
+            actor=None,
+            evidence_id=f"evt_alert_{alert.alert_id}",
+            evidence_origin="observed",
+            provenance="alert_intake",
+            raw_reference=None,
+            details={
+                "alert_id": alert.alert_id,
+                "host_id": alert.host_id,
+                "title": alert.title,
+                "summary": alert.summary,
+                "severity": alert.severity,
+                "detection": alert.detection_metadata,
+            },
+        )
+
     @property
     def timestamp_utc(self) -> str | None:
         """Compatibility alias for older consumers."""

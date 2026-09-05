@@ -1,1 +1,22 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.normalized-event.v1","type":"object","required":["event_time_utc","event_time_status","collected_at_utc","host","source","category","action","evidence_id","evidence_origin","provenance"],"properties":{"event_time_utc":{"type":["string","null"]},"event_time_status":{"enum":["observed","normalized","assumed_timezone","unavailable","invalid"]},"evidence_origin":{"enum":["observed","derived","enriched","inferred"]}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.normalized-event.v1",
+  "type": "object",
+  "required": ["event_time_utc", "event_time_status", "collected_at_utc", "host", "source", "category", "action", "evidence_id", "evidence_origin", "provenance"],
+  "properties": {
+    "event_time_utc": {"type": ["string", "null"]},
+    "event_time_status": {"enum": ["observed", "normalized", "assumed_timezone", "unavailable", "invalid"]},
+    "collected_at_utc": {"type": "string", "minLength": 1},
+    "host": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "source_event_id": {"type": ["string", "integer", "null"]},
+    "category": {"type": "string", "minLength": 1},
+    "action": {"type": "string", "minLength": 1},
+    "actor": {"type": ["string", "null"]},
+    "evidence_id": {"type": "string", "minLength": 1},
+    "evidence_origin": {"enum": ["observed", "derived", "enriched", "inferred"]},
+    "provenance": {"type": "string", "minLength": 1},
+    "raw_reference": {"type": ["string", "null"]},
+    "details": {"type": "object"}
+  }
+}

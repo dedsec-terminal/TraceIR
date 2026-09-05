@@ -2,6 +2,7 @@
 * { box-sizing:border-box; }
 body { margin:0; background:radial-gradient(circle at 20% 0,#132b49 0,#09111f 45%); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
 .shell { max-width:1180px; margin:auto; padding:32px 20px 64px; }
+.case-banner { margin:20px 0; padding:14px 16px; border:1px solid #f97316; border-radius:12px; color:#fed7aa; background:rgba(249,115,22,.14); }
 .hero,.panel,.card { background:rgba(16,29,49,.88); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 36px #0003; }
 .hero { padding:28px; border-left:4px solid var(--accent); }
 .eyebrow { color:var(--accent); font-size:12px; letter-spacing:.15em; margin:0 0 8px; }

@@ -1,7 +1,13 @@
-title: TraceIR Synthetic PowerShell Diagnostic
-id: traceir-synthetic-powershell-001
+title: PowerShell Diagnostic Process Execution with NonInteractive Flag
+id: sigma-proc-creation-ps-benign-diag-001
 status: experimental
-description: Synthetic-only rule used to validate process telemetry and profile routing.
+level: high
+description: Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.
+author: Swaraj Singh
+date: 2026-09-01
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://github.com/SigmaHQ/sigma
 logsource:
   product: windows
   category: process_creation
@@ -13,4 +19,8 @@ detection:
 tags:
   - attack.execution
   - attack.t1059.001
+  - attack.defense_evasion
+  - attack.t1027
+falsepositives:
+  - Automated administrative maintenance scripts and deployment automation in benign lab environment
 investigation_profile: powershell-investigation

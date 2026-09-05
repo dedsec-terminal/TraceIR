@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import dataclasses
 import datetime
-from typing import Any
+from collections.abc import Sequence
 
-from traceir.models.artifact import Artifact
 from traceir.models.normalized import NormalizedEvent
+from traceir.normalization import ensure_normalized_events
 
 
 @dataclasses.dataclass(frozen=True)
@@ -37,24 +37,13 @@ def _event_time(value: str | None) -> datetime.datetime | None:
     return datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def correlate(artifacts: list[Artifact], window_seconds: int = 300) -> list[Correlation]:
-    """Join process and network evidence using host, identity, PID, and time."""
-    events: list[tuple[str, NormalizedEvent]] = []
-    for artifact in artifacts:
-        if artifact.status.value != "success":
-            continue
-        for index, record in enumerate(artifact.records):
-            events.append((artifact.provenance.category, NormalizedEvent.from_record(
-                record,
-                category=artifact.provenance.category,
-                source=artifact.provenance.collector_name,
-                host=artifact.provenance.host_id,
-                collected_at_utc=artifact.provenance.collected_at_utc,
-                raw_reference=f"artifacts/{artifact.provenance.category}.json#records/{index}",
-            )))
+def correlate(events: Sequence[NormalizedEvent], window_seconds: int = 300) -> list[Correlation]:
+    """Join the pipeline's normalized process/network events."""
+    normalized = ensure_normalized_events(events)
+    categorized = [(event.category, event) for event in normalized]
 
-    processes = [event for category, event in events if category == "process_tree" and event.details.get("pid") is not None]
-    networks = [event for category, event in events if category == "network_connections" and event.details.get("pid") is not None]
+    processes = [event for category, event in categorized if category == "process_tree" and event.details.get("pid") is not None]
+    networks = [event for category, event in categorized if category == "network_connections" and event.details.get("pid") is not None]
     relationships: list[Correlation] = []
     for process in processes:
         for network in networks:

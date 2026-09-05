@@ -1,1 +1,30 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.finding.v1","type":"object","required":["finding_id","classification","title","severity","evidence_refs","basis","limitations"],"properties":{"classification":{"enum":["observed","derived","enriched","inferred"]},"severity":{"type":"string"},"evidence_refs":{"type":"array","items":{"type":"string"}},"limitations":{"type":"array","items":{"type":"string"}}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.finding.v1",
+  "type": "object",
+  "required": ["finding_id", "classification", "title", "severity", "evidence_refs", "basis", "limitations"],
+  "properties": {
+    "finding_id": {"type": "string", "minLength": 1},
+    "classification": {"enum": ["observed", "derived", "enriched", "inferred"]},
+    "title": {"type": "string", "minLength": 1},
+    "severity": {"type": "string", "minLength": 1},
+    "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "basis": {"type": "array", "items": {"type": "string"}},
+    "attack_techniques": {"type": "array", "items": {"type": "string"}},
+    "attack_context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["technique", "source", "support"],
+        "properties": {
+          "technique": {"type": "string"},
+          "source": {"type": "string"},
+          "support": {"type": "string"}
+        }
+      }
+    },
+    "attack_context_source": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "analyst_note": {"type": "string"}
+  }
+}

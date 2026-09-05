@@ -1,35 +1,35 @@
 {
-  "bundle_digest": "07f9df1816ed7653c2f98d8c8a9907f80958cb6943544bd4496e2f6cfd74903e",
+  "bundle_digest": "146aed96594783abf3d25d54e457c85ab828b4f60a2d1a220cb9531458307d43",
   "files": {
     "artifacts/event_logs.json": {
       "relative_path": "artifacts/event_logs.json",
-      "sha256": "f1caef5bdb6c60190599aa559fc85701a6da32839e8354c35efe20cec4e4affe",
-      "size_bytes": 1118
+      "sha256": "9f8395b0933ca744a8f955b72c2c7cdc5c5de7f76b059924eaf88ea656dac7a4",
+      "size_bytes": 1111
     },
     "artifacts/file_hashes.json": {
       "relative_path": "artifacts/file_hashes.json",
-      "sha256": "2414cbf2f720f7347d42d861021004f9600729fa19e338957f062a0d5fd1e0d8",
-      "size_bytes": 1157
+      "sha256": "65dc9060a10bb3a5d1350ddceb4f9aa947890613d7e76886eaa349b76298c529",
+      "size_bytes": 1150
     },
     "artifacts/network_connections.json": {
       "relative_path": "artifacts/network_connections.json",
-      "sha256": "cc1ebeb7ce3606517a6546222588f9f28c3e7890f4edb1a361cab921f80cedd8",
-      "size_bytes": 1114
+      "sha256": "38d00ddea3e162d1ebfd578f11224efb86d0928b3caab5c9716fc0d8dced9698",
+      "size_bytes": 1107
     },
     "artifacts/persistence.json": {
       "relative_path": "artifacts/persistence.json",
-      "sha256": "8ded0d3b0b05cfcf91ee61e3426892deaf01b6aff22a2e55e9be75aea57a4a89",
-      "size_bytes": 775
+      "sha256": "1cc0f555c5a5ed2434002134321ef5d6e2b9301e44d139de530c3b2f1a9834af",
+      "size_bytes": 768
     },
     "artifacts/process_tree.json": {
       "relative_path": "artifacts/process_tree.json",
-      "sha256": "8dadef8ae73ac653b2893b390823068acc2d3e6eb3ce9b8d3736b74b5686f563",
-      "size_bytes": 1189
+      "sha256": "26ca1d0bf8eec29aecd858ea9bfcbe907ee726c40aa1abef1c2e4b55e016e7c7",
+      "size_bytes": 1182
     },
     "artifacts/user_sessions.json": {
       "relative_path": "artifacts/user_sessions.json",
-      "sha256": "41f5ab7436340af074ca91c4d4dd0c1bd59b8ba5ab28378648f5071821a21535",
-      "size_bytes": 718
+      "sha256": "15bf486370c5f0f9a7a0fbf40dc6a5f0edc59aa6f0e189c1a24475d4a155751f",
+      "size_bytes": 711
     },
     "completeness.json": {
       "relative_path": "completeness.json",
@@ -38,36 +38,36 @@
     },
     "custody.jsonl": {
       "relative_path": "custody.jsonl",
-      "sha256": "39713f3bfcd3426945c58740e8b96f0bf4e31b891865a9b2654e6031874652d9",
-      "size_bytes": 37256
+      "sha256": "6ad32f40c4879d0f00f48cad002bf8863b4aa853da6954c9db4dc34684415a79",
+      "size_bytes": 4496
     },
     "findings.json": {
       "relative_path": "findings.json",
-      "sha256": "af4bb2a5880b5d1a9dc28c911b207d4db9999a47ac8a4e5edd1269d36a2791ce",
-      "size_bytes": 1578
+      "sha256": "a97a1cac659c955a49345901451be0deb7d119ab26350316be8b16c51fafdc63",
+      "size_bytes": 2488
     },
     "incident.json": {
       "relative_path": "incident.json",
-      "sha256": "138c41e632ed969687e9cd5600dd2d8baf10207f840844d6e10f141eb69ef48b",
-      "size_bytes": 6904
+      "sha256": "6973765db48ca3d6779638da65e313e726cf4a2530aa611d4e5e5fa881eb81ac",
+      "size_bytes": 7967
     },
     "report.html": {
       "relative_path": "report.html",
-      "sha256": "55a319c5f76765ce09fbc311527f0fef3630e551ab261c83dda12db51f383326",
-      "size_bytes": 14782
+      "sha256": "6472abcdce9946f1c2b14acf4756229c9953f8c9a12c0621dd2799411dd2fd2f",
+      "size_bytes": 15866
     },
     "report.md": {
       "relative_path": "report.md",
-      "sha256": "18dad39de572a8eea93870e1f3bfe6ce0a41a6c209eaf62ea383313b8c19836d",
-      "size_bytes": 5166
+      "sha256": "be92f572b743d01178523a44201f76883f7c3b7b4aa58010b780cba069b00db2",
+      "size_bytes": 5906
     },
     "timeline.json": {
       "relative_path": "timeline.json",
-      "sha256": "5fedd7dfd4c707a4fb866ed881999dc27fe6c503030c7b1b23315f43a29b255f",
-      "size_bytes": 12566
+      "sha256": "d4603f3d1669102de2507372375da5a274cfc17a50f96e8ff35b9e521b2b8914",
+      "size_bytes": 12412
     }
   },
-  "generated_at_utc": "2026-09-05T18:35:46.626650Z",
+  "generated_at_utc": "2026-09-05T12:05:00Z",
   "incident_id": "INC-SAMPLE-TRACEIR",
   "manifest_version": "traceir.manifest.v1",
   "pipeline_version": "0.1.0",

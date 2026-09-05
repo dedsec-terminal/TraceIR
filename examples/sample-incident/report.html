@@ -140,10 +140,19 @@
             color: #fca5a5;
             font-size: 12px;
         }
+        .case-banner {
+            background: rgba(249, 115, 22, 0.16);
+            border: 1px solid #f97316;
+            color: #fed7aa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="case-banner"><strong>SYNTHETIC DEMONSTRATION CASE</strong><br>Malicious intent is not established. ATT&amp;CK context describes detection/behavior context, not attribution.</div>
         <div class="header">
             <h1>
                 <span>TraceIR Defensive Forensics Report</span>
@@ -153,7 +162,7 @@
             <div class="meta-strip">
                 <div>Incident ID: <strong><code>INC-SAMPLE-TRACEIR</code></strong></div>
                 <div>Host: <strong><code>[HOST_1]</code></strong></div>
-                <div>Generated: <strong><code>2026-09-05T18:35:46.213021Z</code></strong></div>
+                <div>Generated: <strong><code>2026-09-05T12:05:00Z</code></strong></div>
                 <div>Status: <strong>INVESTIGATING</strong></div>
             </div>
         </div>
@@ -180,6 +189,7 @@
             </div>
             <p style="margin-top: 10px;"><strong>Description:</strong> Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.</p>
             <div style="margin-top: 10px;"><strong>ATT&CK Tags:</strong> <span class="badge badge-tag">attack.execution</span><span class="badge badge-tag">attack.t1059.001</span><span class="badge badge-tag">attack.defense_evasion</span><span class="badge badge-tag">attack.t1027</span></div>
+            <p><strong>Detection ATT&amp;CK context:</strong> T1059.001, T1027 (context only)</p>
         </div>
 
 
@@ -372,7 +382,8 @@
 
         <div class="card">
             <h3>Findings Requiring Analyst Review</h3>
-            <ul><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-001 <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.</small></li><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-002 <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.</small></li></ul>
+            <ul><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-001 <br>ATT&amp;CK context: T1059.001 (context_only), T1027 (context_only) <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&amp;CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.</small></li><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-002 <br>ATT&amp;CK context: T1059.001 (context_only), T1027 (context_only) <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.; Detection ATT&amp;CK context is inherited from the triggering rule; this derived relationship does not independently establish the technique.</small></li></ul>
+            <p>Detection ATT&amp;CK context is not presented as independently supported by a derived relationship.</p>
         </div>
     </div>
 </body>

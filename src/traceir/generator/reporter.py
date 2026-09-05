@@ -15,6 +15,11 @@ def generate_markdown_report(incident: IncidentRecord, timeline: Timeline) -> st
     """Generate professional Markdown analyst report."""
     alert = incident.alert
     det = alert.detection_metadata
+    detection_context = tuple(incident.collection_plan.get("detection_attack_context", ()))
+    case_banner = (
+        "> **SYNTHETIC DEMONSTRATION CASE**\n> Malicious intent is not established. ATT&CK context describes detection/behavior context, not attribution.\n"
+        if incident.case_mode == "synthetic" else ""
+    )
 
     det_section = ""
     if det:
@@ -32,6 +37,9 @@ def generate_markdown_report(incident: IncidentRecord, timeline: Timeline) -> st
 
 #### References
 {refs_str}
+
+#### ATT&CK Context
+Detection context only: {', '.join(f'`{technique}`' for technique in detection_context) or 'None'}
 """
 
     # Collector Health Table
@@ -55,15 +63,22 @@ def generate_markdown_report(incident: IncidentRecord, timeline: Timeline) -> st
     timeline_table = "\n".join(timeline_rows)
     finding_rows = []
     for finding in incident.findings:
+        attack_context = getattr(finding, "attack_context", ())
+        context_text = ", ".join(
+            f"{item.get('technique')} ({item.get('support')})" for item in attack_context
+        ) or "None"
         finding_rows.append(
             f"- **{getattr(finding, 'title', 'Finding')}** (`{getattr(finding, 'severity', 'info')}`) — "
             f"classification: `{getattr(finding, 'classification', 'derived')}`; "
             f"evidence: {', '.join(getattr(finding, 'evidence_refs', ())) or 'none'}; "
-            f"limitations: {'; '.join(getattr(finding, 'limitations', ())) or 'none'}"
+            f"limitations: {'; '.join(getattr(finding, 'limitations', ())) or 'none'}; "
+            f"ATT&CK context: {context_text}"
         )
     findings_section = "\n".join(finding_rows) or "No derived findings were produced."
+    category_count = len(incident.collection_plan.get("expected_categories", ())) or len(incident.collector_health)
 
     md = f"""# TraceIR Incident Investigation Report
+{case_banner}
 **Incident ID**: `{incident.incident_id}`<br>
 **Host Target**: `{incident.host_id}`<br>
 **Investigation Timestamp (UTC)**: `{incident.created_at_utc}`<br>
@@ -74,7 +89,7 @@ def generate_markdown_report(incident: IncidentRecord, timeline: Timeline) -> st
 
 ## 1. Executive Summary
 An automated forensic evidence collection cycle was executed for host `{incident.host_id}` triggered by alert **"{alert.title}"**.
-TraceIR safely collected forensic artifacts across 6 discrete telemetry categories, reconstructed an evidence timeline containing **{timeline.total_events} events**, and generated a cryptographically validated incident bundle.
+TraceIR safely collected forensic artifacts across **{category_count} discrete telemetry categories**, reconstructed an evidence timeline containing **{timeline.total_events} events**, and generated an integrity-verified incident bundle.
 
 - **Primary Alert**: {alert.title}
 - **Summary**: {alert.summary}
@@ -111,6 +126,8 @@ Events are strictly ordered in UTC and normalized across all available telemetry
 ## 5. Findings Requiring Analyst Review
 {findings_section}
 
+Finding ATT&CK mappings are evidence-aware. Detection context is not presented as independently supported by a derived relationship.
+
 ## 6. Analyst Review Notes
 1. Validate each relationship against the source endpoint and detection-provider context before making a disposition.
 2. Treat `PARTIAL`, `ERROR`, `UNAVAILABLE`, and `NOT_REQUESTED` collection states as investigation limitations, not clean results.
@@ -124,6 +141,12 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
     """Generate self-contained, air-gap safe HTML analyst report."""
     alert = incident.alert
     det = alert.detection_metadata
+    detection_context = tuple(incident.collection_plan.get("detection_attack_context", ()))
+    case_banner_html = (
+        '<div class="case-banner"><strong>SYNTHETIC DEMONSTRATION CASE</strong><br>'
+        'Malicious intent is not established. ATT&amp;CK context describes detection/behavior context, not attribution.</div>'
+        if incident.case_mode == "synthetic" else ""
+    )
 
     det_html = ""
     if det:
@@ -141,6 +164,7 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
             </div>
             <p style="margin-top: 10px;"><strong>Description:</strong> {html.escape(det.description)}</p>
             <div style="margin-top: 10px;"><strong>ATT&CK Tags:</strong> {tags_badges}</div>
+            <p><strong>Detection ATT&amp;CK context:</strong> {html.escape(', '.join(detection_context) or 'None')} (context only)</p>
         </div>
         """
 
@@ -174,13 +198,20 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
         </tr>
         """)
     timeline_table_body = "\n".join(timeline_rows)
-    finding_html = "".join(
-        f"<li><strong>{html.escape(getattr(finding, 'title', 'Finding'))}</strong> "
-        f"<span class=\"badge badge-{html.escape(getattr(finding, 'severity', 'info'))}\">{html.escape(getattr(finding, 'severity', 'info').upper())}</span> "
-        f"<br>Evidence: {html.escape(', '.join(getattr(finding, 'evidence_refs', ())) or 'none')} "
-        f"<br><small>Limitations: {html.escape('; '.join(getattr(finding, 'limitations', ())) or 'none')}</small></li>"
-        for finding in incident.findings
-    ) or "<li>No derived findings were produced.</li>"
+    finding_items = []
+    for finding in incident.findings:
+        attack_context = getattr(finding, "attack_context", ())
+        context_text = ", ".join(
+            f"{item.get('technique')} ({item.get('support')})" for item in attack_context
+        ) or "none"
+        finding_items.append(
+            f"<li><strong>{html.escape(getattr(finding, 'title', 'Finding'))}</strong> "
+            f"<span class=\"badge badge-{html.escape(getattr(finding, 'severity', 'info'))}\">{html.escape(getattr(finding, 'severity', 'info').upper())}</span> "
+            f"<br>Evidence: {html.escape(', '.join(getattr(finding, 'evidence_refs', ())) or 'none')} "
+            f"<br>ATT&amp;CK context: {html.escape(context_text)} "
+            f"<br><small>Limitations: {html.escape('; '.join(getattr(finding, 'limitations', ())) or 'none')}</small></li>"
+        )
+    finding_html = "".join(finding_items) or "<li>No derived findings were produced.</li>"
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -324,10 +355,19 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
             color: #fca5a5;
             font-size: 12px;
         }}
+        .case-banner {{
+            background: rgba(249, 115, 22, 0.16);
+            border: 1px solid #f97316;
+            color: #fed7aa;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+        }}
     </style>
 </head>
 <body>
     <div class="container">
+        {case_banner_html}
         <div class="header">
             <h1>
                 <span>TraceIR Defensive Forensics Report</span>
@@ -392,6 +432,7 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
         <div class="card">
             <h3>Findings Requiring Analyst Review</h3>
             <ul>{finding_html}</ul>
+            <p>Detection ATT&amp;CK context is not presented as independently supported by a derived relationship.</p>
         </div>
     </div>
 </body>
