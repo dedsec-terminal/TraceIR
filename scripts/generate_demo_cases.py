@@ -5,15 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 from traceir.case_contract import validate_case
 from traceir.pipeline import TraceIRPipeline
 
 
-ROOT = Path(__file__).resolve().parents[1]
 FIXTURE_DIR = ROOT / "fixtures" / "demo"
 OUTPUT_DIR = ROOT / "examples" / "demo-cases"
 SCENARIOS = (
