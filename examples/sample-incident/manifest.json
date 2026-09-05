@@ -1,59 +1,85 @@
 {
-  "bundle_digest": "078f25b578fb9a4da1020aa61b065ff8af876489b82c1671de93f2f4a8b87877",
+  "bundle_digest": "07f9df1816ed7653c2f98d8c8a9907f80958cb6943544bd4496e2f6cfd74903e",
   "files": {
     "artifacts/event_logs.json": {
       "relative_path": "artifacts/event_logs.json",
-      "sha256": "20cca59fe85d6166ec992efbece4411cebb6a349c4b801d61e0a2aec8aa98b5b",
-      "size_bytes": 1163
+      "sha256": "f1caef5bdb6c60190599aa559fc85701a6da32839e8354c35efe20cec4e4affe",
+      "size_bytes": 1118
     },
     "artifacts/file_hashes.json": {
       "relative_path": "artifacts/file_hashes.json",
-      "sha256": "86cf6e9d44d6e4cea72371e5793269a33245baa95161582443b76ab7917b7cf9",
-      "size_bytes": 1229
+      "sha256": "2414cbf2f720f7347d42d861021004f9600729fa19e338957f062a0d5fd1e0d8",
+      "size_bytes": 1157
     },
     "artifacts/network_connections.json": {
       "relative_path": "artifacts/network_connections.json",
-      "sha256": "ee4dd66f2069344c474d43a8d74c4cae75e8c5eb81678123457bb228f594feca",
-      "size_bytes": 1167
+      "sha256": "cc1ebeb7ce3606517a6546222588f9f28c3e7890f4edb1a361cab921f80cedd8",
+      "size_bytes": 1114
     },
     "artifacts/persistence.json": {
       "relative_path": "artifacts/persistence.json",
-      "sha256": "c2b2be5c4ef51de4ed3381a2bf8df463e2170012f1bafd6a5064fa51ca7287c8",
-      "size_bytes": 822
+      "sha256": "8ded0d3b0b05cfcf91ee61e3426892deaf01b6aff22a2e55e9be75aea57a4a89",
+      "size_bytes": 775
     },
     "artifacts/process_tree.json": {
       "relative_path": "artifacts/process_tree.json",
-      "sha256": "b71a301c278713869c19fa8cd03a918b19db07607a7d0199cc2c65eccf962876",
-      "size_bytes": 1332
+      "sha256": "8dadef8ae73ac653b2893b390823068acc2d3e6eb3ce9b8d3736b74b5686f563",
+      "size_bytes": 1189
     },
     "artifacts/user_sessions.json": {
       "relative_path": "artifacts/user_sessions.json",
-      "sha256": "a6c016d89bcada497942d757fb659c816c88b1b7b9055a7505057b30de439300",
-      "size_bytes": 792
+      "sha256": "41f5ab7436340af074ca91c4d4dd0c1bd59b8ba5ab28378648f5071821a21535",
+      "size_bytes": 718
+    },
+    "completeness.json": {
+      "relative_path": "completeness.json",
+      "sha256": "0149550009fb91ff162d5dd69ac0b089637e5f35b488fba22e28595ddb601878",
+      "size_bytes": 683
+    },
+    "custody.jsonl": {
+      "relative_path": "custody.jsonl",
+      "sha256": "39713f3bfcd3426945c58740e8b96f0bf4e31b891865a9b2654e6031874652d9",
+      "size_bytes": 37256
+    },
+    "findings.json": {
+      "relative_path": "findings.json",
+      "sha256": "af4bb2a5880b5d1a9dc28c911b207d4db9999a47ac8a4e5edd1269d36a2791ce",
+      "size_bytes": 1578
     },
     "incident.json": {
       "relative_path": "incident.json",
-      "sha256": "5519c7535ea27d0706e244445f544199f58752be87be1bebc86da5f3d5650b88",
-      "size_bytes": 3698
+      "sha256": "138c41e632ed969687e9cd5600dd2d8baf10207f840844d6e10f141eb69ef48b",
+      "size_bytes": 6904
     },
     "report.html": {
       "relative_path": "report.html",
-      "sha256": "aa1c29fd0a6ecc47b27b9bd5bb7366e5c79498bb2e94f2513a8e279a513a56bd",
-      "size_bytes": 14858
+      "sha256": "55a319c5f76765ce09fbc311527f0fef3630e551ab261c83dda12db51f383326",
+      "size_bytes": 14782
     },
     "report.md": {
       "relative_path": "report.md",
-      "sha256": "303e0a4c8dfdfa85c361a2e0f438cceabf538552699837e65f727d34808932eb",
-      "size_bytes": 5311
+      "sha256": "18dad39de572a8eea93870e1f3bfe6ce0a41a6c209eaf62ea383313b8c19836d",
+      "size_bytes": 5166
     },
     "timeline.json": {
       "relative_path": "timeline.json",
-      "sha256": "abd95238dfa04a4788b18ea2778c76d5820dbcbf28e79c14080bca2f3b9c7167",
-      "size_bytes": 10294
+      "sha256": "5fedd7dfd4c707a4fb866ed881999dc27fe6c503030c7b1b23315f43a29b255f",
+      "size_bytes": 12566
     }
   },
-  "generated_at_utc": "2026-09-05T13:29:35.620011Z",
-  "incident_id": "INC-ALR-20260905-001",
+  "generated_at_utc": "2026-09-05T18:35:46.626650Z",
+  "incident_id": "INC-SAMPLE-TRACEIR",
   "manifest_version": "traceir.manifest.v1",
-  "pipeline_version": "0.1.0"
+  "pipeline_version": "0.1.0",
+  "required_files": [
+    "completeness.json",
+    "custody.jsonl",
+    "findings.json",
+    "incident.json",
+    "manifest.json",
+    "report.html",
+    "report.md",
+    "timeline.json",
+    "verification.json"
+  ]
 }

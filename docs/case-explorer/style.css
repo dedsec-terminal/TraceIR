@@ -1,0 +1,13 @@
+:root { color-scheme: dark; --bg:#09111f; --panel:#101d31; --line:#263953; --text:#e6edf7; --muted:#91a4bd; --accent:#5bd6ff; --good:#54d69a; --warn:#ffc857; --bad:#ff7b8b; }
+* { box-sizing:border-box; }
+body { margin:0; background:radial-gradient(circle at 20% 0,#132b49 0,#09111f 45%); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.shell { max-width:1180px; margin:auto; padding:32px 20px 64px; }
+.hero,.panel,.card { background:rgba(16,29,49,.88); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 36px #0003; }
+.hero { padding:28px; border-left:4px solid var(--accent); }
+.eyebrow { color:var(--accent); font-size:12px; letter-spacing:.15em; margin:0 0 8px; }
+h1,h2 { margin:0 0 8px; } h1 { font-size:clamp(2rem,5vw,3.5rem); } h2 { font-size:1.1rem; }
+p { color:var(--muted); } .actions { display:flex; gap:14px; align-items:center; margin-top:20px; } a { color:var(--accent); } button { cursor:pointer; border:1px solid #59c6ed; color:#06111c; background:var(--accent); border-radius:8px; padding:8px 13px; font-weight:700; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:18px 0; }.card { padding:16px; }.label { color:var(--muted); font-size:12px; }.value { display:block; font-size:1.05rem; margin-top:5px; overflow-wrap:anywhere; }
+.panel { padding:20px; margin-top:18px; }.status-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }.status { border:1px solid var(--line); border-radius:9px; padding:12px; }.status strong { display:block; }.complete { color:var(--good); }.partial,.not_requested { color:var(--warn); }.error,.failed { color:var(--bad); }
+.finding { border-left:3px solid var(--warn); padding:10px 14px; background:#1a2637; margin:10px 0; }.finding h3 { margin:0 0 5px; font-size:1rem; }.finding p { margin:3px 0; }
+.table-wrap { overflow:auto; } table { width:100%; border-collapse:collapse; min-width:720px; } th,td { border-bottom:1px solid var(--line); padding:10px 8px; text-align:left; vertical-align:top; } th { color:var(--muted); font-size:12px; text-transform:uppercase; } td:first-child { white-space:nowrap; } .empty { color:var(--muted); }

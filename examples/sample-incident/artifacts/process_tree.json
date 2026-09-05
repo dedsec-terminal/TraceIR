@@ -3,34 +3,34 @@
   "metadata": {},
   "provenance": {
     "category": "process_tree",
-    "collected_at_utc": "2026-09-05T13:29:35.319500Z",
+    "collected_at_utc": "2026-09-05T18:35:46.210554Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "WORKSTATION-SEC-09",
-    "incident_id": "INC-ALR-20260905-001",
-    "payload_sha256": "63d30f87361abbbacdc00c41c7ece2ef0b3e8eef31e80b07a7df36f01d961ff9",
+    "host_id": "[HOST_1]",
+    "incident_id": "INC-SAMPLE-TRACEIR",
+    "payload_sha256": "2d4101dd2e8d3ba25a565e01219a4ab98bec9dde905a783ecc1ffd186a5521e8",
     "record_count": 2,
     "schema_version": "traceir.evidence.v1"
   },
   "records": [
     {
-      "command_line": "cmd.exe /c C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+      "command_line": "cmd.exe /c C:\\Tools\\run_diagnostics.bat",
       "event_id": "proc-001",
-      "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\cmd.exe",
+      "image": "C:\\Windows\\System32\\cmd.exe",
       "integrity_level": "Medium",
       "pid": 1140,
       "ppid": 680,
       "timestamp_utc": "2026-09-05T11:58:30Z",
-      "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      "user": "[USER_1]"
     },
     {
       "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
       "event_id": "proc-002",
-      "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
       "integrity_level": "Medium",
       "pid": 4892,
       "ppid": 1140,
       "timestamp_utc": "2026-09-05T12:00:00Z",
-      "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      "user": "[USER_1]"
     }
   ],
   "status": "success"

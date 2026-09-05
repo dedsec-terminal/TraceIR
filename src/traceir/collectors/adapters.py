@@ -1,7 +1,7 @@
-"""Read-only Phase 2 adapters for exported endpoint telemetry.
+"""Read-only adapters for exported endpoint telemetry.
 
 Adapters consume files only. They never execute endpoint commands or contact a
-remote service; callers can register them beside the Phase 1 collectors.
+remote service; callers can register them beside the local collectors.
 """
 from __future__ import annotations
 

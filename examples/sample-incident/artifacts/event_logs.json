@@ -3,10 +3,10 @@
   "metadata": {},
   "provenance": {
     "category": "event_logs",
-    "collected_at_utc": "2026-09-05T13:29:35.320092Z",
+    "collected_at_utc": "2026-09-05T18:35:46.210975Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "WORKSTATION-SEC-09",
-    "incident_id": "INC-ALR-20260905-001",
+    "host_id": "[HOST_1]",
+    "incident_id": "INC-SAMPLE-TRACEIR",
     "payload_sha256": "a8da84eb25fef2fe0f0e2a3ef7d8a22a0bf42a071fbfef738b4ecc95c1f4d7bd",
     "record_count": 2,
     "schema_version": "traceir.evidence.v1"

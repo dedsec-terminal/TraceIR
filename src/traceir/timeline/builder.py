@@ -1,207 +1,115 @@
-"""
-Timeline builder for TraceIR.
-Aggregates artifacts across all 6 forensic collector categories, extracts events,
-normalizes all timestamps to UTC, and constructs a strictly chronological timeline.
-"""
+"""Build a deterministic timeline from the canonical NormalizedEvent path."""
 
 from __future__ import annotations
 
-import uuid
 from typing import Any
+
 from traceir.models.alert import Alert
 from traceir.models.artifact import Artifact
+from traceir.models.normalized import NormalizedEvent
 from traceir.models.timeline import Timeline, TimelineEvent
-from traceir.serialization import normalize_utc_timestamp
+from traceir.serialization import current_utc_timestamp
 
 
 class TimelineBuilder:
-    """
-    Constructs a unified, normalized incident timeline from collected forensic artifacts
-    and initial alert telemetry.
-    """
+    """Convert alert and successful collector records into timeline events."""
 
     def __init__(self, incident_id: str) -> None:
         self.incident_id = incident_id
-        self._events: list[TimelineEvent] = []
+        self._events: list[NormalizedEvent] = []
 
-    def add_alert(self, alert: Alert) -> TimelineBuilder:
-        """Add the initial triggering security alert to the timeline."""
-        sev = alert.severity if alert.severity in {"low", "medium", "high", "critical"} else "medium"
+    def add_alert(self, alert: Alert) -> "TimelineBuilder":
         self._events.append(
-            TimelineEvent(
-                event_id=f"evt_alert_{alert.alert_id}",
-                timestamp_utc=alert.timestamp_utc,
+            NormalizedEvent(
+                event_time_utc=alert.timestamp_utc,
+                event_time_status="observed",
+                collected_at_utc=alert.timestamp_utc,
+                host=alert.host_id,
+                source="alert_intake",
+                source_event_id=alert.alert_id,
                 category="alert",
-                event_type="alert_triggered",
-                summary=f"Alert Triggered: {alert.title}",
-                severity=sev,
-                source_collector="alert_intake",
+                action="alert_triggered",
+                actor=None,
+                evidence_id=f"evt_alert_{alert.alert_id}",
+                evidence_origin="observed",
+                provenance="alert_intake",
+                raw_reference=None,
                 details={
                     "alert_id": alert.alert_id,
                     "host_id": alert.host_id,
+                    "title": alert.title,
                     "summary": alert.summary,
-                    "detection": alert.detection_metadata.__dict__ if alert.detection_metadata else None,
+                    "severity": alert.severity,
+                    "detection": alert.detection_metadata,
                 },
             )
         )
         return self
 
-    def add_artifacts(self, artifacts: list[Artifact]) -> TimelineBuilder:
-        """Extract and normalize events from artifacts across all collector categories."""
-        for art in artifacts:
-            # If collector failed, optionally record an incident note event, but no false evidence
-            if art.status != "success":
+    def add_artifacts(self, artifacts: list[Artifact]) -> "TimelineBuilder":
+        for artifact in artifacts:
+            if artifact.status.value != "success":
                 continue
-
-            cat = art.provenance.category
-            collector_name = art.provenance.collector_name
-
-            for idx, rec in enumerate(art.records):
-                event = self._extract_event(cat, collector_name, idx, rec)
-                if event:
-                    self._events.append(event)
+            provenance = artifact.provenance
+            for index, record in enumerate(artifact.records):
+                self._events.append(
+                    NormalizedEvent.from_record(
+                        record,
+                        category=provenance.category,
+                        source=provenance.collector_name,
+                        host=provenance.host_id,
+                        collected_at_utc=provenance.collected_at_utc,
+                        raw_reference=f"artifacts/{provenance.category}.json#records/{index}",
+                    )
+                )
         return self
 
-    def _extract_event(
-        self,
-        category: str,
-        collector_name: str,
-        index: int,
-        record: dict[str, Any],
-    ) -> TimelineEvent | None:
-        """Category-specific event normalizer."""
-        raw_ts = (
-            record.get("timestamp_utc")
-            or record.get("timestamp")
-            or record.get("TimeCreated")
-            or record.get("created_time")
-            or record.get("collected_at_utc")
-        )
-        if not raw_ts:
-            return None
-
-        ts_utc = normalize_utc_timestamp(raw_ts)
-        event_id = str(record.get("event_id") or f"evt_{category}_{index:03d}")
-
+    @staticmethod
+    def _summary(event: NormalizedEvent) -> str:
+        record = event.details
+        category = event.category
+        if category == "alert":
+            return f"Alert triggered: {record.get('title', event.action)}"
         if category == "process_tree":
-            img = record.get("image") or record.get("Image") or record.get("process_name", "unknown_process")
-            cmd = record.get("command_line") or record.get("CommandLine", "")
-            summary = f"Process spawned: {img}"
-            if cmd:
-                summary += f" ({cmd[:80]}...)" if len(cmd) > 80 else f" ({cmd})"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="process_spawned",
-                summary=summary,
-                severity=record.get("severity", "low"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        elif category == "network_connections":
-            remote = record.get("remote_addr") or record.get("DestinationIp", "0.0.0.0")
-            rport = record.get("remote_port") or record.get("DestinationPort", "0")
-            proto = record.get("protocol", "TCP")
-            summary = f"Network connection {proto} -> {remote}:{rport}"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="network_connection",
-                summary=summary,
-                severity=record.get("severity", "info"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        elif category == "event_logs":
-            provider = record.get("provider") or record.get("Channel", "Security")
-            log_id = record.get("record_id") or record.get("EventID", "0")
-            msg = record.get("message") or record.get("Message", "Log event recorded")
-            summary = f"[{provider}:{log_id}] {msg}"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="security_event",
-                summary=summary,
-                severity=record.get("severity", "low"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        elif category == "file_hashes":
-            path = record.get("path") or record.get("TargetFilename", "unknown_file")
-            sha256 = record.get("sha256") or record.get("Hashes", {}).get("SHA256", "")
-            summary = f"File evaluated: {path}"
-            if sha256:
-                summary += f" [SHA256: {sha256[:12]}...]"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="file_evaluated",
-                summary=summary,
-                severity=record.get("severity", "info"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        elif category == "persistence":
-            mech = record.get("mechanism") or record.get("type", "persistence_mechanism")
-            name = record.get("name") or record.get("TaskName", "unnamed")
-            summary = f"Persistence observed: {mech} ({name})"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="persistence_mechanism",
-                summary=summary,
-                severity=record.get("severity", "medium"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        elif category == "user_sessions":
-            user = record.get("username") or record.get("TargetUserName", "SYSTEM")
-            logon_type = record.get("logon_type", "interactive")
-            summary = f"User session active: {user} ({logon_type})"
-            return TimelineEvent(
-                event_id=event_id,
-                timestamp_utc=ts_utc,
-                category=category,
-                event_type="user_session",
-                summary=summary,
-                severity=record.get("severity", "info"),
-                source_collector=collector_name,
-                details=record,
-                raw_record_ref=f"{category}[{index}]",
-            )
-
-        # Fallback generic event
-        return TimelineEvent(
-            event_id=event_id,
-            timestamp_utc=ts_utc,
-            category=category,
-            event_type="generic_evidence",
-            summary=f"Evidence observed in {category}",
-            severity="info",
-            source_collector=collector_name,
-            details=record,
-            raw_record_ref=f"{category}[{index}]",
-        )
+            image = record.get("image") or record.get("Image") or record.get("process_name", "unknown_process")
+            return f"Process observed: {image}"
+        if category == "network_connections":
+            remote = record.get("remote_addr") or record.get("DestinationIp", "unknown")
+            port = record.get("remote_port") or record.get("DestinationPort", "unknown")
+            return f"Network connection observed to {remote}:{port}"
+        if category == "event_logs":
+            provider = record.get("provider") or record.get("Channel", "event log")
+            event_id = record.get("record_id") or record.get("EventID", "unknown")
+            return f"Event log record observed: {provider}/{event_id}"
+        if category == "file_hashes":
+            return f"File hash evidence observed: {record.get('path') or record.get('TargetFilename', 'unknown file')}"
+        if category == "persistence":
+            return f"Persistence evidence observed: {record.get('mechanism') or record.get('type', 'unknown mechanism')}"
+        if category == "user_sessions":
+            return f"User/session evidence observed: {record.get('username') or record.get('TargetUserName', 'unknown user')}"
+        return f"Evidence observed in {category}"
 
     def build(self, generated_at_utc: str | None = None) -> Timeline:
-        """Construct the sorted, complete Timeline instance."""
-        return Timeline.from_events(
-            incident_id=self.incident_id,
-            events=self._events,
-            generated_at_utc=generated_at_utc,
-        )
+        timeline_events = [
+            TimelineEvent(
+                event_id=event.evidence_id,
+                timestamp_utc=event.event_time_utc,
+                category=event.category,
+                event_type=event.action,
+                summary=self._summary(event),
+                severity=str(event.details.get("severity", "info" if event.category != "alert" else "medium")),
+                source_collector=event.source,
+                details={
+                    **event.details,
+                    "host": event.host,
+                    "source_event_id": event.source_event_id,
+                    "provenance": event.provenance,
+                    "collected_at_utc": event.collected_at_utc,
+                },
+                raw_record_ref=event.raw_reference,
+                event_time_status=event.event_time_status,
+                evidence_origin=event.evidence_origin,
+            )
+            for event in self._events
+        ]
+        return Timeline.from_events(self.incident_id, timeline_events, generated_at_utc or current_utc_timestamp())

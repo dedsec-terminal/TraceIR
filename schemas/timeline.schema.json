@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.timeline.v1","type":"object","required":["incident_id","generated_at_utc","total_events","events"],"properties":{"incident_id":{"type":"string"},"events":{"type":"array"},"total_events":{"type":"integer"}}}

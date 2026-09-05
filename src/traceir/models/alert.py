@@ -18,13 +18,14 @@ class DetectionMetadata:
     status: str
     level: str
     description: str
-    author: str = "TraceIR Defensive Engineering Team"
+    author: str = "Swaraj Singh"
     date: str = "2026-09-01"
     references: list[str] = dataclasses.field(default_factory=list)
     tags: list[str] = dataclasses.field(default_factory=list)
     logsource: dict[str, Any] = dataclasses.field(default_factory=dict)
     detection: dict[str, Any] = dataclasses.field(default_factory=dict)
     falsepositives: list[str] = dataclasses.field(default_factory=list)
+    investigation_profile: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> DetectionMetadata:
@@ -34,13 +35,14 @@ class DetectionMetadata:
             status=str(data.get("status", "experimental")),
             level=str(data.get("level", "medium")),
             description=str(data.get("description", "")),
-            author=str(data.get("author", "TraceIR Defensive Engineering Team")),
+            author=str(data.get("author", "Swaraj Singh")),
             date=str(data.get("date", "2026-09-01")),
             references=list(data.get("references", [])),
             tags=list(data.get("tags", [])),
             logsource=dict(data.get("logsource", {})),
             detection=dict(data.get("detection", {})),
             falsepositives=list(data.get("falsepositives", [])),
+            investigation_profile=data.get("investigation_profile"),
         )
 
 

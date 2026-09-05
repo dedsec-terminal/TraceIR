@@ -51,3 +51,15 @@ def test_recursive_structure_redaction():
     assert "172.16.5.10" not in redacted["metadata"]["source"]
     # Preserved token remains intact
     assert redacted["metadata"]["safe_host"] == "SYNTH_HOST_01"
+
+
+def test_windows_user_path_structure_and_host_metadata_are_preserved_safely():
+    redactor = PrivacyRedactor()
+    redacted = redactor.redact({
+        "path": r"C:\Users\alice\Documents\report.txt",
+        "client_name": "CORP-LAPTOP-42",
+        "token": "secret-value",
+    })
+    assert redacted["path"] == r"C:\Users\[USER]\Documents\report.txt"
+    assert redacted["client_name"].startswith("[HOST_")
+    assert redacted["token"] == "[REDACTED_SECRET]"

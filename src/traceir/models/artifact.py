@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 import enum
 from typing import Any
-from traceir.serialization import compute_sha256, normalize_utc_timestamp, to_canonical_json
+from traceir.serialization import compute_sha256, current_utc_timestamp, normalize_utc_timestamp, to_canonical_json
 
 
 class CollectorStatus(str, enum.Enum):
@@ -39,7 +39,7 @@ class ArtifactProvenance:
         collected_at_utc: str | None = None,
         schema_version: str = "traceir.evidence.v1",
     ) -> ArtifactProvenance:
-        utc_ts = normalize_utc_timestamp(collected_at_utc)
+        utc_ts = normalize_utc_timestamp(collected_at_utc) if collected_at_utc is not None else current_utc_timestamp()
         payload_hash = compute_sha256(to_canonical_json(records))
         return cls(
             schema_version=schema_version,

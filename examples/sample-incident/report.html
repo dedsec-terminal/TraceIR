@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TraceIR Report - INC-ALR-20260905-001</title>
+    <title>TraceIR Report - INC-SAMPLE-TRACEIR</title>
     <style>
         :root {
             --bg-primary: #0b0f19;
@@ -151,9 +151,9 @@
             </h1>
             <div>Suspicious PowerShell Diagnostic Invocation</div>
             <div class="meta-strip">
-                <div>Incident ID: <strong><code>INC-ALR-20260905-001</code></strong></div>
-                <div>Host: <strong><code>WORKSTATION-SEC-09</code></strong></div>
-                <div>Generated: <strong><code>2026-09-05T13:29:35.321008Z</code></strong></div>
+                <div>Incident ID: <strong><code>INC-SAMPLE-TRACEIR</code></strong></div>
+                <div>Host: <strong><code>[HOST_1]</code></strong></div>
+                <div>Generated: <strong><code>2026-09-05T18:35:46.213021Z</code></strong></div>
                 <div>Status: <strong>INVESTIGATING</strong></div>
             </div>
         </div>
@@ -167,7 +167,7 @@
             </div>
         </div>
 
-        
+
         <div class="card">
             <h3>Detection Rule Metadata (Sigma-Style)</h3>
             <div class="grid-2">
@@ -175,13 +175,13 @@
                 <div><strong>Rule Title:</strong> PowerShell Diagnostic Process Execution with NonInteractive Flag</div>
                 <div><strong>Level:</strong> <span class="badge badge-high">HIGH</span></div>
                 <div><strong>Status:</strong> experimental</div>
-                <div><strong>Author:</strong> TraceIR Defensive Engineering Team</div>
+                <div><strong>Author:</strong> Swaraj Singh</div>
                 <div><strong>Rule Date:</strong> 2026-09-01</div>
             </div>
             <p style="margin-top: 10px;"><strong>Description:</strong> Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.</p>
             <div style="margin-top: 10px;"><strong>ATT&CK Tags:</strong> <span class="badge badge-tag">attack.execution</span><span class="badge badge-tag">attack.t1059.001</span><span class="badge badge-tag">attack.defense_evasion</span><span class="badge badge-tag">attack.t1027</span></div>
         </div>
-        
+
 
         <div class="card">
             <h3>Forensic Collection Integrity & Health</h3>
@@ -196,7 +196,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    
+
         <tr>
             <td><code>process_tree</code></td>
             <td><code>synthetic_local_collector</code></td>
@@ -204,16 +204,7 @@
             <td style="text-align: right;">2</td>
             <td class="err-cell">&mdash;</td>
         </tr>
-        
 
-        <tr>
-            <td><code>network_connections</code></td>
-            <td><code>synthetic_local_collector</code></td>
-            <td><span class="status-pill status-success">SUCCESS</span></td>
-            <td style="text-align: right;">2</td>
-            <td class="err-cell">&mdash;</td>
-        </tr>
-        
 
         <tr>
             <td><code>event_logs</code></td>
@@ -222,7 +213,16 @@
             <td style="text-align: right;">2</td>
             <td class="err-cell">&mdash;</td>
         </tr>
-        
+
+
+        <tr>
+            <td><code>network_connections</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">2</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
 
         <tr>
             <td><code>file_hashes</code></td>
@@ -231,16 +231,7 @@
             <td style="text-align: right;">2</td>
             <td class="err-cell">&mdash;</td>
         </tr>
-        
 
-        <tr>
-            <td><code>persistence</code></td>
-            <td><code>synthetic_local_collector</code></td>
-            <td><span class="status-pill status-success">SUCCESS</span></td>
-            <td style="text-align: right;">1</td>
-            <td class="err-cell">&mdash;</td>
-        </tr>
-        
 
         <tr>
             <td><code>user_sessions</code></td>
@@ -249,7 +240,16 @@
             <td style="text-align: right;">1</td>
             <td class="err-cell">&mdash;</td>
         </tr>
-        
+
+
+        <tr>
+            <td><code>persistence</code></td>
+            <td><code>synthetic_local_collector</code></td>
+            <td><span class="status-pill status-success">SUCCESS</span></td>
+            <td style="text-align: right;">1</td>
+            <td class="err-cell">&mdash;</td>
+        </tr>
+
                 </tbody>
             </table>
         </div>
@@ -267,107 +267,112 @@
                     </tr>
                 </thead>
                 <tbody>
-                    
+
         <tr>
-            <td class="ts-cell"><code>2026-09-05T08:15:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T08:15:00Z</code><small>observed</small></td>
             <td><code>user_sessions</code></td>
             <td><span class="badge badge-tag">user_session</span></td>
             <td><span class="badge badge-info">INFO</span></td>
-            <td>User session active: [REDACTED_DOMAIN\[REDACTED_USER]] (Interactive (Type 2))</td>
+            <td>User/session evidence observed: [USER_1]</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T11:30:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T11:30:00Z</code><small>observed</small></td>
             <td><code>persistence</code></td>
-            <td><span class="badge badge-tag">persistence_mechanism</span></td>
+            <td><span class="badge badge-tag">C:\Tools\run_diagnostics.bat</span></td>
             <td><span class="badge badge-medium">MEDIUM</span></td>
-            <td>Persistence observed: ScheduledTask (SyntheticHealthAudit)</td>
+            <td>Persistence evidence observed: ScheduledTask</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T11:55:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T11:55:00Z</code><small>observed</small></td>
             <td><code>file_hashes</code></td>
             <td><span class="badge badge-tag">file_evaluated</span></td>
             <td><span class="badge badge-info">INFO</span></td>
-            <td>File evaluated: C:\[REDACTED_DOMAIN\[REDACTED_USER]] [SHA256: e3b0c44298fc...]</td>
+            <td>File hash evidence observed: C:\Tools\run_diagnostics.bat</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T11:58:30Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T11:58:30Z</code><small>observed</small></td>
             <td><code>event_logs</code></td>
             <td><span class="badge badge-tag">security_event</span></td>
             <td><span class="badge badge-low">LOW</span></td>
-            <td>[Microsoft-Windows-Security-Auditing:4688] A new process has been created. Creator Process: explorer.exe (PID 680), New Process: cmd.exe (PID 1140).</td>
+            <td>Event log record observed: Microsoft-Windows-Security-Auditing/4688</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T11:58:30Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T11:58:30Z</code><small>observed</small></td>
             <td><code>process_tree</code></td>
             <td><span class="badge badge-tag">process_spawned</span></td>
-            <td><span class="badge badge-low">LOW</span></td>
-            <td>Process spawned: C:\[REDACTED_DOMAIN\[REDACTED_USER]]\cmd.exe (cmd.exe /c C:\[REDACTED_DOMAIN\[REDACTED_USER]])</td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>Process observed: C:\Windows\System32\cmd.exe</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T11:59:50Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T11:59:50Z</code><small>observed</small></td>
             <td><code>file_hashes</code></td>
             <td><span class="badge badge-tag">file_evaluated</span></td>
             <td><span class="badge badge-info">INFO</span></td>
-            <td>File evaluated: C:\[REDACTED_DOMAIN\[REDACTED_USER]]\WindowsPowerShell\v1.0\powershell.exe [SHA256: 9b71d224bd62...]</td>
+            <td>File hash evidence observed: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code><small>observed</small></td>
             <td><code>alert</code></td>
             <td><span class="badge badge-tag">alert_triggered</span></td>
             <td><span class="badge badge-high">HIGH</span></td>
-            <td>Alert Triggered: Suspicious PowerShell Diagnostic Invocation</td>
+            <td>Alert triggered: Suspicious PowerShell Diagnostic Invocation</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code><small>observed</small></td>
             <td><code>event_logs</code></td>
             <td><span class="badge badge-tag">security_event</span></td>
             <td><span class="badge badge-high">HIGH</span></td>
-            <td>[Microsoft-Windows-Security-Auditing:4688] A new process has been created. Creator Process: cmd.exe (PID 1140), New Process: powershell.exe (PID 4892).</td>
+            <td>Event log record observed: Microsoft-Windows-Security-Auditing/4688</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T12:00:00Z</code><small>observed</small></td>
             <td><code>process_tree</code></td>
             <td><span class="badge badge-tag">process_spawned</span></td>
-            <td><span class="badge badge-low">LOW</span></td>
-            <td>Process spawned: C:\[REDACTED_DOMAIN\[REDACTED_USER]]\WindowsPowerShell\v1.0\powershell.exe (powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command &quot;Get-...)</td>
+            <td><span class="badge badge-info">INFO</span></td>
+            <td>Process observed: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T12:00:05Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T12:00:05Z</code><small>observed</small></td>
             <td><code>network_connections</code></td>
             <td><span class="badge badge-tag">network_connection</span></td>
             <td><span class="badge badge-info">INFO</span></td>
-            <td>Network connection TCP -&gt; 198.51.100.42:443</td>
+            <td>Network connection observed to 198.51.100.42:443</td>
         </tr>
-        
+
 
         <tr>
-            <td class="ts-cell"><code>2026-09-05T12:00:15Z</code></td>
+            <td class="ts-cell"><code>2026-09-05T12:00:15Z</code><small>observed</small></td>
             <td><code>network_connections</code></td>
             <td><span class="badge badge-tag">network_connection</span></td>
             <td><span class="badge badge-info">INFO</span></td>
-            <td>Network connection UDP -&gt; 198.51.100.2:53</td>
+            <td>Network connection observed to 198.51.100.2:53</td>
         </tr>
-        
+
                 </tbody>
             </table>
+        </div>
+
+        <div class="card">
+            <h3>Findings Requiring Analyst Review</h3>
+            <ul><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-001 <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.</small></li><li><strong>Process/network relationship requires analyst review</strong> <span class="badge badge-informational">INFORMATIONAL</span> <br>Evidence: proc-002, net-002 <br><small>Limitations: This relationship does not establish maliciousness, execution success, or compromise.</small></li></ul>
         </div>
     </div>
 </body>

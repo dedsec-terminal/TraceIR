@@ -1,4 +1,4 @@
-"""Phase 3 provider adapter contracts.
+"""Provider adapter contracts.
 
 These adapters deliberately depend on an injected transport. TraceIR never
 creates a network client, stores credentials, or executes provider queries.

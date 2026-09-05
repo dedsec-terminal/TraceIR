@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.artifact.v1","type":"object","required":["provenance","status","records"],"properties":{"provenance":{"type":"object","required":["incident_id","host_id","collector_name","category","collected_at_utc","payload_sha256"]},"status":{"enum":["success","partial","error"]},"records":{"type":"array"}}}

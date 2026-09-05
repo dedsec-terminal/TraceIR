@@ -2,13 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from traceir.operations import export_case, retention_cutoff
+from traceir.operations import export_case, retention_cutoff, verify_export
 
 
 def test_export_case_verifies_and_signs(tmp_path: Path) -> None:
     source = Path(__file__).parents[1] / "examples" / "sample-incident"
     archive = export_case(source, tmp_path / "case.zip", signing_key=b"fixture-key")
     assert archive.exists() and archive.with_suffix(".zip.sig").read_text().strip()
+    assert archive.with_suffix(".zip.hmac-sha256").exists()
+    assert verify_export(archive, archive.with_suffix(".zip.hmac-sha256"), b"fixture-key") == (True, [])
 
 
 def test_export_case_refuses_tampering(tmp_path: Path) -> None:

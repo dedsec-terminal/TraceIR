@@ -6,14 +6,14 @@ from __future__ import annotations
 
 import dataclasses
 from typing import Any
-from traceir.serialization import normalize_utc_timestamp
+from traceir.serialization import current_utc_timestamp, normalize_utc_timestamp
 
 
 @dataclasses.dataclass
 class TimelineEvent:
     """Normalized, chronologically sortable security incident event."""
     event_id: str
-    timestamp_utc: str
+    timestamp_utc: str | None
     category: str
     event_type: str
     summary: str
@@ -21,9 +21,12 @@ class TimelineEvent:
     source_collector: str
     details: dict[str, Any] = dataclasses.field(default_factory=dict)
     raw_record_ref: str | None = None
+    event_time_status: str = "observed"
+    evidence_origin: str = "observed"
 
     def __post_init__(self) -> None:
-        self.timestamp_utc = normalize_utc_timestamp(self.timestamp_utc)
+        if self.timestamp_utc is not None:
+            self.timestamp_utc = normalize_utc_timestamp(self.timestamp_utc)
         self.severity = self.severity.lower()
 
 
@@ -44,14 +47,15 @@ class Timeline:
         events: list[TimelineEvent],
         generated_at_utc: str | None = None,
     ) -> Timeline:
-        utc_ts = normalize_utc_timestamp(generated_at_utc)
-        # Strict deterministic chronological sort: timestamp, category, event_id
+        utc_ts = normalize_utc_timestamp(generated_at_utc) if generated_at_utc is not None else current_utc_timestamp()
+        # Timed evidence is chronological; untimed evidence is retained at the end.
         sorted_events = sorted(
             events,
-            key=lambda e: (e.timestamp_utc, e.category, e.event_id),
+            key=lambda e: (e.timestamp_utc is None, e.timestamp_utc or "", e.category, e.event_id),
         )
-        start = sorted_events[0].timestamp_utc if sorted_events else None
-        end = sorted_events[-1].timestamp_utc if sorted_events else None
+        timed = [event.timestamp_utc for event in sorted_events if event.timestamp_utc is not None]
+        start = timed[0] if timed else None
+        end = timed[-1] if timed else None
         return cls(
             incident_id=incident_id,
             generated_at_utc=utc_ts,

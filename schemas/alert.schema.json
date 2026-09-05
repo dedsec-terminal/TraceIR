@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "traceir.alert.v1",
+  "type": "object",
+  "required": ["alert_id", "title", "severity", "timestamp_utc", "host_id", "summary"],
+  "properties": {
+    "alert_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "severity": {"enum": ["low", "medium", "high", "critical"]},
+    "timestamp_utc": {"type": "string"},
+    "host_id": {"type": "string"},
+    "summary": {"type": "string"},
+    "detection_metadata": {"type": "object"}
+  }
+}

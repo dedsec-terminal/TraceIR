@@ -4,8 +4,9 @@ import json
 import os
 import platform
 import socket
-import tempfile
 from pathlib import Path
+from traceir.case_contract import validate_case
+from traceir.generator.bundle import BundleGenerator
 from traceir.pipeline import TraceIRPipeline
 
 def run_synthetic(root: Path, output: Path) -> dict:
@@ -14,9 +15,12 @@ def run_synthetic(root: Path, output: Path) -> dict:
         json.loads(fixture.read_text(encoding="utf-8"))["collectors"])
     data = json.loads(fixture.read_text(encoding="utf-8"))
     incident, timeline, manifest, artifacts = pipeline.run(data["alert"], output)
+    manifest_verified, manifest_errors = BundleGenerator.verify_bundle_manifest(output)
+    case_verified, case_errors = validate_case(output)
     return {"scenario_id": "synthetic-unified-incident", "mode": "synthetic", "status": incident.status,
-            "events": timeline.total_events, "artifacts": len(artifacts), "verified": True,
-            "host_actions": [], "limitations": ["synthetic telemetry only"]}
+            "events": timeline.total_events, "artifacts": len(artifacts), "verified": manifest_verified and case_verified,
+            "host_actions": [], "limitations": ["synthetic telemetry only"],
+            "verification_errors": manifest_errors + case_errors}
 
 def run_safe_host(output: Path) -> dict:
     """Collect non-privileged identity facts only; no persistence or network activity."""

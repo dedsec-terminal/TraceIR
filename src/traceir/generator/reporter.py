@@ -48,16 +48,26 @@ def generate_markdown_report(incident: IncidentRecord, timeline: Timeline) -> st
     timeline_rows = []
     for evt in timeline.events:
         sev_badge = evt.severity.upper()
+        event_time = evt.timestamp_utc or "UNTIMED EVIDENCE"
         timeline_rows.append(
-            f"| `{evt.timestamp_utc}` | `{evt.category}` | `{evt.event_type}` | `{sev_badge}` | {evt.summary} |"
+            f"| `{event_time}` | `{evt.category}` | `{evt.event_type}` | `{sev_badge}` | {evt.summary} |"
         )
     timeline_table = "\n".join(timeline_rows)
+    finding_rows = []
+    for finding in incident.findings:
+        finding_rows.append(
+            f"- **{getattr(finding, 'title', 'Finding')}** (`{getattr(finding, 'severity', 'info')}`) — "
+            f"classification: `{getattr(finding, 'classification', 'derived')}`; "
+            f"evidence: {', '.join(getattr(finding, 'evidence_refs', ())) or 'none'}; "
+            f"limitations: {'; '.join(getattr(finding, 'limitations', ())) or 'none'}"
+        )
+    findings_section = "\n".join(finding_rows) or "No derived findings were produced."
 
     md = f"""# TraceIR Incident Investigation Report
-**Incident ID**: `{incident.incident_id}`  
-**Host Target**: `{incident.host_id}`  
-**Investigation Timestamp (UTC)**: `{incident.created_at_utc}`  
-**Triage Status**: `{incident.status.upper()}`  
+**Incident ID**: `{incident.incident_id}`<br>
+**Host Target**: `{incident.host_id}`<br>
+**Investigation Timestamp (UTC)**: `{incident.created_at_utc}`<br>
+**Triage Status**: `{incident.status.upper()}`<br>
 **Severity**: `{alert.severity.upper()}`
 
 ---
@@ -81,7 +91,7 @@ TraceIR safely collected forensic artifacts across 6 discrete telemetry categori
 ---
 
 ## 3. Evidence Collection Integrity & Health
-All evidence was acquired deterministically. Collector failures are surfaced explicitly below and cannot silently masquerade as successful evidence:
+Collector outcomes are surfaced explicitly below and cannot silently masquerade as successful evidence:
 
 | Forensic Category | Collector Name | Status | Record Count | Error Details |
 | :--- | :--- | :--- | :--- | :--- |
@@ -98,11 +108,14 @@ Events are strictly ordered in UTC and normalized across all available telemetry
 
 ---
 
-## 5. Defensive Guidance & Recommendations
-1. **Immediate Host Isolation**: Verify process tree telemetry and sever network persistence if indicators of compromise (IOCs) are confirmed.
-2. **Credential Invalidation**: Revoke active Kerberos tickets and reset passwords for affected accounts identified in `user_sessions`.
-3. **Persistence Remediation**: Remove scheduled tasks and registry Run keys flagged in the persistence inventory.
-4. **Forensic Archival**: Archive the `manifest.json` and artifact bundle in a secure, immutable WORM (Write Once, Read Many) store.
+## 5. Findings Requiring Analyst Review
+{findings_section}
+
+## 6. Analyst Review Notes
+1. Validate each relationship against the source endpoint and detection-provider context before making a disposition.
+2. Treat `PARTIAL`, `ERROR`, `UNAVAILABLE`, and `NOT_REQUESTED` collection states as investigation limitations, not clean results.
+3. Preserve the manifest, custody log, and original provider references with the case record.
+4. This bundle is synthetic/read-only lab evidence unless the case metadata explicitly identifies an approved endpoint source.
 """
     return md.strip() + "\n"
 
@@ -150,9 +163,10 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
     timeline_rows = []
     for evt in timeline.events:
         sev_class = f"badge-{evt.severity.lower()}"
+        event_time = evt.timestamp_utc or "UNTIMED EVIDENCE"
         timeline_rows.append(f"""
         <tr>
-            <td class="ts-cell"><code>{html.escape(evt.timestamp_utc)}</code></td>
+            <td class="ts-cell"><code>{html.escape(event_time)}</code><small>{html.escape(evt.event_time_status)}</small></td>
             <td><code>{html.escape(evt.category)}</code></td>
             <td><span class="badge badge-tag">{html.escape(evt.event_type)}</span></td>
             <td><span class="badge {sev_class}">{html.escape(evt.severity.upper())}</span></td>
@@ -160,6 +174,13 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
         </tr>
         """)
     timeline_table_body = "\n".join(timeline_rows)
+    finding_html = "".join(
+        f"<li><strong>{html.escape(getattr(finding, 'title', 'Finding'))}</strong> "
+        f"<span class=\"badge badge-{html.escape(getattr(finding, 'severity', 'info'))}\">{html.escape(getattr(finding, 'severity', 'info').upper())}</span> "
+        f"<br>Evidence: {html.escape(', '.join(getattr(finding, 'evidence_refs', ())) or 'none')} "
+        f"<br><small>Limitations: {html.escape('; '.join(getattr(finding, 'limitations', ())) or 'none')}</small></li>"
+        for finding in incident.findings
+    ) or "<li>No derived findings were produced.</li>"
 
     html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -367,8 +388,13 @@ def generate_html_report(incident: IncidentRecord, timeline: Timeline) -> str:
                 </tbody>
             </table>
         </div>
+
+        <div class="card">
+            <h3>Findings Requiring Analyst Review</h3>
+            <ul>{finding_html}</ul>
+        </div>
     </div>
 </body>
 </html>
 """
-    return html_content.strip() + "\n"
+    return "\n".join(line.rstrip() for line in html_content.strip().splitlines()) + "\n"

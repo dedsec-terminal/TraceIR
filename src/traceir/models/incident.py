@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 from typing import Any
 from traceir.models.alert import Alert
-from traceir.serialization import normalize_utc_timestamp
+from traceir.serialization import current_utc_timestamp, normalize_utc_timestamp
 
 
 @dataclasses.dataclass(frozen=True)
@@ -18,6 +18,7 @@ class CollectorExecutionStatus:
     status: str
     record_count: int
     error_message: str | None = None
+    requested: bool = True
 
 
 @dataclasses.dataclass
@@ -32,6 +33,10 @@ class IncidentRecord:
     collector_health: list[CollectorExecutionStatus] = dataclasses.field(default_factory=list)
     timeline_summary: dict[str, Any] = dataclasses.field(default_factory=dict)
     evidence_files: list[str] = dataclasses.field(default_factory=list)
+    profile_id: str | None = None
+    collection_plan: dict[str, Any] = dataclasses.field(default_factory=dict)
+    completeness: dict[str, Any] = dataclasses.field(default_factory=dict)
+    findings: list[Any] = dataclasses.field(default_factory=list)
 
     @classmethod
     def create(
@@ -45,8 +50,12 @@ class IncidentRecord:
         created_at_utc: str | None = None,
         status: str = "triaged",
         schema_version: str = "traceir.incident.v1",
+        profile_id: str | None = None,
+        collection_plan: dict[str, Any] | None = None,
+        completeness: dict[str, Any] | None = None,
+        findings: list[Any] | None = None,
     ) -> IncidentRecord:
-        utc_ts = normalize_utc_timestamp(created_at_utc)
+        utc_ts = normalize_utc_timestamp(created_at_utc) if created_at_utc is not None else current_utc_timestamp()
         return cls(
             schema_version=schema_version,
             incident_id=incident_id,
@@ -57,4 +66,8 @@ class IncidentRecord:
             collector_health=collector_health,
             timeline_summary=timeline_summary,
             evidence_files=sorted(evidence_files),
+            profile_id=profile_id,
+            collection_plan=collection_plan or {},
+            completeness=completeness or {},
+            findings=findings or [],
         )

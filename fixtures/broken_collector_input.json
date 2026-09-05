@@ -18,7 +18,7 @@
       "status": "experimental",
       "level": "high",
       "description": "Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.",
-      "author": "TraceIR Defensive Engineering Team",
+      "author": "Swaraj Singh",
       "date": "2026-09-01",
       "references": [
         "https://attack.mitre.org/techniques/T1059/001/",

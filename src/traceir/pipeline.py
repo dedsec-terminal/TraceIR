@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
-from traceir.collectors.base import BaseCollector, CollectionContext, CollectorCategory, CollectorRegistry
+from traceir.collectors.base import CollectionContext, CollectorCategory, CollectorRegistry
 from traceir.collectors.redact import PrivacyRedactor
 from traceir.collectors.synthetic import DeterministicSyntheticCollector
 from traceir.generator.bundle import BundleGenerator
@@ -18,11 +18,13 @@ from traceir.models.incident import CollectorExecutionStatus, IncidentRecord
 from traceir.models.manifest import IncidentManifest
 from traceir.models.timeline import Timeline
 from traceir.timeline.builder import TimelineBuilder
+from traceir.routing import CollectionPlan, DetectionRouter
+from traceir.findings import build_findings
 
 
 class TraceIRPipeline:
     """
-    Main defensive pipeline for TraceIR Phase 1.
+    Main defensive pipeline for TraceIR.
     Adheres strictly to deterministic execution, safe failures, privacy redaction,
     and cryptographic integrity.
     """
@@ -31,9 +33,13 @@ class TraceIRPipeline:
         self,
         registry: CollectorRegistry | None = None,
         redactor: PrivacyRedactor | None = None,
+        router: DetectionRouter | None = None,
+        allow_generic_fallback: bool = False,
     ) -> None:
         self.registry = registry or CollectorRegistry()
         self.redactor = redactor or PrivacyRedactor()
+        self.router = router or DetectionRouter()
+        self.allow_generic_fallback = allow_generic_fallback
 
     @classmethod
     def create_synthetic_pipeline(
@@ -44,7 +50,7 @@ class TraceIRPipeline:
     ) -> TraceIRPipeline:
         """
         Factory helper to initialize a pipeline wired with deterministic synthetic collectors
-        covering all required Phase 1 categories.
+        covering the standard endpoint evidence categories.
         """
         reg = CollectorRegistry()
         red = redactor or PrivacyRedactor()
@@ -64,7 +70,7 @@ class TraceIRPipeline:
             )
             reg.register(collector)
 
-        return cls(registry=reg, redactor=red)
+        return cls(registry=reg, redactor=red, allow_generic_fallback=True)
 
     def run(
         self,
@@ -72,6 +78,8 @@ class TraceIRPipeline:
         output_dir: Path | str,
         incident_id: str | None = None,
         collection_options: dict[str, Any] | None = None,
+        profile_id: str | None = None,
+        allow_generic_fallback: bool | None = None,
     ) -> tuple[IncidentRecord, Timeline, IncidentManifest, list[Artifact]]:
         """
         Execute full incident intake, collection, timeline building, and bundle generation.
@@ -88,8 +96,18 @@ class TraceIRPipeline:
         else:
             raise TypeError(f"Invalid alert input type: {type(alert)}")
 
+        # Alert metadata is evidence too: apply the same privacy boundary before
+        # it reaches the case contract or any collector context.
+        parsed_alert.host_id = self.redactor.redact_host(parsed_alert.host_id)
+        parsed_alert.details = self.redactor.redact(parsed_alert.details)
+
         inc_id = incident_id or f"INC-{parsed_alert.alert_id}"
         host_id = parsed_alert.host_id
+        plan = self.router.resolve(
+            parsed_alert,
+            profile_id=profile_id,
+            allow_generic_fallback=self.allow_generic_fallback if allow_generic_fallback is None else allow_generic_fallback,
+        )
 
         context = CollectionContext(
             incident_id=inc_id,
@@ -102,8 +120,24 @@ class TraceIRPipeline:
         collected_artifacts: list[Artifact] = []
         health_statuses: list[CollectorExecutionStatus] = []
 
-        all_collectors = self.registry.all_collectors()
-        for col in all_collectors:
+        planned_categories = [CollectorCategory(name) for name in plan.requested_collectors]
+        for category in planned_categories:
+            registered = self.registry.get_collectors(category)
+            col = registered[0] if registered else None
+            if col is None:
+                from traceir.models.artifact import ArtifactProvenance
+                prov = ArtifactProvenance.create(
+                    incident_id=inc_id, host_id=host_id, collector_name=f"unavailable:{category.value}",
+                    category=category.value, records=[],
+                )
+                artifact = Artifact(provenance=prov, status=CollectorStatus.ERROR, records=[],
+                                    error_message="No collector registered for requested category")
+                collected_artifacts.append(artifact)
+                health_statuses.append(CollectorExecutionStatus(
+                    category=category.value, collector=prov.collector_name, status=artifact.status.value,
+                    record_count=0, error_message=artifact.error_message,
+                ))
+                continue
             try:
                 artifact = col.collect(context)
             except Exception as exc:
@@ -145,7 +179,12 @@ class TraceIRPipeline:
             f"artifacts/{art.provenance.category}.json"
             for art in collected_artifacts
         ]
-        case_status = "partial" if any(a.status != CollectorStatus.SUCCESS for a in collected_artifacts) else "investigating"
+        completeness_data = self.router.profiles[plan.profile_id].assess([
+            {"category": h.category, "status": h.status, "error_message": h.error_message}
+            for h in health_statuses
+        ])
+        findings = build_findings(collected_artifacts)
+        case_status = "partial" if completeness_data["status"] != "COMPLETE" else "investigating"
         incident_record = IncidentRecord.create(
             incident_id=inc_id,
             host_id=host_id,
@@ -158,6 +197,18 @@ class TraceIRPipeline:
             },
             evidence_files=artifact_files,
             status=case_status,
+            profile_id=plan.profile_id,
+            collection_plan={
+                "requested_collectors": list(plan.requested_collectors),
+                "required_collectors": list(plan.required_collectors),
+                "optional_collectors": list(plan.optional_collectors),
+                "before_seconds": plan.before_seconds,
+                "after_seconds": plan.after_seconds,
+                "expected_categories": list(plan.expected_categories),
+                "attack_context": list(plan.attack_context),
+            },
+            completeness=completeness_data,
+            findings=findings,
         )
 
         # 5. Bundle Generation

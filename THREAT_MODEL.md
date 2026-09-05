@@ -1,35 +1,35 @@
 # TraceIR threat model
 
-## Scope
+## Scope and assumptions
 
-This model covers a local analyst running TraceIR against an alert and endpoint telemetry. Phase 1 uses only benign synthetic fixtures; Phase 2 parses exported Sysmon, osquery, and auditd files without executing endpoint commands; Phases 3–5 add injected read-only provider transports, local indexing, and deterministic correlation. It does not claim protection against a compromised collection host, a malicious Python runtime, or a trusted analyst intentionally altering files after generation.
+TraceIR is designed for an analyst processing alerts and endpoint evidence in an isolated defensive lab or an approved read-only workflow. It does not claim to protect a compromised analyst workstation, malicious Python dependencies, a dishonest trusted operator, or source telemetry that was already altered before ingestion.
 
 ## Assets
 
-- forensic records and their provenance;
-- alert context and analyst conclusions;
-- SHA-256 manifest and bundle identity;
-- privacy of usernames, hostnames, addresses, and credential-like strings;
-- availability of partial evidence when one collector fails.
+- endpoint evidence, alert context, and provenance;
+- evidence completeness and failure diagnostics;
+- case integrity, custody history, and analyst conclusions;
+- privacy of account names, host identifiers, addresses, emails, and secrets;
+- availability of partial evidence when a collector is unavailable.
 
 ## Threats and controls
 
 | Threat | Control | Residual risk |
 | --- | --- | --- |
-| Input contains command-like or malicious text | Treat input as data; no shell/network execution in Phase 1 | Future adapters must preserve this invariant |
-| Evidence is modified after collection | Canonical serialization and SHA-256 manifest verification | Hashes do not provide non-repudiation; signing is future work |
-| Collector silently returns no evidence | Typed status and explicit error artifact | A faulty collector can still return incorrect successful data |
-| PII leaks into a case bundle | Recursive redaction and synthetic fixtures | Redaction is heuristic; review before external sharing |
-| Time ordering is misleading | UTC normalization and deterministic tie-breaking | Source clock drift is not corrected |
-| Report content causes HTML injection | HTML escaping and static report generation | Analysts must still treat rendered evidence as untrusted |
-| Adapter exfiltrates telemetry | Explicit future adapter boundary, least privilege, no network in Phase 1 | Deployment controls are required in later phases |
-| Provider query returns excessive data | Adapter enforces a bounded result limit and fails closed | Provider-side limits and rate limiting are still required |
-| Derived index is mistaken for source evidence | SQLite is documented as a derived view; original bundle manifest remains authoritative | Analysts must preserve the original bundle |
+| Command-like content in telemetry is executed | Inputs are data; built-in collection has no payload execution or arbitrary shell path | A future adapter could violate the boundary and requires independent review |
+| Alert selects unrelated or excessive collection | Profile router creates a bounded `CollectionPlan` and executes only requested categories | Profiles and adapters still require governance |
+| Missing event times create false chronology | Event time is nullable and status-coded; collection time is separate | Source clock drift and provider timestamp semantics remain limitations |
+| Evidence is modified after collection | Canonical bytes, per-file SHA-256, size checks, bundle digest, and verification output | SHA-256 detects changes but is not non-repudiation |
+| Manifest path escapes the case directory | Relative POSIX paths, traversal rejection, resolved containment, and symlink rejection | Filesystem permissions remain an operator responsibility |
+| Collector returns empty data as a clean result | Typed errors, completeness states, and custody diagnostics | A faulty collector can still emit incorrect successful data |
+| Derived relationship is mistaken for compromise | Findings state classification, evidence refs, basis, and limitations | Analysts can still over-interpret output |
+| Private identity or secret is exported | Field-aware redaction, pseudonymization, and explicit sharing review | Redaction is heuristic and must be reviewed before publication |
+| HTML/report injection | HTML escaping and local explorer text rendering | Evidence should still be treated as untrusted |
+| Export archive is substituted | Optional operator-supplied HMAC sidecar verification | Key custody and distribution are external responsibilities |
+| Derived index is treated as original evidence | SQLite is documented and implemented as a derived view | Operators must retain the original case package |
 
 ## Safe operating rules
 
-Use an isolated, snapshot-backed lab. Never run malware or offensive payloads for TraceIR demonstrations. Prefer synthetic records or established benign defensive test events. Keep raw endpoint telemetry private, redact before export, and verify the manifest after copying a bundle. Treat an `error` artifact as an investigation gap, not as proof that the activity was absent.
+Use snapshots and an isolated lab. Use synthetic telemetry or benign, approved defensive tests. Do not execute malware, offensive payloads, credential-dumping utilities, or persistence changes. Keep raw endpoint data private, redact before export, and treat `ERROR`, `UNAVAILABLE`, and `NOT_REQUESTED` as investigation gaps.
 
-## Future security gates
-
-Before enabling real endpoint adapters: authentication and authorization review, read-only permissions, egress allowlisting, retention policy, secret scanning, fixture parity tests, failure-injection tests, and an independent review of every command or query adapter.
+Before enabling a real endpoint adapter, review permissions, command/query construction, egress, authentication, retention, secret handling, fixture parity, failure injection, and independent validation of every host action.

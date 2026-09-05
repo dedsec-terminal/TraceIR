@@ -109,4 +109,4 @@ def test_enterprise_adapter_stub_safe_status():
     artifact = stub.collect(context)
 
     assert artifact.status == CollectorStatus.ERROR
-    assert "Phase 2" in (artifact.error_message or "")
+    assert "explicitly configured" in (artifact.error_message or "")

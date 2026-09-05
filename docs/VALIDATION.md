@@ -1,15 +1,16 @@
 # TraceIR validation
 
-TraceIR validation is fixture-driven and records actual results in `validation-results.json`. Synthetic mode uses only repository data. Safe-host mode reads current username, hostname, and platform metadata without elevation, persistence, telemetry changes, or intentional external connections.
-
-The project does not claim legal forensic chain of custody, threat scoring, malware attribution, or investigation-time reduction. `observed` evidence is separated from `derived` deterministic correlations; enrichment and inference require later explicit adapters.
-
-Run:
+Validation is fixture-driven and reports only checks that actually ran. The repository’s built-in laboratory uses deterministic synthetic telemetry; the safe-host mode reads non-privileged identity metadata only and does not assert Sysmon availability or perform endpoint changes.
 
 ```powershell
+python -m pip install -e ".[dev]"
+python -m compileall -q src
 pytest
-python -m traceir.cli --lab synthetic --output .\validation-synthetic
-python -m traceir.cli --lab safe-host --output .\validation-safe-host
+python -m traceir lab synthetic --output .\validation-synthetic
+python -m traceir verify .\validation-synthetic
+python -m traceir validate-case .\validation-synthetic
 ```
 
-The harness reports actual event, artifact, and verification counts. Sysmon, Wazuh, Elastic, Sentinel, and Velociraptor are telemetry/security platforms that TraceIR can orchestrate through bounded adapters; TraceIR does not replace them.
+The generated case is expected to contain a verified manifest, structured incident contract, findings, completeness, custody log, and Markdown/HTML reports. To exercise the negative integrity path, change a hashed file and confirm `traceir verify CASE_DIR` exits with code 1.
+
+Sysmon, osquery, auditd, Wazuh, Elastic, Sentinel, and Velociraptor are represented by read-only parser or provider interfaces. TraceIR does not replace those products and does not execute endpoint commands in the default workflow.

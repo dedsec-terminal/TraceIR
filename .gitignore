@@ -10,3 +10,8 @@ validation-*/
 phase*-validation*/
 phase2-sample/
 final-case/
+work/
+*.db
+*.zip
+*.sig
+*.hmac-sha256

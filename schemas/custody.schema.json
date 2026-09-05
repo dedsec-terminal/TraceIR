@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"traceir.custody.v1","type":"object","required":["timestamp_utc","case_id","evidence_id","operation","component"],"properties":{"operation":{"enum":["INGESTED","COLLECTED","NORMALIZED","HASHED","CORRELATED","FINDING_CREATED","PACKAGED","VERIFIED","EXPORTED"]}}}

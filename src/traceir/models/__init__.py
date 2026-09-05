@@ -7,6 +7,7 @@ from traceir.models.artifact import Artifact, ArtifactProvenance, CollectorStatu
 from traceir.models.incident import CollectorExecutionStatus, IncidentRecord
 from traceir.models.manifest import FileHashEntry, IncidentManifest
 from traceir.models.timeline import Timeline, TimelineEvent
+from traceir.models.normalized import NormalizedEvent
 
 __all__ = [
     "Alert",
@@ -20,4 +21,5 @@ __all__ = [
     "IncidentManifest",
     "Timeline",
     "TimelineEvent",
+    "NormalizedEvent",
 ]

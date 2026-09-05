@@ -88,8 +88,8 @@ class EnterpriseAdapterStub(BaseCollector):
     """
     Base specification for upcoming external telemetry adapters
     (Sysmon, Velociraptor, Wazuh, Elastic, Sentinel).
-    Phase 1 enforces strict non-execution policy, so these adapters
-    remain explicit interface definitions ready for Phase 2 implementation.
+    The core enforces a strict non-execution policy, so these adapters
+    remain explicit interface definitions for separately reviewed integrations.
     """
     def __init__(self, category: CollectorCategory, adapter_name: str, config: dict[str, Any] | None = None) -> None:
         self._category = category
@@ -115,6 +115,6 @@ class EnterpriseAdapterStub(BaseCollector):
         return Artifact(
             provenance=prov,
             status=CollectorStatus.ERROR,
-            error_message=f"Adapter '{self.name}' requires Phase 2 remote/agent integration.",
+            error_message=f"Adapter '{self.name}' requires an explicitly configured provider or endpoint integration.",
             records=[],
         )

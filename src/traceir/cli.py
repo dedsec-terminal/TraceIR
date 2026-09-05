@@ -14,13 +14,16 @@ from traceir.collectors.redact import PrivacyRedactor
 from traceir.generator.bundle import BundleGenerator
 from traceir.pipeline import TraceIRPipeline
 from traceir.lab import run_lab
+from traceir.case_contract import validate_case
+from traceir.operations import export_case, verify_export
 
 
-def main(args: list[str] | None = None) -> int:
+def _legacy_main(args: list[str] | None = None) -> int:
     """CLI execution entrypoint."""
     parser = argparse.ArgumentParser(
         prog="traceir",
         description="TraceIR: Evidence-First Defensive Incident Response Pipeline",
+        epilog="Commands: investigate, verify, validate-case, export, verify-export, lab. Legacy flags remain supported.",
     )
     parser.add_argument(
         "--fixture",
@@ -73,6 +76,7 @@ def main(args: list[str] | None = None) -> int:
         help="Suppress informational console output",
     )
     parser.add_argument("--lab", choices=("synthetic", "safe-host"), help="Run the reproducible safe lab harness")
+    parser.add_argument("--profile", help="Approved investigation profile ID")
 
     parsed = parser.parse_args(args)
 
@@ -153,6 +157,7 @@ def main(args: list[str] | None = None) -> int:
         alert=alert_data,
         output_dir=parsed.output,
         incident_id=parsed.incident_id,
+        profile_id=parsed.profile,
     )
 
     if not parsed.quiet:
@@ -165,6 +170,88 @@ def main(args: list[str] | None = None) -> int:
         print(f"[TraceIR] Self-Verification: {'PASS' if valid else 'FAIL'}")
 
     return 0
+
+
+def _read_key(path: Path) -> bytes:
+    if not path.is_file():
+        raise ValueError(f"key file not found: {path}")
+    return path.read_bytes()
+
+
+def _subcommand_main(args: list[str]) -> int:
+    command = args[0]
+    parser = argparse.ArgumentParser(prog=f"traceir {command}")
+    if command == "investigate":
+        parser.add_argument("--fixture", "-f", type=Path, required=True)
+        parser.add_argument("--output", "-o", type=Path, required=True)
+        parser.add_argument("--incident-id")
+        parser.add_argument("--profile")
+        parser.add_argument("--fail-collector")
+        parser.add_argument("--no-redact", action="store_true")
+        parsed = parser.parse_args(args[1:])
+        translated = ["--fixture", str(parsed.fixture), "--output", str(parsed.output)]
+        if parsed.incident_id: translated += ["--incident-id", parsed.incident_id]
+        if parsed.profile: translated += ["--profile", parsed.profile]
+        if parsed.fail_collector: translated += ["--fail-collector", parsed.fail_collector]
+        if parsed.no_redact: translated.append("--no-redact")
+        return _legacy_main(translated)
+    if command in {"verify", "validate-case"}:
+        parser.add_argument("case", type=Path)
+        parsed = parser.parse_args(args[1:])
+        ok, errors = validate_case(parsed.case) if command == "validate-case" else BundleGenerator.verify_bundle_manifest(parsed.case)
+        if ok:
+            print(f"[TraceIR] {command} PASSED")
+            return 0
+        print(f"[TraceIR] {command} FAILED")
+        for error in errors:
+            print(f"  - {error}")
+        return 1
+    if command == "export":
+        parser.add_argument("case", type=Path)
+        parser.add_argument("--output", "-o", type=Path, required=True)
+        parser.add_argument("--hmac-key-file", type=Path)
+        parsed = parser.parse_args(args[1:])
+        try:
+            key = _read_key(parsed.hmac_key_file) if parsed.hmac_key_file else None
+            export_case(parsed.case, parsed.output, signing_key=key)
+        except (OSError, ValueError) as exc:
+            print(f"[TraceIR] export failed: {exc}", file=sys.stderr)
+            return 1
+        print(f"[TraceIR] export written: {parsed.output}")
+        return 0
+    if command == "verify-export":
+        parser.add_argument("archive", type=Path)
+        parser.add_argument("--hmac-file", type=Path)
+        parser.add_argument("--hmac-key-file", type=Path, required=True)
+        parsed = parser.parse_args(args[1:])
+        signature = parsed.hmac_file or parsed.archive.with_suffix(parsed.archive.suffix + ".hmac-sha256")
+        try:
+            ok, errors = verify_export(parsed.archive, signature, _read_key(parsed.hmac_key_file))
+        except (OSError, ValueError) as exc:
+            print(f"[TraceIR] verify-export failed: {exc}", file=sys.stderr)
+            return 1
+        if ok:
+            print("[TraceIR] verify-export PASSED")
+            return 0
+        for error in errors:
+            print(f"  - {error}")
+        return 1
+    if command == "lab":
+        parser.add_argument("mode", choices=("synthetic", "safe-host"))
+        parser.add_argument("--output", "-o", type=Path, required=True)
+        parsed = parser.parse_args(args[1:])
+        path = run_lab(Path(__file__).resolve().parents[2], parsed.mode, parsed.output)
+        print(f"[TraceIR] lab results written: {path}")
+        return 0
+    print(f"[TraceIR] unknown command: {command}", file=sys.stderr)
+    return 2
+
+
+def main(args: list[str] | None = None) -> int:
+    values = list(args) if args is not None else sys.argv[1:]
+    if values and values[0] in {"investigate", "verify", "validate-case", "export", "verify-export", "lab"}:
+        return _subcommand_main(values)
+    return _legacy_main(values)
 
 
 if __name__ == "__main__":

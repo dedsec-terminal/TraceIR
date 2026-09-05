@@ -10,6 +10,7 @@ import datetime
 import enum
 import hashlib
 import json
+import re
 from typing import Any
 
 
@@ -19,7 +20,7 @@ def normalize_utc_timestamp(val: str | datetime.datetime | int | float | None) -
     Always terminates in 'Z'.
     """
     if val is None:
-        dt = datetime.datetime.now(datetime.timezone.utc)
+        raise ValueError("timestamp is required; use current_utc_timestamp for collection time")
     elif isinstance(val, (int, float)):
         # If timestamp is in milliseconds (> 100 billion)
         if val > 1e11:
@@ -33,7 +34,7 @@ def normalize_utc_timestamp(val: str | datetime.datetime | int | float | None) -
     elif isinstance(val, str):
         cleaned = val.strip()
         if not cleaned:
-            dt = datetime.datetime.now(datetime.timezone.utc)
+            raise ValueError("timestamp is empty")
         else:
             if cleaned.endswith('Z') or cleaned.endswith('z'):
                 cleaned = cleaned[:-1] + '+00:00'
@@ -66,6 +67,23 @@ def normalize_utc_timestamp(val: str | datetime.datetime | int | float | None) -
     if dt.microsecond != 0:
         return dt.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
     return dt.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def normalize_event_timestamp(val: str | datetime.datetime | int | float | None) -> tuple[str | None, str]:
+    """Normalize an event timestamp without fabricating chronology."""
+    if val is None or (isinstance(val, str) and not val.strip()):
+        return None, "unavailable"
+    try:
+        result = normalize_utc_timestamp(val)
+    except (TypeError, ValueError, OverflowError):
+        return None, "invalid"
+    if isinstance(val, datetime.datetime):
+        return result, "assumed_timezone" if val.tzinfo is None else "observed"
+    if isinstance(val, str):
+        cleaned = val.strip()
+        has_explicit_zone = cleaned.endswith(("Z", "z")) or bool(re.search(r"[+-]\d{2}:?\d{2}$", cleaned))
+        return result, "observed" if has_explicit_zone else "assumed_timezone"
+    return result, "normalized"
 
 
 def current_utc_timestamp() -> str:

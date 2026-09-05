@@ -1,0 +1,46 @@
+[
+  {
+    "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+    "attack_techniques": [],
+    "basis": [
+      "same host",
+      "matching pid",
+      "identity matched or unavailable",
+      "timestamps within 300s",
+      "Process C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID 4892) has network evidence to 198.51.100.42."
+    ],
+    "classification": "derived",
+    "evidence_refs": [
+      "proc-002",
+      "net-001"
+    ],
+    "finding_id": "corr-proc-002-net-001",
+    "limitations": [
+      "This relationship does not establish maliciousness, execution success, or compromise."
+    ],
+    "severity": "informational",
+    "title": "Process/network relationship requires analyst review"
+  },
+  {
+    "analyst_note": "Synthetic or provider-derived evidence; validate against the source endpoint before taking action.",
+    "attack_techniques": [],
+    "basis": [
+      "same host",
+      "matching pid",
+      "identity matched or unavailable",
+      "timestamps within 300s",
+      "Process C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe (PID 4892) has network evidence to 198.51.100.2."
+    ],
+    "classification": "derived",
+    "evidence_refs": [
+      "proc-002",
+      "net-002"
+    ],
+    "finding_id": "corr-proc-002-net-002",
+    "limitations": [
+      "This relationship does not establish maliciousness, execution success, or compromise."
+    ],
+    "severity": "informational",
+    "title": "Process/network relationship requires analyst review"
+  }
+]

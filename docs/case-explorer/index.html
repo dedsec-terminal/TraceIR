@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local static viewer for a TraceIR defensive DFIR case bundle">
+  <title>TraceIR Case Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">TRACEIR / DEFENSIVE FORENSICS</p>
+      <h1>Case Explorer</h1>
+      <p id="case-subtitle">Loading the bundled synthetic case…</p>
+      <div class="actions"><button id="reload" type="button">Reload case</button><a href="https://github.com/dedsec-terminal/TraceIR#readme">Repository documentation</a></div>
+    </header>
+    <section id="summary" class="cards" aria-label="Case summary"></section>
+    <section class="panel"><h2>Collection completeness</h2><div id="completeness" class="status-grid"></div></section>
+    <section class="panel"><h2>Findings</h2><div id="findings" class="finding-list"></div></section>
+    <section class="panel"><h2>Timeline</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Category</th><th>Action</th><th>Severity</th><th>Summary</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

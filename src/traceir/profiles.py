@@ -19,16 +19,20 @@ class InvestigationProfile:
         category_status = {}
         for category in self.expected_categories:
             item = by_cat.get(category)
-            category_status[category] = {"status": item["status"] if item else "not_requested",
-                                         "reason": (item.get("error_message") if item else "not requested")}
+            raw_status = item.get("status") if item else "not_requested"
+            mapped = {"success": "COMPLETE", "partial": "PARTIAL", "error": "ERROR",
+                      "unavailable": "UNAVAILABLE", "not_requested": "NOT_REQUESTED"}.get(raw_status, str(raw_status).upper())
+            category_status[category] = {"status": mapped,
+                                         "reason": (item.get("error_message") or ("collected" if item else "not requested"))}
         required_failed = [c for c in self.required_collectors if by_cat.get(c, {}).get("status") != "success"]
         optional_failed = [c for c in self.optional_collectors if by_cat.get(c, {}).get("status") != "success"]
-        return {"status": "incomplete" if required_failed else ("partial" if optional_failed else "complete"),
+        return {"profile_id": self.id,
+                "status": "INCOMPLETE" if required_failed else ("PARTIAL" if optional_failed else "COMPLETE"),
                 "category_status": category_status, "required_failures": required_failed,
-                "optional_gaps": optional_failed, "coverage": f"{sum(v['status'] == 'success' for v in category_status.values())}/{len(category_status)}"}
+                "optional_gaps": optional_failed, "coverage": f"{sum(v['status'] == 'COMPLETE' for v in category_status.values())}/{len(category_status)}"}
 
 PROFILES = {
-    "powershell-investigation": InvestigationProfile("powershell-investigation", ("process_tree", "event_logs", "network_connections", "file_hashes", "user_sessions"), ("process_tree", "event_logs"), ("network_connections", "file_hashes", "user_sessions", "persistence"), 600, 300, ("process_tree", "event_logs", "network_connections", "file_hashes", "user_sessions", "persistence"), ("T1059.001",)),
+    "powershell-investigation": InvestigationProfile("powershell-investigation", ("process_tree", "event_logs", "network_connections", "file_hashes", "user_sessions", "persistence"), ("process_tree", "event_logs"), ("network_connections", "file_hashes", "user_sessions", "persistence"), 600, 300, ("process_tree", "event_logs", "network_connections", "file_hashes", "user_sessions", "persistence"), ("T1059.001",)),
     "suspicious-process-investigation": InvestigationProfile("suspicious-process-investigation", ("process_tree", "event_logs", "network_connections"), ("process_tree",), ("event_logs", "network_connections"), 600, 300, ("process_tree", "event_logs", "network_connections"), ("T1059",)),
     "persistence-investigation": InvestigationProfile("persistence-investigation", ("persistence", "process_tree", "event_logs"), ("persistence",), ("process_tree", "event_logs"), 3600, 300, ("persistence", "process_tree", "event_logs"), ("T1547",)),
     "credential-investigation": InvestigationProfile("credential-investigation", ("event_logs", "user_sessions", "process_tree"), ("event_logs", "user_sessions"), ("process_tree",), 900, 300, ("event_logs", "user_sessions", "process_tree"), ("T1078",)),

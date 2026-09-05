@@ -3,23 +3,23 @@
   "metadata": {},
   "provenance": {
     "category": "user_sessions",
-    "collected_at_utc": "2026-09-05T13:29:35.320625Z",
+    "collected_at_utc": "2026-09-05T18:35:46.211723Z",
     "collector_name": "synthetic_local_collector",
-    "host_id": "WORKSTATION-SEC-09",
-    "incident_id": "INC-ALR-20260905-001",
-    "payload_sha256": "55308cb9193f140e5ffc61dad1d401b6c06490875ee53aaba6a19c7c30928abe",
+    "host_id": "[HOST_1]",
+    "incident_id": "INC-SAMPLE-TRACEIR",
+    "payload_sha256": "d0da2b9d432472ec65c43364f5587f3a41ac91b04896dea8999c5f4bbae17a85",
     "record_count": 1,
     "schema_version": "traceir.evidence.v1"
   },
   "records": [
     {
-      "client_name": "WORKSTATION-SEC-09",
+      "client_name": "[HOST_1]",
       "elevated": false,
       "event_id": "usr-001",
       "logon_type": "Interactive (Type 2)",
       "session_id": 2,
       "timestamp_utc": "2026-09-05T08:15:00Z",
-      "username": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      "username": "[USER_1]"
     }
   ],
   "status": "success"
