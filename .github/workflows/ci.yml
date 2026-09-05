@@ -107,6 +107,7 @@ jobs:
         Copy-Item -LiteralPath validation-ci -Destination tampered-case -Recurse -Force
         python -m traceir validate-case tampered-case
         if ($LASTEXITCODE -ne 1) { throw "Tamper case validation did not fail with exit code 1" }
+        exit 0
 
     - name: Reject tampered archive on Windows
       shell: pwsh
@@ -122,3 +123,4 @@ jobs:
         Add-Content -LiteralPath tampered-validation-ci.zip -Value "tamper"
         python -m traceir verify-export tampered-validation-ci.zip --hmac-key-file ci-hmac-key
         if ($LASTEXITCODE -ne 1) { throw "Tampered archive verification did not fail with exit code 1" }
+        exit 0
