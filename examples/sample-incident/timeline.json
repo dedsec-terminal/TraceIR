@@ -1,0 +1,257 @@
+{
+  "end_time_utc": "2026-09-05T12:00:15Z",
+  "events": [
+    {
+      "category": "user_sessions",
+      "details": {
+        "client_name": "WORKSTATION-SEC-09",
+        "elevated": false,
+        "event_id": "usr-001",
+        "logon_type": "Interactive (Type 2)",
+        "session_id": 2,
+        "timestamp_utc": "2026-09-05T08:15:00Z",
+        "username": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      },
+      "event_id": "usr-001",
+      "event_type": "user_session",
+      "raw_record_ref": "user_sessions[0]",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "User session active: [REDACTED_DOMAIN\\[REDACTED_USER]] (Interactive (Type 2))",
+      "timestamp_utc": "2026-09-05T08:15:00Z"
+    },
+    {
+      "category": "persistence",
+      "details": {
+        "action": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+        "enabled": true,
+        "event_id": "persist-001",
+        "mechanism": "ScheduledTask",
+        "name": "SyntheticHealthAudit",
+        "severity": "medium",
+        "timestamp_utc": "2026-09-05T11:30:00Z",
+        "trigger": "Daily at 12:00"
+      },
+      "event_id": "persist-001",
+      "event_type": "persistence_mechanism",
+      "raw_record_ref": "persistence[0]",
+      "severity": "medium",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Persistence observed: ScheduledTask (SyntheticHealthAudit)",
+      "timestamp_utc": "2026-09-05T11:30:00Z"
+    },
+    {
+      "category": "file_hashes",
+      "details": {
+        "event_id": "hash-001",
+        "md5": "d41d8cd98f00b204e9800998ecf8427e",
+        "path": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 1024,
+        "status": "clean",
+        "timestamp_utc": "2026-09-05T11:55:00Z"
+      },
+      "event_id": "hash-001",
+      "event_type": "file_evaluated",
+      "raw_record_ref": "file_hashes[0]",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "File evaluated: C:\\[REDACTED_DOMAIN\\[REDACTED_USER]] [SHA256: e3b0c44298fc...]",
+      "timestamp_utc": "2026-09-05T11:55:00Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "event_id": "log-001",
+        "message": "A new process has been created. Creator Process: explorer.exe (PID 680), New Process: cmd.exe (PID 1140).",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4688,
+        "severity": "low",
+        "timestamp_utc": "2026-09-05T11:58:30Z"
+      },
+      "event_id": "log-001",
+      "event_type": "security_event",
+      "raw_record_ref": "event_logs[0]",
+      "severity": "low",
+      "source_collector": "synthetic_local_collector",
+      "summary": "[Microsoft-Windows-Security-Auditing:4688] A new process has been created. Creator Process: explorer.exe (PID 680), New Process: cmd.exe (PID 1140).",
+      "timestamp_utc": "2026-09-05T11:58:30Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "command_line": "cmd.exe /c C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+        "event_id": "proc-001",
+        "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\cmd.exe",
+        "integrity_level": "Medium",
+        "pid": 1140,
+        "ppid": 680,
+        "timestamp_utc": "2026-09-05T11:58:30Z",
+        "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      },
+      "event_id": "proc-001",
+      "event_type": "process_spawned",
+      "raw_record_ref": "process_tree[0]",
+      "severity": "low",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process spawned: C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\cmd.exe (cmd.exe /c C:\\[REDACTED_DOMAIN\\[REDACTED_USER]])",
+      "timestamp_utc": "2026-09-05T11:58:30Z"
+    },
+    {
+      "category": "file_hashes",
+      "details": {
+        "event_id": "hash-002",
+        "md5": "2c5108b3e8e2d45b746816a1fcb174d8",
+        "path": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "sha256": "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca7",
+        "size_bytes": 450560,
+        "status": "system_binary",
+        "timestamp_utc": "2026-09-05T11:59:50Z"
+      },
+      "event_id": "hash-002",
+      "event_type": "file_evaluated",
+      "raw_record_ref": "file_hashes[1]",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "File evaluated: C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe [SHA256: 9b71d224bd62...]",
+      "timestamp_utc": "2026-09-05T11:59:50Z"
+    },
+    {
+      "category": "alert",
+      "details": {
+        "alert_id": "ALR-20260905-001",
+        "detection": {
+          "author": "TraceIR Defensive Engineering Team",
+          "date": "2026-09-01",
+          "description": "Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.",
+          "detection": {
+            "condition": "selection",
+            "selection": {
+              "CommandLine|contains": [
+                "-NonInteractive",
+                "-ExecutionPolicy Bypass"
+              ],
+              "Image|endswith": "\\powershell.exe"
+            }
+          },
+          "falsepositives": [
+            "Automated administrative maintenance scripts and deployment automation in benign lab environment"
+          ],
+          "level": "high",
+          "logsource": {
+            "category": "process_creation",
+            "product": "windows"
+          },
+          "references": [
+            "https://attack.mitre.org/techniques/T1059/001/",
+            "https://github.com/SigmaHQ/sigma"
+          ],
+          "rule_id": "sigma-proc-creation-ps-benign-diag-001",
+          "rule_title": "PowerShell Diagnostic Process Execution with NonInteractive Flag",
+          "status": "experimental",
+          "tags": [
+            "attack.execution",
+            "attack.t1059.001",
+            "attack.defense_evasion",
+            "attack.t1027"
+          ]
+        },
+        "host_id": "WORKSTATION-SEC-09",
+        "summary": "Synthetic detection of anomalous PowerShell invocation executing encoded benign telemetry inspection command."
+      },
+      "event_id": "evt_alert_ALR-20260905-001",
+      "event_type": "alert_triggered",
+      "raw_record_ref": null,
+      "severity": "high",
+      "source_collector": "alert_intake",
+      "summary": "Alert Triggered: Suspicious PowerShell Diagnostic Invocation",
+      "timestamp_utc": "2026-09-05T12:00:00Z"
+    },
+    {
+      "category": "event_logs",
+      "details": {
+        "event_id": "log-002",
+        "message": "A new process has been created. Creator Process: cmd.exe (PID 1140), New Process: powershell.exe (PID 4892).",
+        "provider": "Microsoft-Windows-Security-Auditing",
+        "record_id": 4688,
+        "severity": "high",
+        "timestamp_utc": "2026-09-05T12:00:00Z"
+      },
+      "event_id": "log-002",
+      "event_type": "security_event",
+      "raw_record_ref": "event_logs[1]",
+      "severity": "high",
+      "source_collector": "synthetic_local_collector",
+      "summary": "[Microsoft-Windows-Security-Auditing:4688] A new process has been created. Creator Process: cmd.exe (PID 1140), New Process: powershell.exe (PID 4892).",
+      "timestamp_utc": "2026-09-05T12:00:00Z"
+    },
+    {
+      "category": "process_tree",
+      "details": {
+        "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
+        "event_id": "proc-002",
+        "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "integrity_level": "Medium",
+        "pid": 4892,
+        "ppid": 1140,
+        "timestamp_utc": "2026-09-05T12:00:00Z",
+        "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+      },
+      "event_id": "proc-002",
+      "event_type": "process_spawned",
+      "raw_record_ref": "process_tree[1]",
+      "severity": "low",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Process spawned: C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe (powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-...)",
+      "timestamp_utc": "2026-09-05T12:00:00Z"
+    },
+    {
+      "category": "network_connections",
+      "details": {
+        "direction": "outbound",
+        "event_id": "net-001",
+        "local_addr": "198.51.100.1",
+        "local_port": 50124,
+        "pid": 4892,
+        "protocol": "TCP",
+        "remote_addr": "198.51.100.42",
+        "remote_port": 443,
+        "state": "ESTABLISHED",
+        "timestamp_utc": "2026-09-05T12:00:05Z"
+      },
+      "event_id": "net-001",
+      "event_type": "network_connection",
+      "raw_record_ref": "network_connections[0]",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Network connection TCP -> 198.51.100.42:443",
+      "timestamp_utc": "2026-09-05T12:00:05Z"
+    },
+    {
+      "category": "network_connections",
+      "details": {
+        "direction": "outbound",
+        "event_id": "net-002",
+        "local_addr": "198.51.100.1",
+        "local_port": 53535,
+        "pid": 4892,
+        "protocol": "UDP",
+        "remote_addr": "198.51.100.2",
+        "remote_port": 53,
+        "state": "CLOSED",
+        "timestamp_utc": "2026-09-05T12:00:15Z"
+      },
+      "event_id": "net-002",
+      "event_type": "network_connection",
+      "raw_record_ref": "network_connections[1]",
+      "severity": "info",
+      "source_collector": "synthetic_local_collector",
+      "summary": "Network connection UDP -> 198.51.100.2:53",
+      "timestamp_utc": "2026-09-05T12:00:15Z"
+    }
+  ],
+  "generated_at_utc": "2026-09-05T13:29:35.320964Z",
+  "incident_id": "INC-ALR-20260905-001",
+  "start_time_utc": "2026-09-05T08:15:00Z",
+  "total_events": 11
+}

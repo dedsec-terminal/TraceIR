@@ -1,0 +1,37 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "process_tree",
+    "collected_at_utc": "2026-09-05T13:29:35.319500Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WORKSTATION-SEC-09",
+    "incident_id": "INC-ALR-20260905-001",
+    "payload_sha256": "63d30f87361abbbacdc00c41c7ece2ef0b3e8eef31e80b07a7df36f01d961ff9",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "command_line": "cmd.exe /c C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+      "event_id": "proc-001",
+      "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\cmd.exe",
+      "integrity_level": "Medium",
+      "pid": 1140,
+      "ppid": 680,
+      "timestamp_utc": "2026-09-05T11:58:30Z",
+      "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+    },
+    {
+      "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
+      "event_id": "proc-002",
+      "image": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "integrity_level": "Medium",
+      "pid": 4892,
+      "ppid": 1140,
+      "timestamp_utc": "2026-09-05T12:00:00Z",
+      "user": "[REDACTED_DOMAIN\\[REDACTED_USER]]"
+    }
+  ],
+  "status": "success"
+}

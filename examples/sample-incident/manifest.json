@@ -1,0 +1,59 @@
+{
+  "bundle_digest": "078f25b578fb9a4da1020aa61b065ff8af876489b82c1671de93f2f4a8b87877",
+  "files": {
+    "artifacts/event_logs.json": {
+      "relative_path": "artifacts/event_logs.json",
+      "sha256": "20cca59fe85d6166ec992efbece4411cebb6a349c4b801d61e0a2aec8aa98b5b",
+      "size_bytes": 1163
+    },
+    "artifacts/file_hashes.json": {
+      "relative_path": "artifacts/file_hashes.json",
+      "sha256": "86cf6e9d44d6e4cea72371e5793269a33245baa95161582443b76ab7917b7cf9",
+      "size_bytes": 1229
+    },
+    "artifacts/network_connections.json": {
+      "relative_path": "artifacts/network_connections.json",
+      "sha256": "ee4dd66f2069344c474d43a8d74c4cae75e8c5eb81678123457bb228f594feca",
+      "size_bytes": 1167
+    },
+    "artifacts/persistence.json": {
+      "relative_path": "artifacts/persistence.json",
+      "sha256": "c2b2be5c4ef51de4ed3381a2bf8df463e2170012f1bafd6a5064fa51ca7287c8",
+      "size_bytes": 822
+    },
+    "artifacts/process_tree.json": {
+      "relative_path": "artifacts/process_tree.json",
+      "sha256": "b71a301c278713869c19fa8cd03a918b19db07607a7d0199cc2c65eccf962876",
+      "size_bytes": 1332
+    },
+    "artifacts/user_sessions.json": {
+      "relative_path": "artifacts/user_sessions.json",
+      "sha256": "a6c016d89bcada497942d757fb659c816c88b1b7b9055a7505057b30de439300",
+      "size_bytes": 792
+    },
+    "incident.json": {
+      "relative_path": "incident.json",
+      "sha256": "5519c7535ea27d0706e244445f544199f58752be87be1bebc86da5f3d5650b88",
+      "size_bytes": 3698
+    },
+    "report.html": {
+      "relative_path": "report.html",
+      "sha256": "aa1c29fd0a6ecc47b27b9bd5bb7366e5c79498bb2e94f2513a8e279a513a56bd",
+      "size_bytes": 14858
+    },
+    "report.md": {
+      "relative_path": "report.md",
+      "sha256": "303e0a4c8dfdfa85c361a2e0f438cceabf538552699837e65f727d34808932eb",
+      "size_bytes": 5311
+    },
+    "timeline.json": {
+      "relative_path": "timeline.json",
+      "sha256": "abd95238dfa04a4788b18ea2778c76d5820dbcbf28e79c14080bca2f3b9c7167",
+      "size_bytes": 10294
+    }
+  },
+  "generated_at_utc": "2026-09-05T13:29:35.620011Z",
+  "incident_id": "INC-ALR-20260905-001",
+  "manifest_version": "traceir.manifest.v1",
+  "pipeline_version": "0.1.0"
+}

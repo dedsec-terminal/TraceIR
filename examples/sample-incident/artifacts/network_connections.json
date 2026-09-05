@@ -1,0 +1,41 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "network_connections",
+    "collected_at_utc": "2026-09-05T13:29:35.319841Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WORKSTATION-SEC-09",
+    "incident_id": "INC-ALR-20260905-001",
+    "payload_sha256": "2a3eb069ecb2590b14441e9294acc4f42eec65f00c4dbd604cf06531b86b8133",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "direction": "outbound",
+      "event_id": "net-001",
+      "local_addr": "198.51.100.1",
+      "local_port": 50124,
+      "pid": 4892,
+      "protocol": "TCP",
+      "remote_addr": "198.51.100.42",
+      "remote_port": 443,
+      "state": "ESTABLISHED",
+      "timestamp_utc": "2026-09-05T12:00:05Z"
+    },
+    {
+      "direction": "outbound",
+      "event_id": "net-002",
+      "local_addr": "198.51.100.1",
+      "local_port": 53535,
+      "pid": 4892,
+      "protocol": "UDP",
+      "remote_addr": "198.51.100.2",
+      "remote_port": 53,
+      "state": "CLOSED",
+      "timestamp_utc": "2026-09-05T12:00:15Z"
+    }
+  ],
+  "status": "success"
+}

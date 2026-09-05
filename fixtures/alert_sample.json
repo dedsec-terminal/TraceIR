@@ -1,0 +1,50 @@
+{
+  "alert_id": "ALR-20260905-001",
+  "title": "Suspicious PowerShell Diagnostic Invocation",
+  "severity": "high",
+  "timestamp_utc": "2026-09-05T12:00:00Z",
+  "host_id": "WORKSTATION-SEC-09",
+  "summary": "Synthetic detection of anomalous PowerShell invocation executing encoded benign telemetry inspection command.",
+  "details": {
+    "user": "CORP_DOMAIN\\analyst_jdoe",
+    "process_name": "powershell.exe",
+    "command_line": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"Get-Process | Select-Object -First 5\"",
+    "source_ip": "10.14.88.21"
+  },
+  "detection_metadata": {
+    "rule_id": "sigma-proc-creation-ps-benign-diag-001",
+    "rule_title": "PowerShell Diagnostic Process Execution with NonInteractive Flag",
+    "status": "experimental",
+    "level": "high",
+    "description": "Synthetic benchmark rule flagging PowerShell executions with non-interactive flags in controlled defensive test harnesses. Does not represent real-world malicious capability.",
+    "author": "TraceIR Defensive Engineering Team",
+    "date": "2026-09-01",
+    "references": [
+      "https://attack.mitre.org/techniques/T1059/001/",
+      "https://github.com/SigmaHQ/sigma"
+    ],
+    "tags": [
+      "attack.execution",
+      "attack.t1059.001",
+      "attack.defense_evasion",
+      "attack.t1027"
+    ],
+    "logsource": {
+      "category": "process_creation",
+      "product": "windows"
+    },
+    "detection": {
+      "selection": {
+        "Image|endswith": "\\powershell.exe",
+        "CommandLine|contains": [
+          "-NonInteractive",
+          "-ExecutionPolicy Bypass"
+        ]
+      },
+      "condition": "selection"
+    },
+    "falsepositives": [
+      "Automated administrative maintenance scripts and deployment automation in benign lab environment"
+    ]
+  }
+}

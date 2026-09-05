@@ -1,0 +1,33 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "event_logs",
+    "collected_at_utc": "2026-09-05T13:29:35.320092Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WORKSTATION-SEC-09",
+    "incident_id": "INC-ALR-20260905-001",
+    "payload_sha256": "a8da84eb25fef2fe0f0e2a3ef7d8a22a0bf42a071fbfef738b4ecc95c1f4d7bd",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "log-001",
+      "message": "A new process has been created. Creator Process: explorer.exe (PID 680), New Process: cmd.exe (PID 1140).",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4688,
+      "severity": "low",
+      "timestamp_utc": "2026-09-05T11:58:30Z"
+    },
+    {
+      "event_id": "log-002",
+      "message": "A new process has been created. Creator Process: cmd.exe (PID 1140), New Process: powershell.exe (PID 4892).",
+      "provider": "Microsoft-Windows-Security-Auditing",
+      "record_id": 4688,
+      "severity": "high",
+      "timestamp_utc": "2026-09-05T12:00:00Z"
+    }
+  ],
+  "status": "success"
+}

@@ -1,0 +1,35 @@
+{
+  "error_message": null,
+  "metadata": {},
+  "provenance": {
+    "category": "file_hashes",
+    "collected_at_utc": "2026-09-05T13:29:35.320317Z",
+    "collector_name": "synthetic_local_collector",
+    "host_id": "WORKSTATION-SEC-09",
+    "incident_id": "INC-ALR-20260905-001",
+    "payload_sha256": "a2334c88b49055dc0c4f005a35a7b644488916fc4c5e123a540e6ecf0ee6f1a3",
+    "record_count": 2,
+    "schema_version": "traceir.evidence.v1"
+  },
+  "records": [
+    {
+      "event_id": "hash-001",
+      "md5": "d41d8cd98f00b204e9800998ecf8427e",
+      "path": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 1024,
+      "status": "clean",
+      "timestamp_utc": "2026-09-05T11:55:00Z"
+    },
+    {
+      "event_id": "hash-002",
+      "md5": "2c5108b3e8e2d45b746816a1fcb174d8",
+      "path": "C:\\[REDACTED_DOMAIN\\[REDACTED_USER]]\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "sha256": "9b71d224bd62f3785d96d46ad3ea3d73319bfbc2890caadae2dff72519673ca7",
+      "size_bytes": 450560,
+      "status": "system_binary",
+      "timestamp_utc": "2026-09-05T11:59:50Z"
+    }
+  ],
+  "status": "success"
+}

@@ -1,0 +1,4 @@
+<Events xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+  <Event><System><EventID>1</EventID><TimeCreated SystemTime="2026-09-05T12:00:00.000Z"/></System><EventData><Data Name="Image">C:\Windows\System32\notepad.exe</Data><Data Name="CommandLine">notepad.exe</Data><Data Name="ProcessId">1234</Data><Data Name="ParentProcessId">680</Data></EventData></Event>
+  <Event><System><EventID>3</EventID><TimeCreated SystemTime="2026-09-05T12:00:01Z"/></System><EventData><Data Name="Protocol">tcp</Data><Data Name="SourceIp">192.0.2.10</Data><Data Name="SourcePort">50000</Data><Data Name="DestinationIp">198.51.100.5</Data><Data Name="DestinationPort">443</Data></EventData></Event>
+</Events>

@@ -1,0 +1,16 @@
+title: TraceIR Synthetic PowerShell Diagnostic
+id: traceir-synthetic-powershell-001
+status: experimental
+description: Synthetic-only rule used to validate process telemetry and profile routing.
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    CommandLine|contains: '-NonInteractive'
+  condition: selection
+tags:
+  - attack.execution
+  - attack.t1059.001
+investigation_profile: powershell-investigation
