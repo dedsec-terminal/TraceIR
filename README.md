@@ -4,6 +4,8 @@ Built a defensive DFIR orchestration platform that normalizes endpoint evidence,
 
 > Implemented metadata-only detection routing, SHA-256 manifest verification, append-only custody tracking, tamper rejection, SQLite evidence indexing, and failure-aware partial investigations; covered by automated unit and integration tests across the supported CI matrix plus synthetic and read-only Windows lab workflows.
 
+[Open the interactive sample case explorer →](https://dedsec-terminal.github.io/TraceIR/case-explorer/)
+
 TraceIR converts an endpoint alert into an analyst-ready case package:
 
 `alert intake → detection registry → investigation profile → requested collectors → artifacts → NormalizedEvent[] → timeline/correlation → findings → completeness → verified bundle`
