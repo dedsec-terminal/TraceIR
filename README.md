@@ -39,7 +39,7 @@ flowchart TD
     B --> C[Investigation Profile]
     C --> D[Bounded Collection Plan]
     D --> E[Read-only collectors]
-    E --> F[NormalizedEvent[]]
+    E --> F["NormalizedEvent[]"]
     F --> G[Timeline]
     F --> H[Correlation]
     G --> I[Findings]
