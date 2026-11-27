@@ -6,6 +6,8 @@ TraceIR is an evidence-first DFIR orchestration platform that routes alerts into
 
 [Explore the live investigation demo →](https://dedsec-terminal.github.io/TraceIR/)
 
+![TraceIR orchestration dashboard showing alert-to-verified-case workflow](docs/screenshots/observatory.webp)
+
 Python · DFIR · Detection Engineering · MITRE ATT&CK · Security Automation
 
 TraceIR is a final-year cybersecurity engineering portfolio project by Swaraj Singh. It explores how deterministic automation can make endpoint investigations more structured, explainable, privacy-aware, and reproducible.
